@@ -1,0 +1,78 @@
+/* SAHIL OS Cyberpunk Design Tokens */
+
+:root {
+  /* ===== PRIMARY NEON COLORS ===== */
+  --cyber-lime: #39FF14;
+  --cyber-blue: #00d4ff;
+  --cyber-magenta: #ff00ff;
+  --cyber-purple: #9d00ff;
+  --cyber-pink: #ff10f0;
+  --cyber-cyan: #00ffff;
+  
+  /* ===== BACKGROUND COLORS ===== */
+  --cyber-black: #000000;
+  --cyber-dark: #0a0a0a;
+  --cyber-charcoal: #1a1a1a;
+  --cyber-gray: #2a2a2a;
+  --cyber-gray-light: #3a3a3a;
+  
+  /* ===== GRADIENT DEFINITIONS ===== */
+  --cyber-gradient-primary: linear-gradient(135deg, var(--cyber-lime), var(--cyber-blue));
+  --cyber-gradient-secondary: linear-gradient(135deg, var(--cyber-blue), var(--cyber-magenta));
+  --cyber-gradient-accent: linear-gradient(135deg, var(--cyber-magenta), var(--cyber-purple));
+  --cyber-gradient-neon: linear-gradient(135deg, var(--cyber-lime), var(--cyber-cyan), var(--cyber-magenta));
+  
+  /* ===== GLOW EFFECTS ===== */
+  --glow-lime: 0 0 10px rgba(57, 255, 20, 0.5), 0 0 20px rgba(57, 255, 20, 0.3), 0 0 30px rgba(57, 255, 20, 0.2);
+  --glow-lime-strong: 0 0 15px rgba(57, 255, 20, 0.7), 0 0 30px rgba(57, 255, 20, 0.5), 0 0 50px rgba(57, 255, 20, 0.3);
+  --glow-blue: 0 0 10px rgba(0, 212, 255, 0.5), 0 0 20px rgba(0, 212, 255, 0.3), 0 0 30px rgba(0, 212, 255, 0.2);
+  --glow-blue-strong: 0 0 15px rgba(0, 212, 255, 0.7), 0 0 30px rgba(0, 212, 255, 0.5), 0 0 50px rgba(0, 212, 255, 0.3);
+  --glow-magenta: 0 0 10px rgba(255, 0, 255, 0.5), 0 0 20px rgba(255, 0, 255, 0.3), 0 0 30px rgba(255, 0, 255, 0.2);
+  --glow-magenta-strong: 0 0 15px rgba(255, 0, 255, 0.7), 0 0 30px rgba(255, 0, 255, 0.5), 0 0 50px rgba(255, 0, 255, 0.3);
+  
+  /* ===== ANIMATION TIMING ===== */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* ===== SPACING SCALE ===== */
+  --space-xs: 0.25rem; /* 4px */
+  --space-sm: 0.5rem;  /* 8px */
+  --space-md: 1rem;    /* 16px */
+  --space-lg: 1.5rem;  /* 24px */
+  --space-xl: 2rem;    /* 32px */
+  --space-2xl: 3rem;   /* 48px */
+  --space-3xl: 4rem;   /* 64px */
+  
+  /* ===== BORDER RADIUS ===== */
+  --radius-sm: 0.25rem; /* 4px */
+  --radius-md: 0.5rem;  /* 8px */
+  --radius-lg: 0.75rem; /* 12px */
+  --radius-xl: 1rem;    /* 16px */
+  --radius-pill: 9999px;
+  
+  /* ===== BACKDROP BLUR ===== */
+  --blur-sm: 10px;
+  --blur-md: 20px;
+  --blur-lg: 40px;
+}
+
+/* ===== DARK MODE ADJUSTMENTS ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+/* ===== REDUCED MOTION SUPPORT ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
