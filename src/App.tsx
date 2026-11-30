@@ -235,7 +235,6 @@ export default function App() {
         >
           <TopBar />
           <Desktop />
-          <CyberNavPill />
           <AnimatePresence mode="sync">
             {windows.map((window) => {
               const AppComponent = APPS[window.appId as keyof typeof APPS];
@@ -250,8 +249,6 @@ export default function App() {
           </AnimatePresence>
 
           <CyberNavPill />
-          
-          {/* Windows with AnimatePresence for smooth enter/exit */}
           
           {/* Background mode indicator */}
           {isLoggedIn && (

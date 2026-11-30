@@ -73,12 +73,9 @@ export function CyberNavPill() {
   const handleAppClick = (appId: string, appName: string) => {
     const existingWindow = windows.find(w => w.appId === appId);
     if (existingWindow) {
-      // Window exists, focus it
-      if (existingWindow.isMinimized) {
-        // Reopen minimized window
-        const { minimizeWindow } = useOSStore.getState();
-        minimizeWindow(existingWindow.id);
-      }
+      // Window exists, focus it (this will restore if minimized)
+      const { focusWindow } = useOSStore.getState();
+      focusWindow(existingWindow.id);
     } else {
       openWindow(appId as any, appName);
     }
