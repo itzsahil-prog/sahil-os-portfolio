@@ -140,6 +140,48 @@ export function useKeyboardShortcut(
 }
 
 /**
+ * React hook for multiple keyboard shortcuts
+ */
+export function useKeyboardShortcuts(
+  shortcuts: Array<{
+    key: string;
+    ctrlKey?: boolean;
+    shiftKey?: boolean;
+    altKey?: boolean;
+    metaKey?: boolean;
+    description?: string;
+    callback: () => void;
+    enabled?: boolean;
+  }>
+) {
+  useEffect(() => {
+    const unregisterFns: Array<() => void> = [];
+
+    shortcuts.forEach((shortcut) => {
+      if (shortcut.enabled === false) return;
+
+      const keyboardShortcut: KeyboardShortcut = {
+        key: shortcut.key,
+        ctrl: shortcut.ctrlKey,
+        shift: shortcut.shiftKey,
+        alt: shortcut.altKey,
+        meta: shortcut.metaKey,
+        description: shortcut.description || '',
+        action: shortcut.callback,
+        global: false,
+      };
+
+      const unregister = keyboardManager.register(keyboardShortcut);
+      unregisterFns.push(unregister);
+    });
+
+    return () => {
+      unregisterFns.forEach((fn) => fn());
+    };
+  }, [shortcuts]);
+}
+
+/**
  * Pre-defined keyboard shortcuts for SAHIL OS
  */
 export const SHORTCUTS = {

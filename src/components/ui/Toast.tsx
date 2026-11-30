@@ -63,6 +63,11 @@ export const toast = {
   },
 };
 
+// Legacy export for backward compatibility
+export const showToast = (message: string, type: ToastType = 'info', duration?: number) => {
+  useToastStore.getState().addToast({ type, message, duration });
+};
+
 function getToastIcon(type: ToastType) {
   const iconClass = 'w-5 h-5 flex-shrink-0';
   
@@ -122,3 +127,7 @@ export function ToastContainer() {
     </div>
   );
 }
+
+// Export as Toast for backward compatibility
+export const Toast = ToastContainer;
+export default ToastContainer;
