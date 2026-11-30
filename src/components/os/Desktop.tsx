@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useOSStore } from '../../store/osStore';
 import { usePortfolioStore } from '../../store/portfolioStore';
-import { Terminal, Search, PlaySquare, FileText, Mail, Globe, Calculator, StickyNote, User, Clock, Calendar, Settings, Linkedin, Github, MessageCircle, Folder, X, Activity, Award } from 'lucide-react';
+import { Terminal, Search, PlaySquare, FileText, Mail, Globe, Calculator, StickyNote, User, Clock, Calendar, Settings, Linkedin, Github, MessageCircle, Folder, X, Activity, Award, Cloud, MapPin, Music, FileEdit } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { systemSounds } from '../../lib/sounds';
 import { FloatingParticles } from '../effects/FloatingParticles';
@@ -12,6 +12,10 @@ const DESKTOP_ICONS = [
   { id: 'linkedin', title: 'LinkedIn', icon: Linkedin, color: 'text-[#0a66c2]' },
   { id: 'github', title: 'GitHub', icon: Github, color: 'text-white' },
   { id: 'whatsapp', title: 'WhatsApp', icon: MessageCircle, color: 'text-green-500' },
+  { id: 'weather', title: 'Weather', icon: Cloud, color: 'text-cyan-400' },
+  { id: 'maps', title: 'Maps', icon: MapPin, color: 'text-blue-500' },
+  { id: 'music', title: 'Music', icon: Music, color: 'text-purple-500' },
+  { id: 'notes', title: 'Notes', icon: FileEdit, color: 'text-yellow-500' },
   { id: 'stream', title: 'Stream App', icon: PlaySquare, color: 'text-red-500' },
   { id: 'search', title: 'Search', icon: Search, color: 'text-blue-400' },
   { id: 'terminal', title: 'Terminal', icon: Terminal, color: 'text-green-400' },

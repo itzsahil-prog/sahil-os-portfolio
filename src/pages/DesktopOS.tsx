@@ -40,6 +40,11 @@ import { AdminApp } from '../components/apps/AdminApp';
 import { AITaskManagerApp } from '../components/apps/AITaskManagerApp';
 import { ExperienceCertificationsApp } from '../components/apps/ExperienceCertificationsApp';
 import { LinkedinApp } from '../components/apps/LinkedinApp';
+import { WhatsAppApp } from '../components/apps/WhatsAppApp';
+import { WeatherApp } from '../components/apps/WeatherApp';
+import { MapsApp } from '../components/apps/MapsApp';
+import { MusicPlayerApp } from '../components/apps/MusicPlayerApp';
+import { NotesApp } from '../components/apps/NotesApp';
 
 import { Sparkles, Zap, Activity } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -62,6 +67,11 @@ const APPS = {
   aitaskmanager: AITaskManagerApp,
   excerts: ExperienceCertificationsApp,
   linkedin: LinkedinApp,
+  whatsapp: WhatsAppApp,
+  weather: WeatherApp,
+  maps: MapsApp,
+  music: MusicPlayerApp,
+  notes: NotesApp,
 };
 
 interface DesktopOSProps {
