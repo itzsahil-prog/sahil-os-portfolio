@@ -46,6 +46,7 @@ import { MapsApp } from '../components/apps/MapsApp';
 import { MusicPlayerApp } from '../components/apps/MusicPlayerApp';
 import { NotesApp } from '../components/apps/NotesApp';
 import { AIChatbotApp } from '../components/apps/AIChatbotApp';
+import { BlogApp } from '../components/apps/BlogApp';
 
 import { Sparkles, Zap, Activity } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -74,6 +75,7 @@ const APPS = {
   music: MusicPlayerApp,
   notes: NotesApp,
   aichat: AIChatbotApp,
+  blog: BlogApp,
 };
 
 interface DesktopOSProps {

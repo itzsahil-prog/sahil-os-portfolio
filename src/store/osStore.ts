@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { systemSounds } from '../lib/sounds';
 
-export type AppId = 'stream' | 'search' | 'terminal' | 'resume' | 'contact' | 'browser' | 'calculator' | 'feedback' | 'about' | 'clock' | 'calendar' | 'settings' | 'linkedin' | 'github' | 'admin' | 'whatsapp' | 'aitaskmanager' | 'excerts' | 'weather' | 'maps' | 'music' | 'notes' | 'aichat';
+export type AppId = 'stream' | 'search' | 'terminal' | 'resume' | 'contact' | 'browser' | 'calculator' | 'feedback' | 'about' | 'clock' | 'calendar' | 'settings' | 'linkedin' | 'github' | 'admin' | 'whatsapp' | 'aitaskmanager' | 'excerts' | 'weather' | 'maps' | 'music' | 'notes' | 'aichat' | 'blog';
 
 export interface WindowState {
   id: string;

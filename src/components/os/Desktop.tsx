@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useOSStore } from '../../store/osStore';
 import { usePortfolioStore } from '../../store/portfolioStore';
-import { Terminal, Search, PlaySquare, FileText, Mail, Globe, Calculator, StickyNote, User, Clock, Calendar, Settings, Linkedin, Github, MessageCircle, Folder, X, Activity, Award, Cloud, MapPin, Music, FileEdit, Bot } from 'lucide-react';
+import { Terminal, Search, PlaySquare, FileText, Mail, Globe, Calculator, StickyNote, User, Clock, Calendar, Settings, Linkedin, Github, MessageCircle, Folder, X, Activity, Award, Cloud, MapPin, Music, FileEdit, Bot, BookOpen } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { systemSounds } from '../../lib/sounds';
 import { FloatingParticles } from '../effects/FloatingParticles';
@@ -10,6 +10,7 @@ import { FloatingParticles } from '../effects/FloatingParticles';
 const DESKTOP_ICONS = [
   { id: 'about', title: 'About Me', icon: User, color: 'text-blue-500' },
   { id: 'aichat', title: 'AI Assistant', icon: Bot, color: 'text-purple-500' },
+  { id: 'blog', title: 'Blog', icon: BookOpen, color: 'text-blue-400' },
   { id: 'linkedin', title: 'LinkedIn', icon: Linkedin, color: 'text-[#0a66c2]' },
   { id: 'github', title: 'GitHub', icon: Github, color: 'text-white' },
   { id: 'whatsapp', title: 'WhatsApp', icon: MessageCircle, color: 'text-green-500' },
