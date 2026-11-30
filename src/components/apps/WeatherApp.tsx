@@ -13,83 +13,87 @@ import {
   RefreshCw,
   TrendingUp,
   TrendingDown,
+  AlertCircle,
 } from 'lucide-react';
 import { CyberCard } from '../ui/CyberCard';
 import { CyberButton } from '../ui/CyberButton';
 import { CyberBadge } from '../ui/CyberBadge';
-
-interface WeatherData {
-  location: string;
-  temperature: number;
-  feelsLike: number;
-  condition: string;
-  humidity: number;
-  windSpeed: number;
-  pressure: number;
-  visibility: number;
-  icon: string;
-}
-
-interface ForecastDay {
-  day: string;
-  high: number;
-  low: number;
-  condition: string;
-  icon: string;
-}
-
-// Simulated weather data (in production, would use OpenWeatherMap API)
-const MOCK_WEATHER: WeatherData = {
-  location: 'Ambala, Haryana',
-  temperature: 28,
-  feelsLike: 30,
-  condition: 'Partly Cloudy',
-  humidity: 65,
-  windSpeed: 12,
-  pressure: 1013,
-  visibility: 10,
-  icon: 'partly-cloudy',
-};
-
-const MOCK_FORECAST: ForecastDay[] = [
-  { day: 'Mon', high: 32, low: 22, condition: 'Sunny', icon: 'sunny' },
-  { day: 'Tue', high: 30, low: 21, condition: 'Cloudy', icon: 'cloudy' },
-  { day: 'Wed', high: 28, low: 20, condition: 'Rainy', icon: 'rainy' },
-  { day: 'Thu', high: 29, low: 21, condition: 'Partly Cloudy', icon: 'partly-cloudy' },
-  { day: 'Fri', high: 31, low: 23, condition: 'Sunny', icon: 'sunny' },
-];
+import { fetchWeatherData, isWeatherApiConfigured, type WeatherData, type ForecastDay } from '../../lib/weatherApi';
 
 const getWeatherIcon = (icon: string, size: string = 'w-12 h-12'): React.ReactElement => {
   const iconMap: Record<string, React.ReactElement> = {
     sunny: <Sun className={`${size} text-yellow-400`} />,
+    'clear-night': <Sun className={`${size} text-yellow-200 opacity-70`} />,
     cloudy: <Cloud className={`${size} text-gray-400`} />,
     'partly-cloudy': <Cloud className={`${size} text-cyan-400`} />,
+    'partly-cloudy-night': <Cloud className={`${size} text-cyan-300`} />,
     rainy: <CloudRain className={`${size} text-blue-400`} />,
     snowy: <CloudSnow className={`${size} text-blue-200`} />,
+    stormy: <CloudRain className={`${size} text-purple-400`} />,
+    foggy: <Cloud className={`${size} text-gray-500`} />,
   };
   return iconMap[icon] || <Cloud className={`${size} text-gray-400`} />;
 };
 
 export function WeatherApp() {
-  const [weather, setWeather] = useState<WeatherData>(MOCK_WEATHER);
-  const [forecast, setForecast] = useState<ForecastDay[]>(MOCK_FORECAST);
-  const [loading, setLoading] = useState(false);
+  const [weather, setWeather] = useState<WeatherData | null>(null);
+  const [forecast, setForecast] = useState<ForecastDay[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState<Date>(new Date());
+  const [isApiConfigured, setIsApiConfigured] = useState(false);
+
+  // Load weather data on mount
+  useEffect(() => {
+    setIsApiConfigured(isWeatherApiConfigured());
+    loadWeatherData();
+  }, []);
+
+  const loadWeatherData = async () => {
+    setLoading(true);
+    setError(null);
+    
+    try {
+      const data = await fetchWeatherData();
+      setWeather(data.current);
+      setForecast(data.forecast);
+      setLastUpdated(new Date());
+    } catch (err) {
+      setError('Failed to load weather data');
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleRefresh = () => {
-    setLoading(true);
-    // Simulate API call with slight variations
-    setTimeout(() => {
-      setWeather({
-        ...MOCK_WEATHER,
-        temperature: MOCK_WEATHER.temperature + Math.floor(Math.random() * 5) - 2,
-        humidity: MOCK_WEATHER.humidity + Math.floor(Math.random() * 10) - 5,
-        windSpeed: MOCK_WEATHER.windSpeed + Math.floor(Math.random() * 6) - 3,
-      });
-      setLastUpdated(new Date());
-      setLoading(false);
-    }, 1000);
+    loadWeatherData();
   };
+
+  if (loading && !weather) {
+    return (
+      <div className="h-full flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800">
+        <div className="text-center space-y-4">
+          <RefreshCw className="w-16 h-16 text-cyan-400 animate-spin mx-auto" />
+          <p className="text-gray-400">Loading weather data...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!weather) {
+    return (
+      <div className="h-full flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800">
+        <div className="text-center space-y-4">
+          <AlertCircle className="w-16 h-16 text-red-400 mx-auto" />
+          <p className="text-gray-400">Failed to load weather data</p>
+          <CyberButton onClick={handleRefresh} variant="primary">
+            Try Again
+          </CyberButton>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="h-full overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent p-6 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800">
@@ -260,11 +264,25 @@ export function WeatherApp() {
         </CyberCard>
 
         {/* API Info */}
-        <div className="text-center text-xs text-gray-500 py-4">
-          <p>Weather data simulated for demo purposes</p>
-          <p className="mt-1">
-            Production version would integrate with OpenWeatherMap or WeatherAPI
-          </p>
+        <div className="text-center text-xs text-gray-500 py-4 space-y-2">
+          {isApiConfigured ? (
+            <>
+              <div className="flex items-center justify-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                <p>Live weather data from OpenWeatherMap API</p>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="flex items-center justify-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-yellow-500" />
+                <p>Demo mode - Using simulated weather data</p>
+              </div>
+              <p className="text-[10px]">
+                Configure VITE_OPENWEATHER_API_KEY in .env.local for live data
+              </p>
+            </>
+          )}
         </div>
       </div>
     </div>

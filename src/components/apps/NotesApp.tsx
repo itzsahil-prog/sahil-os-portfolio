@@ -15,6 +15,7 @@ import {
 import { CyberCard } from '../ui/CyberCard';
 import { CyberButton } from '../ui/CyberButton';
 import { CyberBadge } from '../ui/CyberBadge';
+import { MarkdownRenderer } from '../ui/MarkdownRenderer';
 
 interface Note {
   id: string;
@@ -174,71 +175,6 @@ export function NotesApp() {
       note.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()))
   );
 
-  // Simple markdown renderer
-  const renderMarkdown = (content: string) => {
-    return content
-      .split('\n')
-      .map((line, i) => {
-        // Headers
-        if (line.startsWith('# ')) {
-          return (
-            <h1 key={i} className="text-3xl font-bold text-white mt-6 mb-4">
-              {line.slice(2)}
-            </h1>
-          );
-        }
-        if (line.startsWith('## ')) {
-          return (
-            <h2 key={i} className="text-2xl font-bold text-white mt-5 mb-3">
-              {line.slice(3)}
-            </h2>
-          );
-        }
-        if (line.startsWith('### ')) {
-          return (
-            <h3 key={i} className="text-xl font-bold text-white mt-4 mb-2">
-              {line.slice(4)}
-            </h3>
-          );
-        }
-
-        // Code blocks
-        if (line.startsWith('```')) {
-          return <div key={i} className="my-2" />;
-        }
-
-        // Lists
-        if (line.startsWith('- ')) {
-          return (
-            <li key={i} className="text-gray-300 ml-4 mb-1">
-              {line.slice(2).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}
-            </li>
-          );
-        }
-
-        // Bold
-        const withBold = line.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-        // Inline code
-        const withCode = withBold.replace(
-          /`(.*?)`/g,
-          '<code class="px-1.5 py-0.5 bg-gray-800 text-cyan-400 rounded text-sm font-mono">$1</code>'
-        );
-
-        // Empty lines
-        if (line.trim() === '') {
-          return <div key={i} className="h-4" />;
-        }
-
-        return (
-          <p
-            key={i}
-            className="text-gray-300 mb-2"
-            dangerouslySetInnerHTML={{ __html: withCode }}
-          />
-        );
-      });
-  };
-
   return (
     <div className="h-full flex bg-gray-900">
       {/* Sidebar - Notes List */}
@@ -365,9 +301,9 @@ export function NotesApp() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="h-full overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent p-6 bg-gray-900 prose prose-invert max-w-none"
+                  className="h-full overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent p-6 bg-gray-900"
                 >
-                  {renderMarkdown(selectedNote.content)}
+                  <MarkdownRenderer content={selectedNote.content} />
                 </motion.div>
               )}
             </AnimatePresence>
