@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { MapPin, Users, BookOpen, Star, Loader2, Building2, Clock, Mail, Link as LinkIcon, Linkedin, ShieldCheck } from 'lucide-react';
+import { LoadingSkeleton } from '../ui/LoadingSkeleton';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
@@ -57,8 +58,10 @@ export function GithubApp() {
 
   if (loading) {
     return (
-      <div className="h-full w-full bg-[#0d1117] flex items-center justify-center text-[#c9d1d9]">
-        <Loader2 className="w-8 h-8 animate-spin text-[#58a6ff]" />
+      <div className="h-full w-full bg-[#0d1117] p-4 md:p-8">
+        <div className="max-w-[1280px] mx-auto">
+          <LoadingSkeleton variant="list" count={3} />
+        </div>
       </div>
     );
   }

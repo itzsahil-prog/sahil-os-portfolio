@@ -6,6 +6,8 @@ import { BootScreen } from './components/os/BootScreen';
 import { LoginScreen } from './components/os/LoginScreen';
 import { PortfolioLanding } from './pages/PortfolioLanding';
 import { DesktopOS } from './pages/DesktopOS';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { Toast } from './components/ui/Toast';
 import { Sparkles, Zap, Activity } from 'lucide-react';
 
 type AppMode = 'landing' | 'desktop';
@@ -33,39 +35,42 @@ export default function App() {
   };
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-black select-none">
-      {isBooting ? (
-        <BootScreen />
-      ) : !isLoggedIn ? (
-        <LoginScreen />
-      ) : (
-        <AnimatePresence mode="wait">
-          {mode === 'landing' ? (
-            <motion.div
-              key="landing"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-              className="w-full h-full"
-            >
-              <PortfolioLanding onLaunchDesktop={handleLaunchDesktop} />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="desktop"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.05 }}
-              transition={{ duration: 0.5 }}
-              className="w-full h-full"
-            >
-              <DesktopOS onBackToLanding={handleBackToLanding} />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      )}
-    </div>
+    <ErrorBoundary>
+      <div className="relative w-screen h-screen overflow-hidden bg-black select-none">
+        {isBooting ? (
+          <BootScreen />
+        ) : !isLoggedIn ? (
+          <LoginScreen />
+        ) : (
+          <AnimatePresence mode="wait">
+            {mode === 'landing' ? (
+              <motion.div
+                key="landing"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.5 }}
+                className="w-full h-full"
+              >
+                <PortfolioLanding onLaunchDesktop={handleLaunchDesktop} />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="desktop"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 1.05 }}
+                transition={{ duration: 0.5 }}
+                className="w-full h-full"
+              >
+                <DesktopOS onBackToLanding={handleBackToLanding} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        )}
+        <Toast />
+      </div>
+    </ErrorBoundary>
   );
 }
 

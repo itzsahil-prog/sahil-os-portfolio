@@ -18,6 +18,8 @@ import {
 import { CyberCard } from '../ui/CyberCard';
 import { CyberButton } from '../ui/CyberButton';
 import { CyberBadge } from '../ui/CyberBadge';
+import { LoadingSkeleton } from '../ui/LoadingSkeleton';
+import { showToast } from '../ui/Toast';
 import { fetchWeatherData, isWeatherApiConfigured, type WeatherData, type ForecastDay } from '../../lib/weatherApi';
 
 const getWeatherIcon = (icon: string, size: string = 'w-12 h-12'): React.ReactElement => {
@@ -58,8 +60,10 @@ export function WeatherApp() {
       setWeather(data.current);
       setForecast(data.forecast);
       setLastUpdated(new Date());
+      showToast('Weather data refreshed', 'success');
     } catch (err) {
       setError('Failed to load weather data');
+      showToast('Failed to load weather data', 'error');
       console.error(err);
     } finally {
       setLoading(false);
@@ -72,11 +76,8 @@ export function WeatherApp() {
 
   if (loading && !weather) {
     return (
-      <div className="h-full flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800">
-        <div className="text-center space-y-4">
-          <RefreshCw className="w-16 h-16 text-cyan-400 animate-spin mx-auto" />
-          <p className="text-gray-400">Loading weather data...</p>
-        </div>
+      <div className="h-full flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800 p-6">
+        <LoadingSkeleton variant="card" count={1} />
       </div>
     );
   }

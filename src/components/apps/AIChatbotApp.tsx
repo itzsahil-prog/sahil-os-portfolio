@@ -4,6 +4,7 @@ import { Send, Bot, User, Sparkles, Zap, Lightbulb, Trash2 } from 'lucide-react'
 import { CyberCard } from '../ui/CyberCard';
 import { CyberButton } from '../ui/CyberButton';
 import { CyberBadge } from '../ui/CyberBadge';
+import { showToast } from '../ui/Toast';
 import { getAIResponse, getSuggestedQuestions, isAIConfigured } from '../../lib/aiChatbot';
 
 interface ChatMessage {
@@ -73,6 +74,7 @@ export function AIChatbotApp() {
       }, 1000);
     } catch (error) {
       console.error('Chat error:', error);
+      showToast('Failed to get AI response', 'error');
       const errorMessage: ChatMessage = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
@@ -96,6 +98,7 @@ export function AIChatbotApp() {
       timestamp: new Date(),
     };
     setMessages([welcomeMessage]);
+    showToast('Chat cleared', 'info');
   };
 
   const suggestedQuestions = getSuggestedQuestions();

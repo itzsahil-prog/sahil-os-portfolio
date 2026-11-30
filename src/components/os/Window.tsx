@@ -1,6 +1,7 @@
 import { motion, useDragControls, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { Minus, Square, X, Home } from 'lucide-react';
 import { useOSStore, WindowState } from '../../store/osStore';
+import { ErrorBoundary } from '../ErrorBoundary';
 import { cn } from '../../lib/utils';
 import { RefObject, useEffect, useRef } from 'react';
 
@@ -168,7 +169,9 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
         <div className="absolute inset-0 opacity-5 pointer-events-none" style={{
           background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(57,255,20,0.03) 2px, rgba(57,255,20,0.03) 4px)'
         }} />
-        {children}
+        <ErrorBoundary>
+          {children}
+        </ErrorBoundary>
       </div>
     </motion.div>
   );

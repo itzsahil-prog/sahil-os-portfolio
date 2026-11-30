@@ -21,6 +21,7 @@ import { CommandPalette } from '../components/ui/CommandPalette';
 import { ShowcaseDemo } from '../components/demos/ShowcaseDemo';
 import { DesignSystemDemo } from '../components/demos/DesignSystemDemo';
 import { ParticleField } from '../components/effects/ParticleField';
+import { useKeyboardShortcuts } from '../lib/keyboardShortcuts';
 
 // App components
 import { TerminalApp } from '../components/apps/TerminalApp';
@@ -96,7 +97,102 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
   const [showDesignSystem, setShowDesignSystem] = useState(false);
   const [enableParticles, setEnableParticles] = useState(false);
 
-  // Keyboard shortcuts
+  // Register keyboard shortcuts using our centralized system
+  useKeyboardShortcuts([
+    {
+      key: 'k',
+      ctrlKey: true,
+      description: 'Open command palette',
+      callback: () => setShowCommandPalette(prev => !prev),
+    },
+    {
+      key: 'b',
+      description: 'Toggle background mode',
+      callback: () => {
+        setUseDynamicBackground(prev => !prev);
+        setShowIndicator(true);
+        setTimeout(() => setShowIndicator(false), 2000);
+      },
+    },
+    {
+      key: 'p',
+      description: 'Toggle performance monitor',
+      callback: () => setShowPerformance(prev => !prev),
+    },
+    {
+      key: 's',
+      description: 'Toggle showcase',
+      callback: () => setShowShowcase(prev => !prev),
+    },
+    {
+      key: 'd',
+      description: 'Toggle design system',
+      callback: () => setShowDesignSystem(prev => !prev),
+    },
+    {
+      key: 't',
+      description: 'Toggle particles',
+      callback: () => setEnableParticles(prev => !prev),
+    },
+    {
+      key: '1',
+      description: 'Set mesh background',
+      callback: () => {
+        if (useDynamicBackground) {
+          setBackgroundType('mesh');
+          setShowIndicator(true);
+          setTimeout(() => setShowIndicator(false), 2000);
+        }
+      },
+    },
+    {
+      key: '2',
+      description: 'Set wave background',
+      callback: () => {
+        if (useDynamicBackground) {
+          setBackgroundType('wave');
+          setShowIndicator(true);
+          setTimeout(() => setShowIndicator(false), 2000);
+        }
+      },
+    },
+    {
+      key: '3',
+      description: 'Set colorshift background',
+      callback: () => {
+        if (useDynamicBackground) {
+          setBackgroundType('colorshift');
+          setShowIndicator(true);
+          setTimeout(() => setShowIndicator(false), 2000);
+        }
+      },
+    },
+    {
+      key: '4',
+      description: 'Set aurora background',
+      callback: () => {
+        if (useDynamicBackground) {
+          setBackgroundType('aurora');
+          setShowIndicator(true);
+          setTimeout(() => setShowIndicator(false), 2000);
+        }
+      },
+    },
+    {
+      key: '5',
+      description: 'Set hybrid background',
+      callback: () => {
+        if (useDynamicBackground) {
+          setBackgroundType('hybrid');
+          setShowIndicator(true);
+          setTimeout(() => setShowIndicator(false), 2000);
+        }
+      },
+    },
+  ]);
+
+  // Old keyboard shortcuts logic - can be removed
+  /*
   useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -132,6 +228,7 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
     window.addEventListener('keydown', handleKeyPress);
     return () => window.removeEventListener('keydown', handleKeyPress);
   }, [useDynamicBackground]);
+  */
 
   // Wallpaper auto-change
   useEffect(() => {

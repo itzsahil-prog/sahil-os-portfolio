@@ -18,6 +18,8 @@ import { CyberCard } from '../ui/CyberCard';
 import { CyberButton } from '../ui/CyberButton';
 import { CyberBadge } from '../ui/CyberBadge';
 import { MarkdownRenderer } from '../ui/MarkdownRenderer';
+import { LoadingSkeleton } from '../ui/LoadingSkeleton';
+import { showToast } from '../ui/Toast';
 import { useBlogStore, type BlogPost } from '../../store/blogStore';
 
 export function BlogApp() {
@@ -61,6 +63,7 @@ export function BlogApp() {
 
   const handleLike = (postId: string) => {
     likePost(postId);
+    showToast('Post liked!', 'success');
   };
 
   const formatDate = (date: Date) => {
