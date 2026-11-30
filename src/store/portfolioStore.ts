@@ -128,43 +128,81 @@ export const usePortfolioStore = create<PortfolioState>()(
     (set) => ({
       profile: {
         name: "Sahil Goyal",
-        headline: "Full-Stack Developer | React & Node.js Enthusiast",
-        location: "India",
-        about: "Passionate software engineer with a strong focus on building scalable web applications. Experienced in modern frontend frameworks and robust backend architectures. I love creating immersive and interactive user experiences.",
+        headline: "Full-Stack Developer | MERN Developer | AI Application Developer",
+        location: "Haryana, India",
+        about: "Passionate software engineer specializing in MERN stack development and AI-powered applications. Currently pursuing B.Tech in Computer Science and Engineering at MMDU Haryana. I build scalable web applications with modern technologies, focusing on creating immersive user experiences with clean, maintainable code. Founder of VeloxCode Agency.",
         connections: "500+",
         profileImageUrl: "https://github.com/itzsahil-prog.png"
       },
       experience: [
-        { role: "Senior Frontend Developer", company: "Tech Corp", duration: "2022 - Present", description: "Architected and developed scalable web applications using React and Node.js." },
-        { role: "Full Stack Engineer", company: "Startup Inc", duration: "2020 - 2022", description: "Improved application performance by 40% through code optimization and lazy loading." }
+        // TODO: Add your actual work experience here
+        // If you have internships or jobs, replace these placeholders
+        // If you're a student with no experience, we'll showcase projects instead
+        { 
+          role: "Founder & Lead Developer", 
+          company: "VeloxCode Agency", 
+          duration: "2023 - Present", 
+          description: "Founded and leading a development agency focused on creating modern web applications for clients. Specializing in MERN stack development and AI-powered solutions." 
+        },
+        // Add more experiences as needed
       ],
       education: [
-        { degree: "Bachelor of Science in Computer Science", institution: "University of Technology", duration: "2017 - 2021" }
+        { 
+          degree: "B.Tech in Computer Science and Engineering", 
+          institution: "Maharishi Markandeshwar (Deemed to be University) - MMDU", 
+          duration: "20XX - 20XX" // TODO: Add your actual years (e.g., "2021 - 2025")
+        }
       ],
+      // TODO: Add your actual certifications here
+      // If you don't have any certifications yet, we'll leave this empty or add "In Progress" items
       certifications: [
-        { name: "Google Cloud Certified Associate Cloud Engineer", issuer: "Google Cloud", date: "2024", credentialUrl: "https://cloud.google.com" },
-        { name: "Meta Front-End Developer Professional Certificate", issuer: "Meta / Coursera", date: "2023", credentialUrl: "https://coursera.org" },
-        { name: "Advanced React & Redux", issuer: "Udemy", date: "2022", credentialUrl: "https://udemy.com" }
+        // Example format:
+        // { name: "Certificate Name", issuer: "Issuer", date: "2024", credentialUrl: "https://verify-link.com" },
       ],
       skills: [
-        { title: "Frontend", skills: "React, Next.js, TypeScript, Tailwind CSS, Framer Motion, Redux, Zustand" },
-        { title: "Backend", skills: "Node.js, Express, Python, MongoDB, PostgreSQL, Firebase" },
-        { title: "Tools & DevOps", skills: "Git, Docker, AWS, Vercel, CI/CD, Jest" },
-        { title: "Design", skills: "Figma, UI/UX Principles, Wireframing, Prototyping" }
+        { title: "Programming Languages", skills: "JavaScript, TypeScript, Python" },
+        { title: "Frontend Development", skills: "React, HTML5, CSS3, Tailwind CSS, Framer Motion, Zustand" },
+        { title: "Backend Development", skills: "Node.js, Express.js, FastAPI, RESTful APIs" },
+        { title: "Databases", skills: "MongoDB, Firebase Firestore, PostgreSQL" },
+        { title: "AI & Automation", skills: "OpenAI API, Google Gemini API, Prompt Engineering" },
+        { title: "Tools & Platforms", skills: "Git & GitHub, VS Code, Postman, Vercel, Firebase" },
+        { title: "Data Analytics", skills: "Power BI, Data Visualization" },
+        // TODO: Only keep skills you actually use - remove any you haven't worked with
       ],
       contact: {
         email: "itzsahilg1@gmail.com",
-        linkedin: "https://linkedin.com/in/sahil-goyal-6099642bb",
+        linkedin: "https://www.linkedin.com/in/sahil-g-6099642bb",
         github: "https://github.com/itzsahil-prog",
-        resumeUrl: "#",
+        resumeUrl: "/resume/Sahil_Goyal_Resume.pdf", // TODO: Add your actual resume PDF to public/resume/
         phone: "8685088180",
-        whatsapp: "https://wa.me/qr/OSIMOJGG2WROE1"
+        whatsapp: "https://wa.me/918685088180" // Updated to standard WhatsApp format
       },
+      // TODO: Add your actual projects here - especially Khetopedia, RemoteX, and NodeDR
       projects: [
-        { name: "Desktop OS Portfolio", tech: "React, Tailwind, Zustand", link: "sahil.dev", desc: "A highly interactive portfolio website simulating a Desktop OS." },
-        { name: "AI Code Assistant", tech: "Next.js, OpenAI API", link: "github.com/itzsahil-prog", desc: "An intelligent code completion tool powered by LLMs." },
-        { name: "E-Commerce Platform", tech: "MERN Stack, Redux", link: "github.com/itzsahil-prog/shop", desc: "Full-stack e-commerce solution with payment integration." },
-        { name: "Real-time Chat App", tech: "Socket.io, React, Node", link: "github.com/itzsahil-prog/chat", desc: "Scalable real-time messaging application." }
+        { 
+          name: "SAHIL OS - Cyberpunk Portfolio", 
+          tech: "React, TypeScript, Tailwind CSS, Framer Motion, Firebase, Zustand", 
+          link: "https://github.com/itzsahil-prog/sahil-os-portfolio", 
+          desc: "An interactive desktop OS portfolio with cyberpunk aesthetics. Features 60+ components, real-time Firebase integration, window management, and advanced animations. Built with React 19 and modern web technologies." 
+        },
+        { 
+          name: "Khetopedia", 
+          tech: "MERN Stack", // TODO: Add actual tech stack
+          link: "#", // TODO: Add GitHub/live URL
+          desc: "TODO: Add description - What is Khetopedia? What problem does it solve?" 
+        },
+        { 
+          name: "RemoteX", 
+          tech: "TODO", // TODO: Add actual tech stack
+          link: "#", // TODO: Add GitHub/live URL
+          desc: "TODO: Add description - What is RemoteX? What functionality does it provide?" 
+        },
+        { 
+          name: "NodeDR Restaurant OS", 
+          tech: "Node.js, Express, MongoDB", // TODO: Verify tech stack
+          link: "#", // TODO: Add GitHub/live URL
+          desc: "TODO: Add description - Restaurant management system? POS? What features does it have?" 
+        },
       ],
       customApps: [],
       systemAppsConfig: {
