@@ -22,8 +22,8 @@ export function StreamApp() {
     seasons: '1 Season',
     desc: repo.desc,
     tech: repo.tech.split(',').map(t => t.trim()),
-    github: repo.link.includes('github.com') ? `https://${repo.link}` : '#',
-    demo: repo.link.includes('github.com') ? '#' : `https://${repo.link}`,
+    github: repo.link.includes('github.com') ? (repo.link.startsWith('http') ? repo.link : `https://${repo.link}`) : '#',
+    demo: repo.link.includes('github.com') ? '#' : (repo.link.startsWith('http') ? repo.link : `https://${repo.link}`),
     image: `https://picsum.photos/seed/${repo.name.replace(/\s+/g, '')}/800/450`,
   }));
 

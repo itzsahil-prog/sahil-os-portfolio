@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Mic, MicOff } from 'lucide-react';
 
@@ -12,6 +12,13 @@ export function VoiceCommand({ onCommand, commands, className = '' }: VoiceComma
   const [isListening, setIsListening] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [recognition, setRecognition] = useState<any>(null);
+  const commandsRef = useRef(commands);
+  const onCommandRef = useRef(onCommand);
+
+  useEffect(() => {
+    commandsRef.current = commands;
+    onCommandRef.current = onCommand;
+  }, [commands, onCommand]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -37,13 +44,13 @@ export function VoiceCommand({ onCommand, commands, className = '' }: VoiceComma
         const command = transcriptText.toLowerCase().trim();
         
         // Execute command if it matches
-        if (commands && commands[command]) {
-          commands[command]();
+        if (commandsRef.current && commandsRef.current[command]) {
+          commandsRef.current[command]();
         }
         
         // Callback for custom handling
-        if (onCommand) {
-          onCommand(command);
+        if (onCommandRef.current) {
+          onCommandRef.current(command);
         }
         
         setTranscript('');
@@ -62,7 +69,7 @@ export function VoiceCommand({ onCommand, commands, className = '' }: VoiceComma
         recognitionInstance.stop();
       }
     };
-  }, [onCommand, commands]);
+  }, []);
 
   const toggleListening = () => {
     if (!recognition) return;

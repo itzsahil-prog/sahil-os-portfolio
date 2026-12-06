@@ -16,7 +16,7 @@ import {
 } from '../components/sections';
 import { CyberButton } from '../components/ui/CyberButton';
 import { usePrefersReducedMotion } from '../lib/accessibility';
-import { Monitor, ChevronDown } from 'lucide-react';
+import { Monitor } from 'lucide-react';
 
 interface PortfolioLandingProps {
   onLaunchDesktop: () => void;
@@ -77,30 +77,6 @@ export function PortfolioLanding({ onLaunchDesktop }: PortfolioLandingProps) {
           ))}
         </div>
       </motion.nav>
-
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-        animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.5 }}
-        className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 hidden md:block"
-      >
-        <motion.button
-          onClick={() => scrollToSection('about')}
-          className="flex flex-col items-center gap-2 text-cyber-lime hover:text-cyber-blue transition-colors"
-          animate={prefersReducedMotion ? {} : {
-            y: [0, 10, 0],
-          }}
-          transition={prefersReducedMotion ? {} : {
-            duration: 2,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <span className="font-cyber-mono text-xs">Scroll to explore</span>
-          <ChevronDown className="w-6 h-6" />
-        </motion.button>
-      </motion.div>
 
       {/* Main Content - All Sections */}
       <main className="relative">

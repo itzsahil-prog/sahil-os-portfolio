@@ -331,7 +331,7 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
-        <TopBar />
+        <TopBar onBackToLanding={onBackToLanding} />
         <Desktop />
         <AnimatePresence mode="sync">
           {windows.map((window) => {

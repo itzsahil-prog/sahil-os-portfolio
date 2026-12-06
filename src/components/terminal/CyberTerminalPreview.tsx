@@ -24,7 +24,7 @@ export function CyberTerminalPreview() {
   const [currentLine, setCurrentLine] = useState(0);
   const [isTyping, setIsTyping] = useState(true);
   const inputRef = useRef<HTMLInputElement>(null);
-  const outputEndRef = useRef<HTMLDivElement>(null);
+  const terminalContainerRef = useRef<HTMLDivElement>(null);
 
   // Type animation for welcome message
   useEffect(() => {
@@ -38,10 +38,12 @@ export function CyberTerminalPreview() {
     }
   }, [currentLine]);
 
-  // Auto-scroll to bottom
+  // Auto-scroll only inside terminal container
   useEffect(() => {
-    outputEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [output]);
+    if (terminalContainerRef.current) {
+      terminalContainerRef.current.scrollTop = terminalContainerRef.current.scrollHeight;
+    }
+  }, [output, currentLine]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -143,12 +145,13 @@ export function CyberTerminalPreview() {
       
       {/* Terminal content */}
       <div 
+        ref={terminalContainerRef}
         className="p-4 h-80 overflow-y-auto font-cyber-mono text-sm bg-black/50"
         onClick={() => inputRef.current?.focus()}
       >
         {/* Output */}
         <div className="space-y-1">
-          {output.slice(0, currentLine).map((line, i) => (
+          {(isTyping ? output.slice(0, currentLine) : output).map((line, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, x: -10 }}
@@ -178,7 +181,6 @@ export function CyberTerminalPreview() {
               onChange={(e) => setInput(e.target.value)}
               className="flex-1 bg-transparent border-none outline-none text-gray-300 placeholder-gray-600"
               placeholder="Type 'help' for commands..."
-              autoFocus
             />
             <motion.span
               className="inline-block w-2 h-4 bg-cyber-lime"
@@ -187,8 +189,6 @@ export function CyberTerminalPreview() {
             />
           </form>
         )}
-        
-        <div ref={outputEndRef} />
       </div>
     </motion.div>
   );

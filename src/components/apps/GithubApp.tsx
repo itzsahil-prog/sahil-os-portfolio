@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { MapPin, Users, BookOpen, Star, Loader2, Building2, Clock, Mail, Link as LinkIcon, Linkedin, ShieldCheck } from 'lucide-react';
-import { LoadingSkeleton } from '../ui/LoadingSkeleton';
+import { ListSkeleton } from '../ui/LoadingSkeleton';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
@@ -60,7 +60,7 @@ export function GithubApp() {
     return (
       <div className="h-full w-full bg-[#0d1117] p-4 md:p-8">
         <div className="max-w-[1280px] mx-auto">
-          <LoadingSkeleton variant="list" count={3} />
+          <ListSkeleton count={3} />
         </div>
       </div>
     );

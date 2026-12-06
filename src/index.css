@@ -1,6 +1,7 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 @import "./styles/cyberpunk-tokens.css";
+@plugin "@tailwindcss/typography";
+@config "../tailwind.config.ts";
 
 @layer utilities {
   .scrollbar-hide {

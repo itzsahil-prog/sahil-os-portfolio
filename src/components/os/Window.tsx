@@ -95,8 +95,8 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
       onMouseDown={() => focusWindow(window.id)}
       style={{ 
         zIndex: window.zIndex,
-        maxWidth: 'calc(100vw - 32px)',
-        maxHeight: 'calc(100vh - 120px)',
+        maxWidth: window.isMaximized ? '100%' : 'calc(100vw - 32px)',
+        maxHeight: window.isMaximized ? 'calc(100vh - 28px)' : 'calc(100vh - 120px)',
         perspective: '1500px',
         transformStyle: 'preserve-3d',
         ...(window.isMaximized ? {} : {

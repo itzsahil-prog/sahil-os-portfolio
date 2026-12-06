@@ -1,9 +1,13 @@
 import { useState, useEffect } from 'react';
 import { format } from 'date-fns';
-import { Wifi, Battery, BatteryCharging, Search } from 'lucide-react';
+import { Wifi, Battery, BatteryCharging, Search, LayoutGrid } from 'lucide-react';
 import { useOSStore } from '../../store/osStore';
 
-export function TopBar() {
+interface TopBarProps {
+  onBackToLanding?: () => void;
+}
+
+export function TopBar({ onBackToLanding }: TopBarProps) {
   const [time, setTime] = useState(new Date());
   const [batteryLevel, setBatteryLevel] = useState<number | null>(null);
   const [isCharging, setIsCharging] = useState(false);
@@ -65,6 +69,16 @@ export function TopBar() {
         <span className="hidden sm:inline hover:bg-cyber-lime/10 px-2.5 py-1 rounded-md cursor-default transition-smooth hover:scale-105 active:scale-95 text-gray-400 hover:text-cyber-lime">Help</span>
       </div>
       <div className="flex items-center gap-4 text-gray-400">
+        {onBackToLanding && (
+          <button
+            onClick={onBackToLanding}
+            className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-cyber-lime/10 hover:bg-cyber-lime/20 border border-cyber-lime/30 text-cyber-lime text-xs font-cyber-mono transition-colors"
+            title="Return to Portfolio Landing Page"
+          >
+            <LayoutGrid className="w-3 h-3" />
+            <span>Portfolio</span>
+          </button>
+        )}
         <Wifi className="w-4 h-4 hover:scale-110 transition-transform duration-200 hover:text-cyber-blue" />
         <div className="relative group flex items-center cursor-default">
           {isCharging ? <BatteryCharging className="w-4 h-4 hover:scale-110 transition-transform duration-200 hover:text-cyber-lime" /> : <Battery className="w-4 h-4 hover:scale-110 transition-transform duration-200 hover:text-cyber-lime" />}

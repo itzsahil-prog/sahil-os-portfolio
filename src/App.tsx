@@ -1,14 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useOSStore } from './store/osStore';
-import { usePortfolioStore } from './store/portfolioStore';
 import { BootScreen } from './components/os/BootScreen';
 import { LoginScreen } from './components/os/LoginScreen';
 import { PortfolioLanding } from './pages/PortfolioLanding';
 import { DesktopOS } from './pages/DesktopOS';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Toast } from './components/ui/Toast';
-import { Sparkles, Zap, Activity } from 'lucide-react';
 
 type AppMode = 'landing' | 'desktop';
 
@@ -34,9 +32,17 @@ export default function App() {
     setMode('landing');
   };
 
+  const isLandingMode = !isBooting && isLoggedIn && mode === 'landing';
+
   return (
     <ErrorBoundary>
-      <div className="relative w-screen h-screen overflow-hidden bg-black select-none">
+      <div
+        className={
+          isLandingMode
+            ? 'relative min-h-screen w-full overflow-x-hidden bg-black'
+            : 'relative w-screen h-screen overflow-hidden bg-black select-none'
+        }
+      >
         {isBooting ? (
           <BootScreen />
         ) : !isLoggedIn ? (
@@ -50,7 +56,7 @@ export default function App() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5 }}
-                className="w-full h-full"
+                className="w-full min-h-screen"
               >
                 <PortfolioLanding onLaunchDesktop={handleLaunchDesktop} />
               </motion.div>
