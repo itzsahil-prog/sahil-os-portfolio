@@ -17,10 +17,10 @@ ABOUT SAHIL:
 - Currently studying B.Tech in Computer Science at MMDU University, Haryana (2024-2028)
 - CGPA: 7.98
 - Location: Ambala, Haryana, India
-- Email: sahilgoyalwork01@gmail.com
-- Phone: +91-7015796345
-- LinkedIn: https://www.linkedin.com/in/sahil-goyal-569815258/
-- GitHub: https://github.com/sahilgoyaldev
+- Email: itzsahilg1@gmail.com
+- Phone: +91-8685088180
+- LinkedIn: https://www.linkedin.com/in/sahilg-6099642bb
+- GitHub: https://github.com/itzsahil-prog
 
 WORK EXPERIENCE (6 Internships):
 1. Machine Learning Developer Intern at Vault-Tec Security (Jun 2024 - Aug 2024)
@@ -48,10 +48,10 @@ WORK EXPERIENCE (6 Internships):
    - Sales and marketing initiatives
 
 PROJECTS (6 Major Projects):
-1. SAHIL OS - Interactive cyberpunk-themed developer portfolio with 21 functional desktop apps
-   - React 19, TypeScript, Framer Motion
+1. SAHIL OS - Interactive cyberpunk-themed developer portfolio with 24 functional desktop apps
+   - React 19, TypeScript, Motion, Tailwind CSS, Firebase, Zustand
    - Full OS experience in browser
-   - https://github.com/sahilgoyaldev/sahil-os
+   - https://github.com/itzsahil-prog/sahil-os-portfolio
    
 2. Amoura - AI-powered mental health support platform
    - Gemini AI integration
@@ -207,12 +207,12 @@ function getFallbackResponse(userMessage: string): string {
 
   // Contact questions
   if (lowerMessage.includes('contact') || lowerMessage.includes('hire') || lowerMessage.includes('email')) {
-    return "You can reach Sahil at sahilgoyalwork01@gmail.com or +91-7015796345. Connect on LinkedIn or check out his GitHub for code samples. He's actively seeking full-stack development opportunities!";
+    return "You can reach Sahil at itzsahilg1@gmail.com or +91-8685088180. Connect on LinkedIn or check out his GitHub (@itzsahil-prog) for code samples. He's actively seeking full-stack development opportunities!";
   }
 
   // Portfolio questions
   if (lowerMessage.includes('portfolio') || lowerMessage.includes('sahil os')) {
-    return "SAHIL OS is an interactive cyberpunk-themed portfolio with 21 functional desktop apps including WhatsApp, Weather, Maps, Music Player, and Notes. It's built with React 19, TypeScript, and Framer Motion. Try opening some apps!";
+    return "SAHIL OS is an interactive cyberpunk-themed portfolio with 24 functional desktop apps including WhatsApp, Weather, Maps, Music Player, Blog, and Notes. It's built with React 19, TypeScript, and Motion. Try opening some apps!";
   }
 
   // AI/ML questions

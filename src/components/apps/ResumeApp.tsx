@@ -1,4 +1,4 @@
-import { FileText, Download } from 'lucide-react';
+import { FileText, Download, Printer } from 'lucide-react';
 import { usePortfolioStore } from '../../store/portfolioStore';
 
 export function ResumeApp() {
@@ -11,9 +11,17 @@ export function ResumeApp() {
           <FileText className="w-5 h-5 text-red-500" />
           <span className="font-medium">{profile.name.replace(/\s+/g, '_')}_Resume.pdf</span>
         </div>
-        <a href={contact.resumeUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-3 py-1.5 bg-blue-600 text-white rounded text-sm hover:bg-blue-700 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-          <Download className="w-4 h-4" /> Download
-        </a>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => window.print()}
+            className="flex items-center gap-2 px-3 py-1.5 bg-gray-100 text-gray-700 border border-gray-300 rounded text-sm hover:bg-gray-200 transition-colors"
+          >
+            <Printer className="w-4 h-4" /> Print
+          </button>
+          <a href={contact.resumeUrl} download="Sahil_Goyal_Resume.pdf" target="_blank" rel="noreferrer" className="flex items-center gap-2 px-3 py-1.5 bg-blue-600 text-white rounded text-sm hover:bg-blue-700 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+            <Download className="w-4 h-4" /> Download PDF
+          </a>
+        </div>
       </div>
       
       <div className="flex-1 overflow-y-auto p-8 flex justify-center">

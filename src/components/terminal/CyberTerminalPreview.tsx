@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { Terminal as TerminalIcon } from 'lucide-react';
+import { usePortfolioStore } from '../../store/portfolioStore';
 
 const welcomeMessages = [
   '$ Welcome to SAHIL OS v2.0.0',
@@ -19,6 +20,7 @@ const availableCommands = [
 ];
 
 export function CyberTerminalPreview() {
+  const { profile, projects, skills, contact } = usePortfolioStore();
   const [input, setInput] = useState('');
   const [output, setOutput] = useState<string[]>(welcomeMessages);
   const [currentLine, setCurrentLine] = useState(0);
@@ -64,9 +66,8 @@ export function CyberTerminalPreview() {
       case 'about':
         newOutput.push(
           '',
-          'Full-Stack Developer passionate about creating',
-          'innovative solutions with modern technologies.',
-          'Specializing in React, TypeScript, and Node.js.',
+          `${profile.name} — ${profile.headline}`,
+          profile.about,
           ''
         );
         break;
@@ -75,11 +76,9 @@ export function CyberTerminalPreview() {
         newOutput.push(
           '',
           'Featured Projects:',
-          '  • Project Alpha - E-commerce platform',
-          '  • Project Beta - Real-time chat application',
-          '  • Project Gamma - AI-powered dashboard',
+          ...projects.slice(0, 4).map(p => `  • ${p.name} (${p.tech})`),
           '',
-          'Scroll down to see full project showcase!',
+          'Scroll down to see the full project showcase!',
           ''
         );
         break;
@@ -88,9 +87,7 @@ export function CyberTerminalPreview() {
         newOutput.push(
           '',
           'Technical Skills:',
-          '  Frontend: React, TypeScript, Next.js, Tailwind CSS',
-          '  Backend: Node.js, Express, Firebase, PostgreSQL',
-          '  Tools: Git, Docker, VS Code, Figma',
+          ...skills.slice(0, 4).map(s => `  ${s.title}: ${s.skills}`),
           ''
         );
         break;
@@ -99,9 +96,9 @@ export function CyberTerminalPreview() {
         newOutput.push(
           '',
           'Let\'s connect!',
-          '  Email: contact@sahilos.dev',
-          '  GitHub: github.com/itzsahil-prog',
-          '  LinkedIn: linkedin.com/in/sahil-goyal',
+          `  Email: ${contact.email}`,
+          `  GitHub: ${contact.github}`,
+          `  LinkedIn: ${contact.linkedin}`,
           '',
           'Or scroll to the contact section below.',
           ''

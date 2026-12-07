@@ -28,6 +28,14 @@ export function BlogApp() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  const [savedPostIds, setSavedPostIds] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem('sahil-os-saved-posts');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
 
   const publishedPosts = posts.filter((post) => post.published);
 
@@ -64,6 +72,34 @@ export function BlogApp() {
   const handleLike = (postId: string) => {
     likePost(postId);
     showToast('Post liked!', 'success');
+  };
+
+  const handleToggleSave = (postId: string) => {
+    setSavedPostIds((prev) => {
+      const exists = prev.includes(postId);
+      const next = exists ? prev.filter((id) => id !== postId) : [...prev, postId];
+      try {
+        localStorage.setItem('sahil-os-saved-posts', JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      showToast(exists ? 'Removed from saved posts' : 'Post saved!', 'success');
+      return next;
+    });
+  };
+
+  const handleShare = async (post: BlogPost) => {
+    const shareUrl = `${window.location.origin}/#blog-${post.slug}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: post.title, text: post.excerpt, url: shareUrl });
+      } else {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('Post link copied to clipboard!', 'success');
+      }
+    } catch {
+      showToast('Share cancelled', 'info');
+    }
   };
 
   const formatDate = (date: Date) => {
@@ -302,11 +338,19 @@ export function BlogApp() {
                     <Heart className="w-5 h-5" />
                     {selectedPost.likes}
                   </CyberButton>
-                  <CyberButton variant="ghost" className="gap-2">
-                    <Bookmark className="w-5 h-5" />
-                    Save
+                  <CyberButton
+                    onClick={() => handleToggleSave(selectedPost.id)}
+                    variant="ghost"
+                    className="gap-2"
+                  >
+                    <Bookmark className={`w-5 h-5 ${savedPostIds.includes(selectedPost.id) ? 'fill-current text-cyber-lime' : ''}`} />
+                    {savedPostIds.includes(selectedPost.id) ? 'Saved' : 'Save'}
                   </CyberButton>
-                  <CyberButton variant="ghost" className="gap-2">
+                  <CyberButton
+                    onClick={() => handleShare(selectedPost)}
+                    variant="ghost"
+                    className="gap-2"
+                  >
                     <Share2 className="w-5 h-5" />
                     Share
                   </CyberButton>

@@ -11,7 +11,10 @@ import { CyberH2, CyberText } from '../ui/CyberText';
 import { CyberInput, CyberTextarea } from '../ui/CyberInput';
 import { CyberButton } from '../ui/CyberButton';
 import { CyberBadge } from '../ui/CyberBadge';
+import { showToast } from '../ui/Toast';
 import { usePrefersReducedMotion } from '../../lib/accessibility';
+import { db } from '../../firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { 
   Mail, 
   Linkedin, 
@@ -37,16 +40,25 @@ export function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    setIsSubmitting(false);
-    setSubmitted(true);
-    setFormData({ name: '', email: '', message: '' });
-    
-    // Reset success message after 5 seconds
-    setTimeout(() => setSubmitted(false), 5000);
+
+    try {
+      await addDoc(collection(db, 'contact_messages'), {
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: 'Portfolio Landing Inquiry',
+        message: formData.message.trim(),
+        createdAt: serverTimestamp(),
+      });
+      setSubmitted(true);
+      setFormData({ name: '', email: '', message: '' });
+      showToast('Message sent successfully!', 'success');
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch (error) {
+      console.error('Error saving contact message:', error);
+      showToast('Could not reach server. Please email directly.', 'error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const socialLinks = [

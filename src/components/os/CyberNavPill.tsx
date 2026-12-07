@@ -17,6 +17,12 @@ import {
   Shield,
   Activity,
   Award,
+  Bot,
+  BookOpen,
+  Cloud,
+  MapPin,
+  Music,
+  FileEdit,
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -37,10 +43,16 @@ const APP_ICONS = {
   admin: Shield,
   aitaskmanager: Activity,
   excerts: Award,
+  aichat: Bot,
+  blog: BookOpen,
+  weather: Cloud,
+  maps: MapPin,
+  music: Music,
+  notes: FileEdit,
 };
 
 export function CyberNavPill() {
-  const { windows, openWindow } = useOSStore();
+  const { windows, activeWindowId, openWindow } = useOSStore();
   const [hoveredApp, setHoveredApp] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
 
@@ -58,12 +70,17 @@ export function CyberNavPill() {
 
   const allApps = [
     ...pinnedApps,
+    { id: 'aichat', name: 'AI Chat' },
+    { id: 'blog', name: 'Blog' },
+    { id: 'weather', name: 'Weather' },
+    { id: 'maps', name: 'Maps' },
+    { id: 'music', name: 'Music' },
+    { id: 'notes', name: 'Notes' },
     { id: 'browser', name: 'Browser' },
     { id: 'calculator', name: 'Calculator' },
     { id: 'clock', name: 'Clock' },
     { id: 'calendar', name: 'Calendar' },
     { id: 'github', name: 'GitHub' },
-    { id: 'admin', name: 'Admin' },
     { id: 'aitaskmanager', name: 'Task Manager' },
     { id: 'excerts', name: 'Credentials' },
   ];
@@ -83,8 +100,7 @@ export function CyberNavPill() {
 
   const isAppOpen = (appId: string) => windows.some(w => w.appId === appId && !w.isMinimized);
   const isAppActive = (appId: string) => {
-    const appWindows = windows.filter(w => w.appId === appId && !w.isMinimized);
-    return appWindows.some(w => w.id === windows[windows.length - 1]?.id);
+    return windows.some(w => w.appId === appId && !w.isMinimized && w.id === activeWindowId);
   };
 
   return (

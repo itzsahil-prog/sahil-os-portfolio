@@ -69,34 +69,18 @@ export function LoginScreen() {
       return;
     }
 
-    if (trimmedName.includes(' ')) {
-      setError('Please enter a single word without spaces');
+    if (!/^[a-zA-Z\s]{2,30}$/.test(trimmedName)) {
+      setError('Please enter a valid name (letters only, 2-30 characters)');
       return;
     }
 
-    if (/[0-9]/.test(trimmedName)) {
-      setError('Numbers are not allowed in the name');
-      return;
-    }
-
-    if (/[^a-zA-Z\s]/.test(trimmedName)) {
-      setError('Special characters are not allowed');
-      return;
-    }
-
-    if (/[A-Z]/.test(trimmedName)) {
-      setError('Please enter your name using only lowercase letters');
-      return;
-    }
-
-    // Fallback exact match Check if the name contains only lowercase letters
-    if (!/^[a-z]+$/.test(trimmedName)) {
-      setError('Please enter a valid, purely lowercase name');
-      return;
-    }
-    
     await incrementVisitorCount();
     login(trimmedName);
+  };
+
+  const handleGuestLogin = async () => {
+    await incrementVisitorCount();
+    login('Guest');
   };
 
   return (
@@ -221,7 +205,7 @@ export function LoginScreen() {
               }}
               onFocus={() => setIsFocused(true)}
               onBlur={() => setIsFocused(false)}
-              placeholder="Enter Password"
+              placeholder="Enter your name"
               className="w-full glass-morphism backdrop-blur-2xl border-2 border-white/30 rounded-full pl-4 pr-12 py-3 text-center text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/40 transition-all shadow-lg"
               autoFocus
               whileFocus={{ scale: 1.02 }}
@@ -255,8 +239,16 @@ export function LoginScreen() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7, duration: 0.5 }}
           >
-            please enter your name
+            Enter your name to launch SAHIL OS
           </motion.p>
+
+          <button
+            type="button"
+            onClick={handleGuestLogin}
+            className="mt-3 text-xs text-white/60 hover:text-white underline underline-offset-4 transition-colors"
+          >
+            Continue as Guest
+          </button>
 
           {error && (
             <motion.p 

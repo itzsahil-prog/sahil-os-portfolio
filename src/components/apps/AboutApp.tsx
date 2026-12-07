@@ -58,7 +58,7 @@ export function AboutApp() {
             >
               <div className="absolute inset-0 bg-gradient-to-r from-blue-600/70 to-purple-600/70" />
               <a href={contact.resumeUrl} target="_blank" rel="noreferrer" className="absolute top-4 right-4 bg-black/30 hover:bg-black/50 backdrop-blur-md text-white px-4 py-2 rounded-full text-xs md:text-sm font-medium flex items-center gap-2 transition-all hover:scale-105">
-                <Globe className="w-4 h-4" /> View Portfolio
+                <Globe className="w-4 h-4" /> View Resume
               </a>
             </div>
             <div className="px-4 md:px-10 pb-8 relative">

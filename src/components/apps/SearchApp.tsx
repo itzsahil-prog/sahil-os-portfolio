@@ -7,17 +7,17 @@ export function SearchApp() {
   const [query, setQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const { userName } = useOSStore();
+  const { userName, openWindow } = useOSStore();
   const { profile, projects, skills, contact } = usePortfolioStore();
   const inputRef = useRef<HTMLDivElement>(null);
 
   const SEARCH_DATA = [
-    { title: `${profile.name} - Portfolio`, desc: profile.headline, type: 'about' },
-    ...projects.map(p => ({ title: p.name, desc: p.desc, type: 'project' })),
-    ...skills.map(s => ({ title: s.title, desc: s.skills, type: 'skill' })),
-    { title: `Contact ${profile.name}`, desc: `${contact.email} | LinkedIn: ${contact.linkedin}`, type: 'contact' },
-    { title: 'Terminal Commands', desc: 'help, about, projects, skills, contact, open, clear, whoami', type: 'skill' },
-    { title: 'Public Feedback', desc: 'Leave a comment or feedback for everyone to see.', type: 'feedback' },
+    { title: `${profile.name} - Portfolio`, desc: profile.headline, type: 'about', appId: 'about' as const, appTitle: 'About Me' },
+    ...projects.map(p => ({ title: p.name, desc: p.desc, type: 'project', appId: 'stream' as const, appTitle: 'Stream App' })),
+    ...skills.map(s => ({ title: s.title, desc: s.skills, type: 'skill', appId: 'stream' as const, appTitle: 'Stream App' })),
+    { title: `Contact ${profile.name}`, desc: `${contact.email} | LinkedIn: ${contact.linkedin}`, type: 'contact', appId: 'contact' as const, appTitle: 'Contact' },
+    { title: 'Terminal Commands', desc: 'help, about, projects, skills, contact, open, clear, whoami', type: 'terminal', appId: 'terminal' as const, appTitle: 'Terminal' },
+    { title: 'Public Feedback', desc: 'Leave a comment or feedback for everyone to see.', type: 'feedback', appId: 'feedback' as const, appTitle: 'Feedback' },
   ];
 
   const results = query 
@@ -118,7 +118,10 @@ export function SearchApp() {
             >
               Sahil Search
             </button>
-            <button className="bg-[#303134] hover:border-[#5f6368] border border-transparent px-4 py-2 rounded text-sm transition-colors">
+            <button
+              onClick={() => openWindow('stream', 'Stream App')}
+              className="bg-[#303134] hover:border-[#5f6368] border border-transparent px-4 py-2 rounded text-sm transition-colors"
+            >
               I'm Feeling Lucky
             </button>
           </div>
@@ -176,9 +179,13 @@ export function SearchApp() {
 
           <div className="flex flex-col gap-8 max-w-2xl">
             {results.map((result, i) => (
-              <div key={i} className="group">
-                <div className="text-sm text-gray-400 mb-1">https://sahil.dev › {result.type}</div>
-                <h3 className="text-lg sm:text-xl text-blue-400 group-hover:underline cursor-pointer mb-1">{result.title}</h3>
+              <div
+                key={i}
+                onClick={() => openWindow(result.appId, result.appTitle)}
+                className="group cursor-pointer"
+              >
+                <div className="text-sm text-gray-400 mb-1">sahil-os://{result.type}</div>
+                <h3 className="text-lg sm:text-xl text-blue-400 group-hover:underline mb-1">{result.title}</h3>
                 <p className="text-gray-300 text-sm">{result.desc}</p>
               </div>
             ))}

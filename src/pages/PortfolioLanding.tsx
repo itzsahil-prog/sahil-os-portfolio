@@ -16,7 +16,8 @@ import {
 } from '../components/sections';
 import { CyberButton } from '../components/ui/CyberButton';
 import { usePrefersReducedMotion } from '../lib/accessibility';
-import { Monitor } from 'lucide-react';
+import { Monitor, Menu, X } from 'lucide-react';
+import { useState } from 'react';
 
 interface PortfolioLandingProps {
   onLaunchDesktop: () => void;
@@ -24,10 +25,22 @@ interface PortfolioLandingProps {
 
 export function PortfolioLanding({ onLaunchDesktop }: PortfolioLandingProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  const navItems = [
+    { id: 'hero', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'certifications', label: 'Certifications' },
+    { id: 'contact', label: 'Contact' }
+  ];
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     element?.scrollIntoView({ behavior: 'smooth' });
+    setMobileNavOpen(false);
   };
 
   return (
@@ -50,6 +63,30 @@ export function PortfolioLanding({ onLaunchDesktop }: PortfolioLandingProps) {
         </CyberButton>
       </motion.div>
 
+      {/* Mobile Navigation Button & Drawer */}
+      <div className="fixed top-6 left-6 z-50 lg:hidden">
+        <button
+          onClick={() => setMobileNavOpen((prev) => !prev)}
+          aria-label="Toggle navigation menu"
+          className="p-3 bg-cyber-charcoal/90 backdrop-blur-md border border-cyber-lime/30 rounded-cyber-lg text-cyber-lime shadow-[var(--glow-lime)]"
+        >
+          {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+        {mobileNavOpen && (
+          <div className="mt-2 flex flex-col gap-1 p-3 bg-cyber-charcoal/95 backdrop-blur-md border border-cyber-lime/30 rounded-cyber-lg min-w-[160px] shadow-2xl">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className="text-left px-3 py-2 font-cyber-body text-sm text-gray-300 hover:text-cyber-lime hover:bg-cyber-lime/10 rounded-cyber-md transition-all"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
       {/* Navigation Menu */}
       <motion.nav
         initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -20 }}
@@ -58,15 +95,7 @@ export function PortfolioLanding({ onLaunchDesktop }: PortfolioLandingProps) {
         className="fixed top-6 left-6 z-50 hidden lg:block"
       >
         <div className="flex flex-col gap-2 p-4 bg-cyber-charcoal/80 backdrop-blur-md border border-cyber-lime/20 rounded-cyber-lg">
-          {[
-            { id: 'hero', label: 'Home' },
-            { id: 'about', label: 'About' },
-            { id: 'experience', label: 'Experience' },
-            { id: 'projects', label: 'Projects' },
-            { id: 'skills', label: 'Skills' },
-            { id: 'certifications', label: 'Certifications' },
-            { id: 'contact', label: 'Contact' }
-          ].map((item, index) => (
+          {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => scrollToSection(item.id)}
@@ -138,7 +167,7 @@ export function PortfolioLanding({ onLaunchDesktop }: PortfolioLandingProps) {
 
           <div className="pt-8 border-t border-cyber-gray">
             <p className="font-cyber-mono text-sm text-gray-500">
-              © 2024 Sahil Goyal. Built with React, TypeScript, and Cyberpunk Aesthetics.
+              © {new Date().getFullYear()} Sahil Goyal. Built with React, TypeScript, and Cyberpunk Aesthetics.
             </p>
             <p className="font-cyber-mono text-xs text-gray-600 mt-2">
               Designed & Developed with ⚡ in Haryana, India
