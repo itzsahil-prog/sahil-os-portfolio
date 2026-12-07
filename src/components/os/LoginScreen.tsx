@@ -62,19 +62,17 @@ export function LoginScreen() {
     
     const trimmedName = name.trim();
 
-    // Check for secret admin password
-    if (trimmedName === 'itzsahil') {
-      login('Admin');
-      openWindow('admin', 'Admin');
-      return;
-    }
-
+    // Validate name format
     if (!/^[a-zA-Z\s]{2,30}$/.test(trimmedName)) {
       setError('Please enter a valid name (letters only, 2-30 characters)');
       return;
     }
 
     await incrementVisitorCount();
+    
+    // Note: Admin access now requires Firebase Authentication
+    // Use the Admin panel's login button to sign in with Firebase Auth
+    // Admin custom claims are verified server-side via Firestore rules
     login(trimmedName);
   };
 

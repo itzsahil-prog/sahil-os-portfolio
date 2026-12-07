@@ -1,8 +1,39 @@
+# Dependencies
 node_modules/
+
+# Build outputs
 build/
 dist/
+
+# Testing
 coverage/
+
+# OS files
 .DS_Store
+Thumbs.db
+
+# Logs
 *.log
-.env*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables (secrets)
+.env
+.env.local
+.env.production
+.env.development
 !.env.example
+
+# Firebase Admin SDK (DO NOT COMMIT)
+firebase-admin-sdk.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Vercel
+.vercel

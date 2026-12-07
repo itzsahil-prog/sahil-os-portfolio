@@ -27,9 +27,8 @@ interface ImportMetaEnv {
   readonly VITE_EMAILJS_TEMPLATE_ID: string
   readonly VITE_EMAILJS_PUBLIC_KEY: string
   
-  // AI APIs
-  readonly VITE_OPENAI_API_KEY: string
-  readonly VITE_GEMINI_API_KEY: string
+  // AI APIs (REMOVED - Now backend only via /api/chat)
+  // GEMINI_API_KEY is in Vercel environment, not exposed to frontend
   
   // GitHub
   readonly VITE_GITHUB_TOKEN: string

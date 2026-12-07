@@ -2,27 +2,37 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // ===============================================================
-    // Assumed Data Model
+    // SAHIL OS Portfolio - Secure Firestore Rules
     // ===============================================================
     //
-    // Collection: feedbacks
-    // Document ID: auto-generated
-    // Fields:
-    //   - name: string (required, max 100 chars)
-    //   - content: string (required, max 2000 chars)
-    //   - createdAt: timestamp (required)
+    // Security Model:
+    // - Public: Can create feedback/contact messages, read visitor count
+    // - Authenticated: Can manage their own chat history
+    // - Admin: Can read all messages/feedback, delete, access analytics
     //
-    // Collection: stats
-    // Document ID: 'visitors'
-    // Fields:
-    //   - count: number (required, positive)
+    // Admin verification uses Firebase Auth custom claims
+    // Set via Firebase Admin SDK: { admin: true }
     //
     // ===============================================================
 
-    // Helper Functions
+    // =============== Helper Functions ===============
+    
+    // Check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Check if user is admin (requires custom claim)
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    
+    // Validate field existence and types
     function hasOnlyAllowedFields(fields) {
       return request.resource.data.keys().hasOnly(fields);
     }
+    
+    // =============== Data Validators ===============
     
     function isValidFeedback(data) {
       return hasOnlyAllowedFields(['name', 'content', 'createdAt']) &&
@@ -40,39 +50,69 @@ service cloud.firestore {
              data.createdAt is timestamp;
     }
 
+    // =============== Feedbacks Collection ===============
+    // Public can create, only admin can read/delete
+    
     match /feedbacks/{feedbackId} {
-      // Anyone can read feedbacks
-      allow read: if true;
-      // Anyone can create feedback
+      // ❌ CHANGED: Only admins can read (was: anyone)
+      allow read: if isAdmin();
+      // ✅ Anyone can create feedback
       allow create: if isValidFeedback(request.resource.data);
-      // Allow delete for admin functionality
+      // ❌ No updates allowed
       allow update: if false;
-      allow delete: if true;
+      // ❌ CHANGED: Only admins can delete (was: anyone)
+      allow delete: if isAdmin();
     }
 
+    // =============== Contact Messages Collection ===============
+    // Public can create, only admin can read/delete
+    
     match /contact_messages/{messageId} {
-      // Anyone can read contact messages
-      allow read: if true;
-      // Anyone can create a contact message
+      // ❌ CHANGED: Only admins can read (was: anyone)
+      allow read: if isAdmin();
+      // ✅ Anyone can create a contact message
       allow create: if isValidContactMessage(request.resource.data);
+      // ❌ No updates allowed
       allow update: if false;
-      // Allow delete for admin functionality
-      allow delete: if true;
+      // ❌ CHANGED: Only admins can delete (was: anyone)
+      allow delete: if isAdmin();
     }
 
+    // =============== Stats Collection ===============
+    // Public can read, increment only (no arbitrary writes)
+    
     match /stats/{statId} {
-      // Anyone can read stats
+      // ✅ Anyone can read stats (visitor counter display)
       allow read: if true;
-      // Anyone can increment the visitor count
+      // ✅ Create visitors doc with count=1
       allow create: if statId == 'visitors' && 
                     hasOnlyAllowedFields(['count']) && 
                     request.resource.data.count is number && 
                     request.resource.data.count == 1;
+      // ✅ Increment by exactly 1 only
       allow update: if statId == 'visitors' && 
                     hasOnlyAllowedFields(['count']) && 
                     request.resource.data.count is number && 
                     request.resource.data.count == resource.data.count + 1;
+      // ❌ No deletion
       allow delete: if false;
     }
+
+    // =============== AI Chat History Collection ===============
+    // Authenticated users can manage their own conversations
+    
+    match /chat_history/{userId}/conversations/{conversationId} {
+      // ✅ Users can read their own chat history
+      allow read: if isAuthenticated() && request.auth.uid == userId;
+      // ✅ Users can create their own conversations
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      // ✅ Users can update their own conversations (add messages)
+      allow update: if isAuthenticated() && request.auth.uid == userId;
+      // ✅ Users can delete their own conversations
+      allow delete: if isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // =============== Default Deny ===============
+    // All other collections are blocked by default
   }
 }
