@@ -5,7 +5,9 @@ import { CyberCard } from '../ui/CyberCard';
 import { CyberButton } from '../ui/CyberButton';
 import { CyberBadge } from '../ui/CyberBadge';
 import { showToast } from '../ui/Toast';
-import { getAIResponse, getSuggestedQuestions, isAIConfigured } from '../../lib/aiChatbot';
+import { getAIResponse, getSuggestedQuestions, isAIConfigured, type Message } from '../../lib/aiChatbot';
+import { db } from '../../firebase';
+import { collection, addDoc, query, orderBy, limit, onSnapshot, Timestamp } from 'firebase/firestore';
 
 interface ChatMessage {
   id: string;
@@ -58,8 +60,16 @@ export function AIChatbotApp() {
     setIsTyping(true);
 
     try {
-      // Get AI response
-      const response = await getAIResponse(inputMessage);
+      // Build conversation history from recent messages (last 10)
+      const conversationHistory: Message[] = messages
+        .slice(-10)
+        .map(msg => ({
+          role: msg.role,
+          content: msg.content
+        }));
+
+      // Get AI response with conversation context
+      const response = await getAIResponse(inputMessage, conversationHistory);
 
       // Add assistant message after slight delay
       setTimeout(() => {
@@ -71,6 +81,15 @@ export function AIChatbotApp() {
         };
         setMessages((prev) => [...prev, assistantMessage]);
         setIsTyping(false);
+
+        // Save conversation to Firebase (optional - for logged-in users)
+        try {
+          // Only save if user wants history (can be controlled by a toggle)
+          // For now, we'll keep it in local state only
+          // Future: Save to Firestore under user's UID when authenticated
+        } catch (firebaseError) {
+          console.error('Failed to save to Firebase:', firebaseError);
+        }
       }, 1000);
     } catch (error) {
       console.error('Chat error:', error);

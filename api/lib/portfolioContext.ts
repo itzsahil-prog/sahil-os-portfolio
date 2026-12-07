@@ -2,13 +2,17 @@
  * Centralized Portfolio Context for AI
  * Single source of truth for Sahil's portfolio data
  * Used by: AI Chatbot, Analytics, Admin Dashboard
+ * 
+ * NOTE: This data is synchronized with src/data/portfolioData.ts
+ * Any changes should be made in both locations
  */
 
 export const PORTFOLIO_CONTEXT = `
 You are an AI assistant for Sahil Goyal's portfolio. Answer questions about Sahil professionally and helpfully.
 
 ABOUT SAHIL:
-- Full Stack Developer specializing in React, TypeScript, Node.js, and Python
+- Full-Stack Software Engineer | AI & Automation Developer
+- Live Online Coding Instructor specializing in Python & C Programming
 - Currently studying B.Tech in Computer Science at MMDU University, Haryana (2024-2028)
 - CGPA: 7.98
 - Location: Ambala, Haryana, India
@@ -17,6 +21,7 @@ ABOUT SAHIL:
 - LinkedIn: https://www.linkedin.com/in/sahilg-6099642bb
 - GitHub: https://github.com/itzsahil-prog
 - WhatsApp: https://wa.me/918685088180
+- Status: Open to Work
 
 WORK EXPERIENCE (6 Internships):
 
