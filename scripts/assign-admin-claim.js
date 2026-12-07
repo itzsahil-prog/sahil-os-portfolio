@@ -17,19 +17,24 @@
  * - Admin claims are verified server-side in Firestore rules
  */
 
-const admin = require('firebase-admin');
+import { initializeApp, cert } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
+import { readFileSync } from 'fs';
 
 // Initialize Firebase Admin SDK
 try {
-  const serviceAccount = require('../firebase-admin-sdk.json');
+  const serviceAccount = JSON.parse(
+    readFileSync('./firebase-admin-sdk.json', 'utf-8')
+  );
   
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount)
+  initializeApp({
+    credential: cert(serviceAccount)
   });
   
   console.log('✅ Firebase Admin SDK initialized');
 } catch (error) {
   console.error('❌ Error: Could not load firebase-admin-sdk.json');
+  console.error('   Details:', error.message);
   console.error('   Download it from Firebase Console:');
   console.error('   Project Settings > Service Accounts > Generate New Private Key');
   process.exit(1);
@@ -46,8 +51,10 @@ async function assignAdminClaim(email) {
   }
 
   try {
+    const auth = getAuth();
+    
     // Get user by email
-    const user = await admin.auth().getUserByEmail(email);
+    const user = await auth.getUserByEmail(email);
     console.log(`\n📧 Found user: ${user.email}`);
     console.log(`   UID: ${user.uid}`);
 
@@ -56,7 +63,7 @@ async function assignAdminClaim(email) {
     console.log(`   Current claims:`, JSON.stringify(currentClaims, null, 2));
 
     // Set admin custom claim
-    await admin.auth().setCustomUserClaims(user.uid, {
+    await auth.setCustomUserClaims(user.uid, {
       ...currentClaims,
       admin: true
     });
@@ -65,7 +72,7 @@ async function assignAdminClaim(email) {
     console.log(`   ${user.email} is now an admin`);
     
     // Verify the claim was set
-    const updatedUser = await admin.auth().getUser(user.uid);
+    const updatedUser = await auth.getUser(user.uid);
     console.log(`   Updated claims:`, JSON.stringify(updatedUser.customClaims, null, 2));
 
     console.log('\n📝 Next steps:');
@@ -89,13 +96,14 @@ async function assignAdminClaim(email) {
  */
 async function removeAdminClaim(email) {
   try {
-    const user = await admin.auth().getUserByEmail(email);
+    const auth = getAuth();
+    const user = await auth.getUserByEmail(email);
     const currentClaims = user.customClaims || {};
     
     // Remove admin claim
     delete currentClaims.admin;
     
-    await admin.auth().setCustomUserClaims(user.uid, currentClaims);
+    await auth.setCustomUserClaims(user.uid, currentClaims);
     console.log(`✅ Admin claim removed from ${email}`);
   } catch (error) {
     console.error('❌ Error removing admin claim:', error.message);
@@ -108,9 +116,10 @@ async function removeAdminClaim(email) {
  */
 async function listAdmins() {
   try {
+    const auth = getAuth();
     console.log('\n👥 Users with admin privileges:\n');
     
-    const listUsersResult = await admin.auth().listUsers();
+    const listUsersResult = await auth.listUsers();
     let adminCount = 0;
     
     for (const user of listUsersResult.users) {
