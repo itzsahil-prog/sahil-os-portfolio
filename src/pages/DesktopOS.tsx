@@ -1,15 +1,10 @@
-/**
- * DesktopOS Page
- * Full desktop operating system experience
- * Extracted from App.tsx for modular routing
- */
-
-import { useRef } from 'react';
+import { useRef, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useOSStore } from '../store/osStore';
 import { usePortfolioStore } from '../store/portfolioStore';
 import { TopBar } from '../components/os/TopBar';
 import { Desktop } from '../components/os/Desktop';
+import { DesktopIntro } from '../components/os/DesktopIntro';
 import { CyberNavPill } from '../components/os/CyberNavPill';
 import { Window } from '../components/os/Window';
 import { CursorGlow } from '../components/effects/CursorGlow';
@@ -23,31 +18,31 @@ import { DesignSystemDemo } from '../components/demos/DesignSystemDemo';
 import { ParticleField } from '../components/effects/ParticleField';
 import { useKeyboardShortcuts } from '../lib/keyboardShortcuts';
 
-// App components
-import { TerminalApp } from '../components/apps/TerminalApp';
-import { SearchApp } from '../components/apps/SearchApp';
-import { StreamApp } from '../components/apps/StreamApp';
-import { ResumeApp } from '../components/apps/ResumeApp';
-import { ContactApp } from '../components/apps/ContactApp';
-import { BrowserApp } from '../components/apps/BrowserApp';
-import { CalculatorApp } from '../components/apps/CalculatorApp';
-import { FeedbackApp } from '../components/apps/FeedbackApp';
-import { AboutApp } from '../components/apps/AboutApp';
-import { ClockApp } from '../components/apps/ClockApp';
-import { CalendarApp } from '../components/apps/CalendarApp';
-import { SettingsApp } from '../components/apps/SettingsApp';
-import { GithubApp } from '../components/apps/GithubApp';
-import { AdminApp } from '../components/apps/AdminApp';
-import { AITaskManagerApp } from '../components/apps/AITaskManagerApp';
-import { ExperienceCertificationsApp } from '../components/apps/ExperienceCertificationsApp';
-import { LinkedinApp } from '../components/apps/LinkedinApp';
-import { WhatsAppApp } from '../components/apps/WhatsAppApp';
-import { WeatherApp } from '../components/apps/WeatherApp';
-import { MapsApp } from '../components/apps/MapsApp';
-import { MusicPlayerApp } from '../components/apps/MusicPlayerApp';
-import { NotesApp } from '../components/apps/NotesApp';
-import { AIChatbotApp } from '../components/apps/AIChatbotApp';
-import { BlogApp } from '../components/apps/BlogApp';
+// Lazy load app components for better performance
+const TerminalApp = lazy(() => import('../components/apps/TerminalApp').then(m => ({ default: m.TerminalApp })));
+const SearchApp = lazy(() => import('../components/apps/SearchApp').then(m => ({ default: m.SearchApp })));
+const StreamApp = lazy(() => import('../components/apps/StreamApp').then(m => ({ default: m.StreamApp })));
+const ResumeApp = lazy(() => import('../components/apps/ResumeApp').then(m => ({ default: m.ResumeApp })));
+const ContactApp = lazy(() => import('../components/apps/ContactApp').then(m => ({ default: m.ContactApp })));
+const BrowserApp = lazy(() => import('../components/apps/BrowserApp').then(m => ({ default: m.BrowserApp })));
+const CalculatorApp = lazy(() => import('../components/apps/CalculatorApp').then(m => ({ default: m.CalculatorApp })));
+const FeedbackApp = lazy(() => import('../components/apps/FeedbackApp').then(m => ({ default: m.FeedbackApp })));
+const AboutApp = lazy(() => import('../components/apps/AboutApp').then(m => ({ default: m.AboutApp })));
+const ClockApp = lazy(() => import('../components/apps/ClockApp').then(m => ({ default: m.ClockApp })));
+const CalendarApp = lazy(() => import('../components/apps/CalendarApp').then(m => ({ default: m.CalendarApp })));
+const SettingsApp = lazy(() => import('../components/apps/SettingsApp').then(m => ({ default: m.SettingsApp })));
+const GithubApp = lazy(() => import('../components/apps/GithubApp').then(m => ({ default: m.GithubApp })));
+const AdminApp = lazy(() => import('../components/apps/AdminApp').then(m => ({ default: m.AdminApp })));
+const AITaskManagerApp = lazy(() => import('../components/apps/AITaskManagerApp').then(m => ({ default: m.AITaskManagerApp })));
+const ExperienceCertificationsApp = lazy(() => import('../components/apps/ExperienceCertificationsApp').then(m => ({ default: m.ExperienceCertificationsApp })));
+const LinkedinApp = lazy(() => import('../components/apps/LinkedinApp').then(m => ({ default: m.LinkedinApp })));
+const WhatsAppApp = lazy(() => import('../components/apps/WhatsAppApp').then(m => ({ default: m.WhatsAppApp })));
+const WeatherApp = lazy(() => import('../components/apps/WeatherApp').then(m => ({ default: m.WeatherApp })));
+const MapsApp = lazy(() => import('../components/apps/MapsApp').then(m => ({ default: m.MapsApp })));
+const MusicPlayerApp = lazy(() => import('../components/apps/MusicPlayerApp').then(m => ({ default: m.MusicPlayerApp })));
+const NotesApp = lazy(() => import('../components/apps/NotesApp').then(m => ({ default: m.NotesApp })));
+const AIChatbotApp = lazy(() => import('../components/apps/AIChatbotApp').then(m => ({ default: m.AIChatbotApp })));
+const BlogApp = lazy(() => import('../components/apps/BlogApp').then(m => ({ default: m.BlogApp })));
 
 import { Sparkles, Zap, Activity } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -96,6 +91,7 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
   const [showShowcase, setShowShowcase] = useState(false);
   const [showDesignSystem, setShowDesignSystem] = useState(false);
   const [enableParticles, setEnableParticles] = useState(false);
+  const [showDesktopIntro, setShowDesktopIntro] = useState(true);
 
   // Register keyboard shortcuts using our centralized system
   useKeyboardShortcuts([
@@ -333,6 +329,12 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
       >
         <TopBar onBackToLanding={onBackToLanding} />
         <Desktop />
+        
+        {/* Desktop Introduction Card */}
+        {showDesktopIntro && (
+          <DesktopIntro onMinimize={() => setShowDesktopIntro(false)} />
+        )}
+        
         <AnimatePresence mode="sync">
           {windows.map((window) => {
             const AppComponent = APPS[window.appId as keyof typeof APPS];
@@ -340,7 +342,17 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
             
             return (
               <Window key={window.id} window={window} constraintsRef={constraintsRef}>
-                <AppComponent />
+                <Suspense fallback={
+                  <div className="flex items-center justify-center h-full">
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                      className="w-8 h-8 border-2 border-cyan-400 border-t-transparent rounded-full"
+                    />
+                  </div>
+                }>
+                  <AppComponent />
+                </Suspense>
               </Window>
             );
           })}
