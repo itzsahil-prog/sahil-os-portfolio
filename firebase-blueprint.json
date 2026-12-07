@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "Feedback": {
+      "title": "Feedback",
+      "description": "A feedback or comment left by a visitor.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the visitor who left the feedback."
+        },
+        "content": {
+          "type": "string",
+          "description": "The feedback content."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the feedback was created."
+        }
+      },
+      "required": ["name", "content", "createdAt"]
+    },
+    "VisitorStats": {
+      "title": "VisitorStats",
+      "description": "Statistics about visitors.",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "number",
+          "description": "Total number of visitors."
+        }
+      },
+      "required": ["count"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "A message submitted through the contact form.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the sender."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the sender."
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject of the message."
+        },
+        "message": {
+          "type": "string",
+          "description": "The message text."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the message was submitted."
+        }
+      },
+      "required": ["name", "email", "subject", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/feedbacks/{feedbackId}": {
+      "schema": { "$ref": "#/entities/Feedback" },
+      "description": "Collection of visitor feedbacks."
+    },
+    "/stats/{statId}": {
+      "schema": { "$ref": "#/entities/VisitorStats" },
+      "description": "Collection of site statistics."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Collection of visitor contact messages."
+    }
+  }
+}

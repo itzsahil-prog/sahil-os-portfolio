@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: feedbacks
+    // Document ID: auto-generated
+    // Fields:
+    //   - name: string (required, max 100 chars)
+    //   - content: string (required, max 2000 chars)
+    //   - createdAt: timestamp (required)
+    //
+    // Collection: stats
+    // Document ID: 'visitors'
+    // Fields:
+    //   - count: number (required, positive)
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+    
+    function isValidFeedback(data) {
+      return hasOnlyAllowedFields(['name', 'content', 'createdAt']) &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+             data.content is string && data.content.size() > 0 && data.content.size() <= 2000 &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidContactMessage(data) {
+      return hasOnlyAllowedFields(['name', 'email', 'subject', 'message', 'createdAt']) &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+             data.email is string && data.email.size() > 0 && data.email.size() <= 100 &&
+             data.subject is string && data.subject.size() > 0 && data.subject.size() <= 200 &&
+             data.message is string && data.message.size() > 0 && data.message.size() <= 5000 &&
+             data.createdAt is timestamp;
+    }
+
+    match /feedbacks/{feedbackId} {
+      // Anyone can read feedbacks
+      allow read: if true;
+      // Anyone can create feedback
+      allow create: if isValidFeedback(request.resource.data);
+      // Allow delete for admin functionality
+      allow update: if false;
+      allow delete: if true;
+    }
+
+    match /contact_messages/{messageId} {
+      // Anyone can read contact messages
+      allow read: if true;
+      // Anyone can create a contact message
+      allow create: if isValidContactMessage(request.resource.data);
+      allow update: if false;
+      // Allow delete for admin functionality
+      allow delete: if true;
+    }
+
+    match /stats/{statId} {
+      // Anyone can read stats
+      allow read: if true;
+      // Anyone can increment the visitor count
+      allow create: if statId == 'visitors' && 
+                    hasOnlyAllowedFields(['count']) && 
+                    request.resource.data.count is number && 
+                    request.resource.data.count == 1;
+      allow update: if statId == 'visitors' && 
+                    hasOnlyAllowedFields(['count']) && 
+                    request.resource.data.count is number && 
+                    request.resource.data.count == resource.data.count + 1;
+      allow delete: if false;
+    }
+  }
+}
