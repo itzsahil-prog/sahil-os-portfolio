@@ -19,7 +19,7 @@ export function ClockApp() {
   return (
     <div className="h-full w-full bg-[#1c1c1e] flex flex-col items-center justify-center text-white p-8">
       <div className="relative w-64 h-64 rounded-full border-4 border-gray-700 bg-[#2c2c2e] shadow-2xl flex items-center justify-center mb-12">
-        {/* Clock Face Markers */}
+        {}
         {[...Array(12)].map((_, i) => (
           <div 
             key={i}
@@ -30,7 +30,7 @@ export function ClockApp() {
           />
         ))}
         
-        {/* Hour Hand */}
+        {}
         <div 
           className="absolute w-2 h-16 bg-white rounded-full origin-bottom"
           style={{ 
@@ -40,7 +40,7 @@ export function ClockApp() {
           }}
         />
         
-        {/* Minute Hand */}
+        {}
         <div 
           className="absolute w-1.5 h-24 bg-gray-300 rounded-full origin-bottom"
           style={{ 
@@ -50,7 +50,7 @@ export function ClockApp() {
           }}
         />
         
-        {/* Second Hand */}
+        {}
         <div 
           className="absolute w-1 h-28 bg-orange-500 rounded-full origin-bottom"
           style={{ 
@@ -60,7 +60,7 @@ export function ClockApp() {
           }}
         />
         
-        {/* Center Dot */}
+        {}
         <div className="absolute w-4 h-4 bg-orange-500 rounded-full z-10" />
       </div>
 

@@ -15,7 +15,7 @@ interface DynamicBackgroundProps {
   colorScheme?: ColorScheme;
   staticWallpaper?: string;
   autoRotate?: boolean;
-  rotateInterval?: number; // in seconds
+  rotateInterval?: number; 
   enableNoise?: boolean;
   enableGrid?: boolean;
   className?: string;
@@ -85,7 +85,7 @@ export function DynamicBackground({
 
   return (
     <div className={`absolute inset-0 overflow-hidden bg-gradient-to-br from-gray-900 via-black to-gray-900 ${className}`}>
-      {/* Base gradient background */}
+      {}
       <motion.div
         className="absolute inset-0 bg-gradient-to-br from-indigo-950/50 via-purple-950/30 to-pink-950/50"
         animate={{
@@ -98,7 +98,7 @@ export function DynamicBackground({
         }}
       />
 
-      {/* Dynamic gradient layer */}
+      {}
       <AnimatePresence mode="wait">
         <motion.div
           key={type === 'hybrid' ? `${currentType}-${currentScheme}` : type}
@@ -112,19 +112,19 @@ export function DynamicBackground({
         </motion.div>
       </AnimatePresence>
 
-      {/* Optional grid pattern */}
+      {}
       {enableGrid && <GridPattern size={60} opacity={0.15} />}
 
-      {/* Noise texture overlay */}
+      {}
       {enableNoise && <NoiseGradient opacity={0.04} />}
 
-      {/* Subtle vignette effect */}
+      {}
       <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/0 to-black/30 pointer-events-none" />
       
-      {/* Top gradient fade for UI visibility */}
+      {}
       <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/40 via-black/10 to-transparent pointer-events-none" />
       
-      {/* Bottom gradient fade for taskbar */}
+      {}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/40 via-black/10 to-transparent pointer-events-none" />
     </div>
   );

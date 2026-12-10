@@ -73,7 +73,7 @@ export function Carousel3D({
         </AnimatePresence>
       </div>
 
-      {/* Navigation buttons */}
+      {}
       <motion.button
         onClick={() => paginate(-1)}
         className="absolute left-4 top-1/2 -translate-y-1/2 z-10 glass-morphism-strong backdrop-blur-2xl p-3 rounded-full border border-white/20 text-white hover:bg-white/20 transition-all"
@@ -92,7 +92,7 @@ export function Carousel3D({
         <ChevronRight className="w-5 h-5" />
       </motion.button>
 
-      {/* Indicators */}
+      {}
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
         {items.map((_, index) => (
           <motion.button

@@ -27,6 +27,8 @@ yarn-error.log*
 
 # Firebase Admin SDK (DO NOT COMMIT)
 firebase-admin-sdk.json
+*firebase-adminsdk*.json
+.env
 
 # IDE
 .vscode/

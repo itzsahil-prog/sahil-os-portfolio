@@ -19,7 +19,7 @@ export function PerformanceMonitor({ show = false, onClose }: PerformanceMonitor
     const interval = setInterval(() => {
       setFps(fpsMonitor.getFPS());
 
-      // Get memory usage if available
+      
       if ('memory' in performance && (performance as any).memory) {
         const memoryInfo = (performance as any).memory;
         const usedMB = Math.round(memoryInfo.usedJSHeapSize / 1024 / 1024);
@@ -74,7 +74,7 @@ export function PerformanceMonitor({ show = false, onClose }: PerformanceMonitor
             </div>
           )}
 
-          {/* FPS Graph */}
+          {}
           <div className="h-8 bg-black/30 rounded flex items-end gap-0.5 px-1">
             {Array.from({ length: 20 }).map((_, i) => {
               const height = Math.min((fps / 60) * 100, 100);

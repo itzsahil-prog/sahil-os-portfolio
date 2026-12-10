@@ -1,8 +1,8 @@
-/**
- * Performance optimization utilities
- */
 
-// Debounce function for expensive operations
+
+
+
+
 export function debounce<T extends (...args: any[]) => any>(
   func: T,
   wait: number
@@ -20,7 +20,7 @@ export function debounce<T extends (...args: any[]) => any>(
   };
 }
 
-// Throttle function for scroll/resize handlers
+
 export function throttle<T extends (...args: any[]) => any>(
   func: T,
   limit: number
@@ -36,7 +36,7 @@ export function throttle<T extends (...args: any[]) => any>(
   };
 }
 
-// RequestAnimationFrame-based throttle for smooth animations
+
 export function rafThrottle<T extends (...args: any[]) => any>(
   func: T
 ): (...args: Parameters<T>) => void {
@@ -52,7 +52,7 @@ export function rafThrottle<T extends (...args: any[]) => any>(
   };
 }
 
-// Lazy load images with intersection observer
+
 export function lazyLoadImage(
   img: HTMLImageElement,
   src: string,
@@ -71,12 +71,12 @@ export function lazyLoadImage(
     if (placeholder) img.src = placeholder;
     observer.observe(img);
   } else {
-    // Fallback for older browsers
+    
     img.src = src;
   }
 }
 
-// Preload critical assets
+
 export function preloadAssets(urls: string[]): Promise<void[]> {
   return Promise.all(
     urls.map((url) => {
@@ -96,7 +96,7 @@ export function preloadAssets(urls: string[]): Promise<void[]> {
   );
 }
 
-// Measure performance
+
 export function measurePerformance(name: string, fn: () => void): number {
   const start = performance.now();
   fn();
@@ -107,13 +107,13 @@ export function measurePerformance(name: string, fn: () => void): number {
   return duration;
 }
 
-// Check if user prefers reduced motion
+
 export function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined') return false;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-// Detect device capabilities
+
 export function getDeviceCapabilities() {
   if (typeof window === 'undefined') {
     return {
@@ -145,7 +145,7 @@ export function getDeviceCapabilities() {
   };
 }
 
-// Memory-efficient array chunking
+
 export function chunkArray<T>(array: T[], size: number): T[][] {
   const chunks: T[][] = [];
   for (let i = 0; i < array.length; i += size) {
@@ -154,7 +154,7 @@ export function chunkArray<T>(array: T[], size: number): T[][] {
   return chunks;
 }
 
-// Virtual scrolling helper
+
 export function getVisibleItems<T>(
   items: T[],
   scrollTop: number,
@@ -175,7 +175,7 @@ export function getVisibleItems<T>(
   };
 }
 
-// Cache manager for expensive computations
+
 class CacheManager<T> {
   private cache = new Map<string, { value: T; timestamp: number }>();
   private maxAge: number;
@@ -214,7 +214,7 @@ class CacheManager<T> {
 
 export const cache = new CacheManager();
 
-// FPS monitor
+
 export class FPSMonitor {
   private frames: number[] = [];
   private lastTime = performance.now();

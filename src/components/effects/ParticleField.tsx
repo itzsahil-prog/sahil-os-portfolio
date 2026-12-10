@@ -35,7 +35,7 @@ export function ParticleField({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Set canvas size
+    
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
@@ -43,7 +43,7 @@ export function ParticleField({
     resize();
     window.addEventListener('resize', resize);
 
-    // Initialize particles
+    
     particles.current = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
@@ -53,29 +53,29 @@ export function ParticleField({
       opacity: Math.random() * 0.5 + 0.3,
     }));
 
-    // Mouse move handler
+    
     const handleMouseMove = (e: MouseEvent) => {
       mousePos.current = { x: e.clientX, y: e.clientY };
     };
     window.addEventListener('mousemove', handleMouseMove);
 
-    // Animation loop
+    
     const animate = () => {
       if (!ctx || !canvas) return;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Update and draw particles
+      
       particles.current.forEach((particle, i) => {
-        // Update position
+        
         particle.x += particle.vx;
         particle.y += particle.vy;
 
-        // Bounce off edges
+        
         if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
         if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
 
-        // Mouse interaction
+        
         const dx = mousePos.current.x - particle.x;
         const dy = mousePos.current.y - particle.y;
         const distance = Math.sqrt(dx * dx + dy * dy);
@@ -85,13 +85,13 @@ export function ParticleField({
           particle.y -= dy * 0.01;
         }
 
-        // Draw particle
+        
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
         ctx.fillStyle = color.replace('0.5', particle.opacity.toString());
         ctx.fill();
 
-        // Draw connections
+        
         particles.current.slice(i + 1).forEach(otherParticle => {
           const dx = particle.x - otherParticle.x;
           const dy = particle.y - otherParticle.y;

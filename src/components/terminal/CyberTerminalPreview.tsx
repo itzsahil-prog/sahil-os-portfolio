@@ -28,7 +28,7 @@ export function CyberTerminalPreview() {
   const inputRef = useRef<HTMLInputElement>(null);
   const terminalContainerRef = useRef<HTMLDivElement>(null);
 
-  // Type animation for welcome message
+  
   useEffect(() => {
     if (currentLine < welcomeMessages.length) {
       const timer = setTimeout(() => {
@@ -40,7 +40,7 @@ export function CyberTerminalPreview() {
     }
   }, [currentLine]);
 
-  // Auto-scroll only inside terminal container
+  
   useEffect(() => {
     if (terminalContainerRef.current) {
       terminalContainerRef.current.scrollTop = terminalContainerRef.current.scrollHeight;
@@ -127,7 +127,7 @@ export function CyberTerminalPreview() {
       }}
       transition={{ duration: 0.3 }}
     >
-      {/* Terminal header */}
+      {}
       <div className="bg-cyber-charcoal border-b border-cyber-lime/20 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <TerminalIcon className="w-4 h-4 text-cyber-lime" />
@@ -140,13 +140,13 @@ export function CyberTerminalPreview() {
         </div>
       </div>
       
-      {/* Terminal content */}
+      {}
       <div 
         ref={terminalContainerRef}
         className="p-4 h-80 overflow-y-auto font-cyber-mono text-sm bg-black/50"
         onClick={() => inputRef.current?.focus()}
       >
-        {/* Output */}
+        {}
         <div className="space-y-1">
           {(isTyping ? output.slice(0, currentLine) : output).map((line, i) => (
             <motion.div
@@ -167,7 +167,7 @@ export function CyberTerminalPreview() {
           ))}
         </div>
         
-        {/* Input line */}
+        {}
         {!isTyping && (
           <form onSubmit={handleSubmit} className="flex items-center gap-2 mt-2">
             <span className="text-cyber-lime">$</span>

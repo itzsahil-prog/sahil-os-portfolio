@@ -1,7 +1,7 @@
-/**
- * Blog Store
- * Manage blog posts with localStorage persistence
- */
+
+
+
+
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
@@ -37,7 +37,7 @@ interface BlogState {
   getPostsByTag: (tag: string) => BlogPost[];
 }
 
-// Default blog posts
+
 const DEFAULT_POSTS: BlogPost[] = [
   {
     id: '1',

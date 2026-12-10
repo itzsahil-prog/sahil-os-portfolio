@@ -62,7 +62,7 @@ export function Desktop() {
     }
   };
 
-  // Filter and map system apps based on config
+  
   const visibleSystemApps = DESKTOP_ICONS.map(app => {
     const config = systemAppsConfig?.[app.id];
     return {
@@ -96,7 +96,7 @@ export function Desktop() {
   const desktopApps = isMobile ? allApps.slice(0, 3) : allApps;
 
   const renderAppIcon = (app: any, index: number = 0) => {
-    // Calculate subtle parallax offset for this icon
+    
     const parallaxX = !isMobile ? (index % 4) * 2 : 0;
     const parallaxY = !isMobile ? Math.floor(index / 4) * 2 : 0;
 
@@ -133,7 +133,7 @@ export function Desktop() {
           onDoubleClick={() => !isMobile && handleOpen(app.id, app.title, app.url)}
           className="w-16 sm:w-20 h-20 sm:h-24 flex flex-col items-center justify-start gap-1.5 sm:gap-2 rounded-xl hover:bg-white/10 transition-all duration-300 relative"
         >
-          {/* Hover glow effect */}
+          {}
           <motion.div
             className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/0 to-white/0"
             whileHover={{
@@ -189,7 +189,7 @@ export function Desktop() {
           </motion.span>
         </motion.button>
         
-        {/* Enhanced Tooltip with animation */}
+        {}
         {!isMobile && (
           <motion.div 
             className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 glass-morphism-strong backdrop-blur-2xl text-white text-xs font-medium rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none whitespace-nowrap z-50 border border-white/20 shadow-2xl"
@@ -208,7 +208,7 @@ export function Desktop() {
 
   return (
     <>
-      {/* Floating particles for ambient effect */}
+      {}
       <FloatingParticles count={12} />
       
       <div className={cn(
@@ -259,7 +259,7 @@ export function Desktop() {
         )}
       </div>
 
-      {/* App Drawer Overlay for Mobile with enhanced glassmorphism */}
+      {}
       <AnimatePresence>
         {isAppDrawerOpen && (
           <motion.div

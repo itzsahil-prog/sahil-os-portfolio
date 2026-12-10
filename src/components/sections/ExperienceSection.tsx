@@ -1,7 +1,7 @@
-/**
- * ExperienceSection Component
- * Interactive timeline view of work experience with real internship data
- */
+
+
+
+
 
 import { motion } from 'motion/react';
 import { useState } from 'react';
@@ -21,7 +21,7 @@ export function ExperienceSection() {
   return (
     <section id="experience" className="relative min-h-screen py-20 px-4">
       <div className="max-w-6xl mx-auto">
-        {/* Section Header */}
+        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -42,7 +42,7 @@ export function ExperienceSection() {
           </div>
         </motion.div>
 
-        {/* Timeline */}
+        {}
         <motion.div
           variants={prefersReducedMotion ? undefined : staggerContainer}
           initial="hidden"
@@ -50,7 +50,7 @@ export function ExperienceSection() {
           viewport={{ once: true }}
           className="relative space-y-6"
         >
-          {/* Timeline Line */}
+          {}
           <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyber-lime via-cyber-blue to-cyber-magenta" />
 
           {experience.map((exp, index) => {
@@ -63,13 +63,13 @@ export function ExperienceSection() {
                 variants={prefersReducedMotion ? undefined : staggerItem}
                 className={`relative flex ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'} items-start gap-8`}
               >
-                {/* Timeline Dot */}
+                {}
                 <div className="absolute left-8 md:left-1/2 w-4 h-4 -ml-2 rounded-full bg-cyber-lime border-4 border-cyber-dark shadow-[var(--glow-lime)] z-10" />
 
-                {/* Spacer for desktop */}
+                {}
                 <div className="hidden md:block w-1/2" />
 
-                {/* Content Card */}
+                {}
                 <CyberCard
                   variant={isExpanded ? "neon" : "default"}
                   glow={isExpanded}
@@ -78,7 +78,7 @@ export function ExperienceSection() {
                   }`}
                   onClick={() => setExpandedIndex(isExpanded ? null : index)}
                 >
-                  {/* Header */}
+                  {}
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-start gap-3 flex-1">
                       <Briefcase 
@@ -102,7 +102,7 @@ export function ExperienceSection() {
                     />
                   </div>
 
-                  {/* Meta Info */}
+                  {}
                   <div className="flex flex-wrap gap-4 mb-4">
                     <div className="flex items-center gap-2 text-sm text-gray-400">
                       <Calendar size={14} />
@@ -114,7 +114,7 @@ export function ExperienceSection() {
                     </div>
                   </div>
 
-                  {/* Description - Expandable */}
+                  {}
                   <motion.div
                     initial={false}
                     animate={{
@@ -134,7 +134,7 @@ export function ExperienceSection() {
                     </div>
                   </motion.div>
 
-                  {/* Expand Hint */}
+                  {}
                   {!isExpanded && (
                     <div className="mt-3 text-xs text-cyber-lime font-cyber-mono">
                       Click to expand ↓
@@ -146,7 +146,7 @@ export function ExperienceSection() {
           })}
         </motion.div>
 
-        {/* Summary Stats */}
+        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}

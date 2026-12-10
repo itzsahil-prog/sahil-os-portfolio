@@ -21,7 +21,7 @@ export function CalculatorApp() {
 
   const calculate = () => {
     try {
-      // Safe eval for simple calculator
+      
       const result = new Function('return ' + equation + display)();
       setDisplay(String(result));
       setEquation('');

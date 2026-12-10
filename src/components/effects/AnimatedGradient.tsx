@@ -11,7 +11,7 @@ export function AnimatedGradient({
 }: AnimatedGradientProps) {
   return (
     <div className={`absolute inset-0 overflow-hidden pointer-events-none ${className}`}>
-      {/* Primary gradient orb */}
+      {}
       <motion.div
         className={`absolute w-[600px] h-[600px] rounded-full bg-gradient-to-r ${colors[0]} ${colors[1]} blur-3xl`}
         animate={{
@@ -27,7 +27,7 @@ export function AnimatedGradient({
         style={{ top: '10%', left: '10%' }}
       />
       
-      {/* Secondary gradient orb */}
+      {}
       <motion.div
         className={`absolute w-[500px] h-[500px] rounded-full bg-gradient-to-r ${colors[1]} ${colors[2]} blur-3xl`}
         animate={{
@@ -43,7 +43,7 @@ export function AnimatedGradient({
         style={{ bottom: '10%', right: '10%' }}
       />
       
-      {/* Tertiary gradient orb */}
+      {}
       <motion.div
         className={`absolute w-[400px] h-[400px] rounded-full bg-gradient-to-r ${colors[0]} ${colors[2]} blur-3xl opacity-50`}
         animate={{

@@ -49,7 +49,7 @@ export function SearchApp() {
 
   return (
     <div className="h-full w-full bg-[#202124] text-white overflow-y-auto">
-      {/* Header */}
+      {}
       <div className="flex items-center justify-between p-4">
         <div className="flex items-center gap-4">
           <span className="text-xl font-medium tracking-tighter hidden sm:block">Sahil<span className="text-blue-400">Search</span></span>
@@ -94,7 +94,7 @@ export function SearchApp() {
               <Mic className="w-5 h-5 text-blue-400 cursor-pointer mr-4" />
             </div>
 
-            {/* Autocomplete Dropdown */}
+            {}
             {showSuggestions && suggestions.length > 0 && (
               <div className="absolute top-full left-0 right-0 bg-[#303134] border-t border-[#5f6368] rounded-b-3xl pb-2 shadow-2xl z-10">
                 {suggestions.map((suggestion, i) => (

@@ -1,7 +1,7 @@
-/**
- * CyberGrid Layout Component
- * Responsive grid system for SAHIL OS
- */
+
+
+
+
 
 import { type ReactNode } from 'react';
 
@@ -29,7 +29,7 @@ export function CyberGridLayout({
   gap = 4,
   className = ''
 }: CyberGridLayoutProps) {
-  // Build grid column classes
+  
   const colClasses = [
     cols.base && `grid-cols-${cols.base}`,
     cols.sm && `sm:grid-cols-${cols.sm}`,
@@ -38,7 +38,7 @@ export function CyberGridLayout({
     cols.xl && `xl:grid-cols-${cols.xl}`,
   ].filter(Boolean).join(' ');
 
-  // Build gap classes
+  
   const gapClasses = typeof gap === 'number'
     ? `gap-${gap}`
     : [
@@ -55,9 +55,9 @@ export function CyberGridLayout({
   );
 }
 
-/**
- * Pre-configured grid variants
- */
+
+
+
 export function CyberGrid2Col({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <CyberGridLayout

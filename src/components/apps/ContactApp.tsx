@@ -36,7 +36,7 @@ export function ContactApp() {
 
   return (
     <div className="h-full w-full bg-[#f3f4f6] text-gray-800 flex flex-col md:flex-row">
-      {/* Sidebar */}
+      {}
       <div className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-gray-200 p-6 flex flex-col overflow-y-auto">
         <h2 className="text-xl font-bold mb-8">Contact Me</h2>
         
@@ -103,7 +103,7 @@ export function ContactApp() {
         </div>
       </div>
 
-      {/* Main Content */}
+      {}
       <div className="flex-1 p-4 md:p-8 overflow-y-auto">
         <div className="max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
           <h3 className="text-2xl font-bold mb-2">Send a Message</h3>

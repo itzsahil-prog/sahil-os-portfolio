@@ -31,7 +31,7 @@ export function DesignSystemDemo({ onClose }: DesignSystemDemoProps) {
           exit={{ scale: 0.9, y: 20 }}
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Header */}
+          {}
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-3">
               <Sparkles className="w-8 h-8 text-cyber-lime" />
@@ -48,7 +48,7 @@ export function DesignSystemDemo({ onClose }: DesignSystemDemoProps) {
           </div>
 
           <CyberContainer>
-            {/* Typography Section */}
+            {}
             <section className="mb-12">
               <CyberText variant="h2" glow="blue" className="mb-6">
                 Typography System
@@ -63,7 +63,7 @@ export function DesignSystemDemo({ onClose }: DesignSystemDemoProps) {
               </div>
             </section>
 
-            {/* Button Section */}
+            {}
             <section className="mb-12">
               <CyberText variant="h2" glow="blue" className="mb-6">
                 Button Variants
@@ -83,7 +83,7 @@ export function DesignSystemDemo({ onClose }: DesignSystemDemoProps) {
               </div>
             </section>
 
-            {/* Card Section */}
+            {}
             <section className="mb-12">
               <CyberText variant="h2" glow="blue" className="mb-6">
                 Glassmorphism Cards
@@ -145,7 +145,7 @@ export function DesignSystemDemo({ onClose }: DesignSystemDemoProps) {
               </CyberGridLayout>
             </section>
 
-            {/* Input Section */}
+            {}
             <section className="mb-12">
               <CyberText variant="h2" glow="blue" className="mb-6">
                 Form Components
@@ -170,7 +170,7 @@ export function DesignSystemDemo({ onClose }: DesignSystemDemoProps) {
               </div>
             </section>
 
-            {/* Color Palette */}
+            {}
             <section className="mb-12">
               <CyberText variant="h2" glow="blue" className="mb-6">
                 Color Palette
@@ -204,7 +204,7 @@ export function DesignSystemDemo({ onClose }: DesignSystemDemoProps) {
               </CyberGridLayout>
             </section>
 
-            {/* Accessibility Notice */}
+            {}
             <section>
               <CyberCard variant="blue">
                 <div className="p-6">

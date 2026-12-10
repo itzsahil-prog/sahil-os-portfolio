@@ -1,7 +1,7 @@
-/**
- * CertificationsSection Component
- * Grid display of certifications with filter and search
- */
+
+
+
+
 
 import { motion } from 'motion/react';
 import { useState } from 'react';
@@ -34,7 +34,7 @@ export function CertificationsSection() {
   return (
     <section id="certifications" className="relative min-h-screen py-20 px-4">
       <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
+        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -55,7 +55,7 @@ export function CertificationsSection() {
           </div>
         </motion.div>
 
-        {/* Search Bar */}
+        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -74,7 +74,7 @@ export function CertificationsSection() {
           </div>
         </motion.div>
 
-        {/* Certifications Grid */}
+        {}
         <motion.div
           variants={prefersReducedMotion ? undefined : staggerContainer}
           initial="hidden"
@@ -95,7 +95,7 @@ export function CertificationsSection() {
                   className="p-6 h-full"
                   hoverScale={1.02}
                 >
-                  {/* Badge */}
+                  {}
                   <div className="flex items-start justify-between mb-4">
                     <div className="p-3 bg-cyber-dark border border-cyber-lime/20 rounded-cyber-md">
                       <Award className="text-cyber-lime" size={24} />
@@ -105,12 +105,12 @@ export function CertificationsSection() {
                     </CyberBadge>
                   </div>
 
-                  {/* Certificate Name */}
+                  {}
                   <h3 className="text-lg font-cyber-heading font-bold text-white mb-3 leading-tight">
                     {cert.name}
                   </h3>
 
-                  {/* Issuer */}
+                  {}
                   <div className="flex items-center gap-2 mb-2">
                     <Building2 size={14} className="text-cyber-blue" />
                     <span className="font-cyber-body text-sm text-cyber-blue">
@@ -118,7 +118,7 @@ export function CertificationsSection() {
                     </span>
                   </div>
 
-                  {/* Date */}
+                  {}
                   <div className="flex items-center gap-2">
                     <Calendar size={14} className="text-gray-400" />
                     <span className="font-cyber-mono text-xs text-gray-400">
@@ -126,7 +126,7 @@ export function CertificationsSection() {
                     </span>
                   </div>
 
-                  {/* Credential Link */}
+                  {}
                   {cert.credentialUrl && (
                     <div className="mt-4 pt-4 border-t border-cyber-gray">
                       <button
@@ -143,7 +143,7 @@ export function CertificationsSection() {
           })}
         </motion.div>
 
-        {/* No Results */}
+        {}
         {filteredCertifications.length === 0 && (
           <motion.div
             initial={{ opacity: 0 }}
@@ -156,7 +156,7 @@ export function CertificationsSection() {
           </motion.div>
         )}
 
-        {/* Category Breakdown */}
+        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}

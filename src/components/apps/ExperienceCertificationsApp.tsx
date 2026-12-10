@@ -8,21 +8,21 @@ export function ExperienceCertificationsApp() {
   const { experience, certifications, setExperience, setCertifications } = usePortfolioStore();
   const [activeTab, setActiveTab] = useState<'experience' | 'certifications'>('experience');
 
-  // Experience Form State
+  
   const [role, setRole] = useState('');
   const [company, setCompany] = useState('');
   const [duration, setDuration] = useState('');
   const [description, setDescription] = useState('');
   const [expSuccess, setExpSuccess] = useState(false);
 
-  // Certifications Form State
+  
   const [certName, setCertName] = useState('');
   const [issuer, setIssuer] = useState('');
   const [certDate, setCertDate] = useState('');
   const [credentialUrl, setCredentialUrl] = useState('');
   const [certSuccess, setCertSuccess] = useState(false);
 
-  // Drag and Drop State
+  
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
 
   const handleDragStart = (index: number) => {
@@ -67,7 +67,7 @@ export function ExperienceCertificationsApp() {
 
     setExperience([...experience, newExp]);
     
-    // Reset fields
+    
     setRole('');
     setCompany('');
     setDuration('');
@@ -95,7 +95,7 @@ export function ExperienceCertificationsApp() {
 
     setCertifications([...certifications, newCert]);
 
-    // Reset fields
+    
     setCertName('');
     setIssuer('');
     setCertDate('');
@@ -112,7 +112,7 @@ export function ExperienceCertificationsApp() {
 
   return (
     <div className="h-full w-full bg-[#f8fafc] flex flex-col text-gray-800">
-      {/* Tab bar header */}
+      {}
       <div className="bg-white border-b border-slate-200 px-6 py-2 flex flex-col sm:flex-row items-center justify-between gap-4 flex-shrink-0">
         <div className="flex gap-2">
           <button

@@ -1,7 +1,7 @@
-/**
- * Toast Notification System
- * Beautiful notifications with auto-dismiss
- */
+
+
+
+
 
 import { motion, AnimatePresence } from 'motion/react';
 import { X, CheckCircle, AlertCircle, Info, AlertTriangle } from 'lucide-react';
@@ -32,7 +32,7 @@ export const useToastStore = create<ToastState>((set) => ({
       toasts: [...state.toasts, newToast],
     }));
 
-    // Auto-dismiss after duration
+    
     const duration = toast.duration || 5000;
     setTimeout(() => {
       set((state) => ({
@@ -47,7 +47,7 @@ export const useToastStore = create<ToastState>((set) => ({
   },
 }));
 
-// Helper functions for easy toast creation
+
 export const toast = {
   success: (message: string, duration?: number) => {
     useToastStore.getState().addToast({ type: 'success', message, duration });
@@ -63,7 +63,7 @@ export const toast = {
   },
 };
 
-// Legacy export for backward compatibility
+
 export const showToast = (message: string, type: ToastType = 'info', duration?: number) => {
   useToastStore.getState().addToast({ type, message, duration });
 };
@@ -128,6 +128,6 @@ export function ToastContainer() {
   );
 }
 
-// Export as Toast for backward compatibility
+
 export const Toast = ToastContainer;
 export default ToastContainer;

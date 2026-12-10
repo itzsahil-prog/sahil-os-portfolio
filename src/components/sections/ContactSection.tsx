@@ -1,7 +1,7 @@
-/**
- * ContactSection Component
- * Contact form and social links
- */
+
+
+
+
 
 import { motion } from 'motion/react';
 import { useState } from 'react';
@@ -95,7 +95,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="relative min-h-screen py-20 px-4">
       <div className="max-w-6xl mx-auto">
-        {/* Section Header */}
+        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -117,7 +117,7 @@ export function ContactSection() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Contact Form */}
+          {}
           <motion.div
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: -50 }}
             whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}

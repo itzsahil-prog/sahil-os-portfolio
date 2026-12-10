@@ -7,7 +7,7 @@ export function BootScreen() {
   const [progress, setProgress] = useState(0);
   const motionProgress = useMotionValue(0);
   
-  // Parallax effect values
+  
   const y = useMotionValue(0);
   const opacity = useTransform(motionProgress, [0, 50, 100], [0.3, 1, 0.3]);
   const scale = useTransform(motionProgress, [0, 50, 100], [0.9, 1, 1.1]);
@@ -26,7 +26,7 @@ export function BootScreen() {
       });
     }, 200);
 
-    // Subtle floating animation
+    
     const floatingAnimation = animate(y, [-5, 5], {
       duration: 2,
       repeat: Infinity,
@@ -42,7 +42,7 @@ export function BootScreen() {
 
   return (
     <div className="fixed inset-0 bg-gradient-to-br from-black via-gray-900 to-black flex flex-col items-center justify-center z-[9999] text-white overflow-hidden">
-      {/* Animated background particles */}
+      {}
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(20)].map((_, i) => (
           <motion.div
@@ -79,14 +79,14 @@ export function BootScreen() {
         style={{ y }}
         className="flex flex-col items-center relative z-10"
       >
-        {/* Logo with enhanced animations */}
+        {}
         <motion.div
           className="w-24 h-24 mb-8 rounded-full bg-gradient-to-tr from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-[0_0_60px_rgba(59,130,246,0.6)] relative overflow-hidden"
           style={{ scale, opacity }}
           whileHover={{ scale: 1.1, rotate: 5 }}
           transition={{ type: "spring", stiffness: 300, damping: 15 }}
         >
-          {/* Animated gradient overlay */}
+          {}
           <motion.div
             className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent"
             animate={{
@@ -117,7 +117,7 @@ export function BootScreen() {
           </motion.span>
         </motion.div>
 
-        {/* Title with stagger animation */}
+        {}
         <motion.h1 
           className="text-3xl font-light tracking-widest mb-2"
           initial={{ opacity: 0, y: 10 }}
@@ -151,7 +151,7 @@ export function BootScreen() {
           Welcome back, {userName}
         </motion.p>
         
-        {/* Enhanced progress bar */}
+        {}
         <div className="w-64 h-1.5 bg-gradient-to-r from-gray-800 via-gray-700 to-gray-800 rounded-full overflow-hidden relative shadow-inner">
           <motion.div 
             className="h-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 relative"
@@ -159,7 +159,7 @@ export function BootScreen() {
             animate={{ width: `${progress}%` }}
             transition={{ ease: "easeOut", duration: 0.3 }}
           >
-            {/* Shimmer effect */}
+            {}
             <motion.div
               className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent"
               animate={{
@@ -174,7 +174,7 @@ export function BootScreen() {
           </motion.div>
         </div>
 
-        {/* Progress percentage */}
+        {}
         <motion.p
           className="text-white/60 text-xs mt-4 font-mono"
           initial={{ opacity: 0 }}

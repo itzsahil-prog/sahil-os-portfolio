@@ -1,7 +1,5 @@
-/**
- * Input Validation and Sanitization
- * Protects API from malicious inputs
- */
+
+
 
 interface Message {
   role: 'user' | 'assistant' | 'system';
@@ -19,11 +17,9 @@ interface ValidationResult {
   data?: ChatRequest;
 }
 
-/**
- * Validate chat API request body
- */
+
 export function validateChatRequest(body: any): ValidationResult {
-  // Check if body exists
+  
   if (!body || typeof body !== 'object') {
     return {
       valid: false,
@@ -33,7 +29,7 @@ export function validateChatRequest(body: any): ValidationResult {
 
   const { message, conversationHistory } = body;
 
-  // Validate message field
+  
   if (!message) {
     return {
       valid: false,
@@ -48,7 +44,7 @@ export function validateChatRequest(body: any): ValidationResult {
     };
   }
 
-  // Sanitize message
+  
   const sanitizedMessage = sanitizeInput(message);
 
   if (sanitizedMessage.length === 0) {
@@ -65,7 +61,7 @@ export function validateChatRequest(body: any): ValidationResult {
     };
   }
 
-  // Validate conversation history (optional)
+  
   let sanitizedHistory: Message[] = [];
   
   if (conversationHistory) {
@@ -83,7 +79,7 @@ export function validateChatRequest(body: any): ValidationResult {
       };
     }
 
-    // Validate each message in history
+    
     for (const msg of conversationHistory) {
       if (!msg || typeof msg !== 'object') {
         return {
@@ -113,7 +109,7 @@ export function validateChatRequest(body: any): ValidationResult {
     }
   }
 
-  // Return sanitized data
+  
   return {
     valid: true,
     data: {
@@ -123,34 +119,24 @@ export function validateChatRequest(body: any): ValidationResult {
   };
 }
 
-/**
- * Sanitize user input
- * - Trim whitespace
- * - Remove control characters
- * - Normalize unicode
- * - Prevent XSS/injection attempts
- */
+
 export function sanitizeInput(input: string): string {
   return input
     .trim()
-    .replace(/[\x00-\x1F\x7F-\x9F]/g, '') // Remove control characters
-    .replace(/<script[^>]*>.*?<\/script>/gi, '') // Remove script tags
-    .replace(/<[^>]+>/g, '') // Remove HTML tags
-    .slice(0, 2000); // Enforce max length
+    .replace(/[\x00-\x1F\x7F-\x9F]/g, '') 
+    .replace(/<script[^>]*>.*?<\/script>/gi, '') 
+    .replace(/<[^>]+>/g, '') 
+    .slice(0, 2000); 
 }
 
-/**
- * Validate email format
- */
+
 export function isValidEmail(email: string): boolean {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email) && email.length <= 100;
 }
 
-/**
- * Validate phone number format
- */
+
 export function isValidPhone(phone: string): boolean {
-  const phoneRegex = /^\+?[1-9]\d{1,14}$/; // E.164 format
+  const phoneRegex = /^\+?[1-9]\d{1,14}$/; 
   return phoneRegex.test(phone.replace(/[\s\-()]/g, ''));
 }

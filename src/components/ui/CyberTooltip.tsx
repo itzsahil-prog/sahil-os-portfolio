@@ -1,7 +1,7 @@
-/**
- * CyberTooltip Component
- * Hover tooltips with cyberpunk styling
- */
+
+
+
+
 
 import { motion, AnimatePresence } from 'motion/react';
 import { type ReactNode, useState, useRef, useEffect } from 'react';
@@ -116,7 +116,7 @@ export function CyberTooltip({
                 {content}
               </div>
               
-              {/* Arrow */}
+              {}
               <div
                 className={`
                   absolute
@@ -133,9 +133,9 @@ export function CyberTooltip({
   );
 }
 
-/**
- * Simple inline tooltip without positioning logic
- */
+
+
+
 interface CyberInlineTooltipProps {
   content: string | ReactNode;
   children: ReactNode;

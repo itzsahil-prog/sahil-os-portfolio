@@ -8,7 +8,7 @@ interface HolographicGradientProps {
 export function HolographicGradient({ className = '', intensity = 0.3 }: HolographicGradientProps) {
   return (
     <div className={`absolute inset-0 overflow-hidden ${className}`}>
-      {/* Base holographic shimmer */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -35,7 +35,7 @@ export function HolographicGradient({ className = '', intensity = 0.3 }: Hologra
         }}
       />
       
-      {/* Rainbow sweep effect */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -61,7 +61,7 @@ export function HolographicGradient({ className = '', intensity = 0.3 }: Hologra
         }}
       />
       
-      {/* Rotating color wheel */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -89,7 +89,7 @@ export function HolographicGradient({ className = '', intensity = 0.3 }: Hologra
         }}
       />
       
-      {/* Iridescent overlay */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -116,7 +116,7 @@ export function HolographicGradient({ className = '', intensity = 0.3 }: Hologra
         }}
       />
       
-      {/* Sparkle effect */}
+      {}
       <div className="absolute inset-0">
         {[...Array(15)].map((_, i) => (
           <motion.div

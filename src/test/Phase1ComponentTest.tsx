@@ -1,7 +1,7 @@
-/**
- * Phase 1 Component Test
- * Verifies all cyberpunk design system components are working
- */
+
+
+
+
 
 import { CyberCard, CyberCardHover, CyberCard3D } from '../components/ui/CyberCard';
 import { CyberH1, CyberH2, CyberH3, CyberH4, CyberText, TypewriterText, GlitchText } from '../components/ui/CyberText';
@@ -18,12 +18,12 @@ export function Phase1ComponentTest() {
 
   return (
     <div className="min-h-screen bg-cyber-black text-white relative">
-      {/* Background Grid */}
+      {}
       <CyberGrid />
       
       <div className="relative z-10 py-20">
         <CyberContainer>
-          {/* Typography Section */}
+          {}
           <section className="mb-20">
             <CyberH1 glow="lime" glowStrong className="mb-8">
               SAHIL OS Design System

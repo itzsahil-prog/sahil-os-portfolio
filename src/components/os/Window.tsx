@@ -17,7 +17,7 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
   const dragControls = useDragControls();
   const windowRef = useRef<HTMLDivElement>(null);
   
-  // 3D tilt effect on mouse move
+  
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   
@@ -26,7 +26,7 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
   const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-2, 2]), springConfig);
   
   useEffect(() => {
-    if (window.isMaximized) return; // Disable 3D effect when maximized
+    if (window.isMaximized) return; 
     
     const handleMouseMove = (e: MouseEvent) => {
       if (!windowRef.current) return;
@@ -82,9 +82,9 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
           top: 0,
           left: 0,
           width: '100%',
-          height: 'calc(100% - 28px)', // Subtract top bar height
+          height: 'calc(100% - 28px)', 
           x: 0,
-          y: 28 // Offset for top bar
+          y: 28 
         } : {
           width: defaultWidth,
           height: defaultHeight,
@@ -112,7 +112,7 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
           : "cyber-glass border-cyber-lime/10 shadow-[0_0_20px_rgba(0,0,0,0.5)] opacity-95"
       )}
     >
-      {/* Window Header */}
+      {}
       <div 
         className={cn(
           "window-header h-12 flex items-center px-4 select-none relative border-b transition-smooth bg-cyber-charcoal",
@@ -123,7 +123,7 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
         onPointerDown={(e) => dragControls.start(e)}
         onDoubleClick={() => maximizeWindow(window.id)}
       >
-        {/* Cyberpunk Controls with neon glow */}
+        {}
         <div className="flex items-center gap-2 absolute left-4">
           <button 
             onClick={(e) => { e.stopPropagation(); closeWindow(window.id); }}
@@ -145,12 +145,12 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
           </button>
         </div>
 
-        {/* Title with cyberpunk typography */}
+        {}
         <div className="flex-1 flex justify-center pointer-events-none">
           <span className="text-cyber-lime text-sm font-cyber-heading font-semibold tracking-tight">{window.title}</span>
         </div>
 
-        {/* Back to Home Button with cyberpunk styling */}
+        {}
         <div className="absolute right-4 flex items-center">
           <button
             onClick={(e) => { e.stopPropagation(); minimizeWindow(window.id); }}
@@ -163,9 +163,9 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
         </div>
       </div>
 
-      {/* Window Content with cyberpunk background */}
+      {}
       <div className="flex-1 overflow-hidden relative bg-black/50">
-        {/* Scanline overlay */}
+        {}
         <div className="absolute inset-0 opacity-5 pointer-events-none" style={{
           background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(57,255,20,0.03) 2px, rgba(57,255,20,0.03) 4px)'
         }} />

@@ -11,15 +11,15 @@ export function LoginScreen() {
   const [error, setError] = useState('');
   const [isFocused, setIsFocused] = useState(false);
   
-  // Mouse parallax effect
+  
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   
-  // Smooth spring animation for parallax
+  
   const springX = useSpring(mouseX, { stiffness: 100, damping: 30 });
   const springY = useSpring(mouseY, { stiffness: 100, damping: 30 });
   
-  // Transform mouse position to rotation and translation
+  
   const rotateX = useTransform(springY, [-0.5, 0.5], [5, -5]);
   const rotateY = useTransform(springX, [-0.5, 0.5], [-5, 5]);
   const translateX = useTransform(springX, [-0.5, 0.5], [-10, 10]);
@@ -30,7 +30,7 @@ export function LoginScreen() {
       const { clientX, clientY } = e;
       const { innerWidth, innerHeight } = window;
       
-      // Normalize mouse position to -0.5 to 0.5
+      
       mouseX.set((clientX / innerWidth) - 0.5);
       mouseY.set((clientY / innerHeight) - 0.5);
     };
@@ -62,7 +62,7 @@ export function LoginScreen() {
     
     const trimmedName = name.trim();
 
-    // Validate name format
+    
     if (!/^[a-zA-Z\s]{2,30}$/.test(trimmedName)) {
       setError('Please enter a valid name (letters only, 2-30 characters)');
       return;
@@ -70,9 +70,9 @@ export function LoginScreen() {
 
     await incrementVisitorCount();
     
-    // Note: Admin access now requires Firebase Authentication
-    // Use the Admin panel's login button to sign in with Firebase Auth
-    // Admin custom claims are verified server-side via Firestore rules
+    
+    
+    
     login(trimmedName);
   };
 
@@ -83,7 +83,7 @@ export function LoginScreen() {
 
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-center z-[9998] text-white backdrop-blur-md bg-black/35 overflow-hidden">
-      {/* Animated gradient orbs in background */}
+      {}
       <motion.div
         className="absolute w-[500px] h-[500px] rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 blur-3xl"
         animate={{
@@ -131,21 +131,21 @@ export function LoginScreen() {
         }}
         className="flex flex-col items-center relative z-10"
       >
-        {/* Avatar with enhanced animations */}
+        {}
         <motion.div
           className="w-28 h-28 mb-6 rounded-full glass-morphism-strong backdrop-blur-2xl border-2 border-white/30 flex items-center justify-center shadow-2xl relative overflow-hidden"
           whileHover={{ scale: 1.1, rotate: 5 }}
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
           style={{ transformStyle: "preserve-3d" }}
         >
-          {/* Rotating gradient background */}
+          {}
           <motion.div
             className="absolute inset-0 bg-gradient-to-tr from-blue-500/20 via-purple-500/20 to-pink-500/20"
             animate={{ rotate: 360 }}
             transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
           />
           
-          {/* Sparkles */}
+          {}
           <motion.div
             className="absolute inset-0"
             initial={{ opacity: 0 }}
@@ -159,7 +159,7 @@ export function LoginScreen() {
           <User className="w-14 h-14 text-white/90 relative z-10" style={{ transform: "translateZ(20px)" }} />
         </motion.div>
 
-        {/* Title with letter animation */}
+        {}
         <motion.h2 
           className="text-2xl font-semibold mb-8 drop-shadow-lg tracking-wide"
           style={{ transform: "translateZ(30px)" }}
@@ -210,7 +210,7 @@ export function LoginScreen() {
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             />
             
-            {/* Animated border on focus */}
+            {}
             {isFocused && (
               <motion.div
                 className="absolute inset-0 rounded-full border-2 border-blue-400/50"

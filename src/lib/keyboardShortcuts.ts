@@ -1,7 +1,7 @@
-/**
- * Keyboard Shortcuts System
- * Global hotkeys for power users
- */
+
+
+
+
 
 import { useEffect } from 'react';
 
@@ -13,7 +13,7 @@ export interface KeyboardShortcut {
   meta?: boolean;
   description: string;
   action: () => void;
-  global?: boolean; // Works even when input is focused
+  global?: boolean; 
 }
 
 class KeyboardShortcutManager {
@@ -40,14 +40,14 @@ class KeyboardShortcutManager {
     const key = this.getShortcutKey(shortcut);
     this.shortcuts.set(key, shortcut);
 
-    // Return unregister function
+    
     return () => {
       this.shortcuts.delete(key);
     };
   }
 
   private handleKeyDown = (event: KeyboardEvent) => {
-    // Build pressed key combination
+    
     const parts = [];
     if (event.ctrlKey) parts.push('ctrl');
     if (event.shiftKey) parts.push('shift');
@@ -59,7 +59,7 @@ class KeyboardShortcutManager {
     const shortcut = this.shortcuts.get(pressedKey);
     if (!shortcut) return;
 
-    // Check if shortcut should work in input fields
+    
     const target = event.target as HTMLElement;
     const isInputField =
       target.tagName === 'INPUT' ||
@@ -70,7 +70,7 @@ class KeyboardShortcutManager {
       return;
     }
 
-    // Prevent default and execute action
+    
     event.preventDefault();
     event.stopPropagation();
     shortcut.action();
@@ -98,12 +98,12 @@ class KeyboardShortcutManager {
   }
 }
 
-// Global instance
+
 export const keyboardManager = new KeyboardShortcutManager();
 
-/**
- * React hook for keyboard shortcuts
- */
+
+
+
 export function useKeyboardShortcut(
   key: string,
   action: () => void,
@@ -139,9 +139,9 @@ export function useKeyboardShortcut(
   }, [key, action, options.ctrl, options.shift, options.alt, options.meta, options.enabled]);
 }
 
-/**
- * React hook for multiple keyboard shortcuts
- */
+
+
+
 export function useKeyboardShortcuts(
   shortcuts: Array<{
     key: string;
@@ -181,11 +181,11 @@ export function useKeyboardShortcuts(
   }, [shortcuts]);
 }
 
-/**
- * Pre-defined keyboard shortcuts for SAHIL OS
- */
+
+
+
 export const SHORTCUTS = {
-  // Global navigation
+  
   COMMAND_PALETTE: {
     key: 'k',
     ctrl: true,
@@ -202,7 +202,7 @@ export const SHORTCUTS = {
     description: 'Go to Home',
   },
 
-  // Window management
+  
   CLOSE_WINDOW: {
     key: 'w',
     ctrl: true,
@@ -219,7 +219,7 @@ export const SHORTCUTS = {
     description: 'Maximize/Restore Window',
   },
 
-  // Apps
+  
   OPEN_TERMINAL: {
     key: 't',
     ctrl: true,
@@ -245,7 +245,7 @@ export const SHORTCUTS = {
     description: 'Open Blog',
   },
 
-  // Features
+  
   TOGGLE_BACKGROUND: {
     key: 'b',
     description: 'Toggle Background Mode',
@@ -259,7 +259,7 @@ export const SHORTCUTS = {
     description: 'Toggle Particles',
   },
 
-  // Help
+  
   SHOW_SHORTCUTS: {
     key: '?',
     shift: true,
@@ -271,9 +271,9 @@ export const SHORTCUTS = {
   },
 };
 
-/**
- * Format shortcut for display
- */
+
+
+
 export function formatShortcut(shortcut: {
   key: string;
   ctrl?: boolean;
@@ -283,7 +283,7 @@ export function formatShortcut(shortcut: {
 }): string {
   const parts = [];
   
-  // Use ⌘ for Mac, Ctrl for others
+  
   const isMac = typeof navigator !== 'undefined' && /Mac/.test(navigator.platform);
   
   if (shortcut.ctrl) parts.push(isMac ? '⌘' : 'Ctrl');
@@ -291,7 +291,7 @@ export function formatShortcut(shortcut: {
   if (shortcut.alt) parts.push(isMac ? '⌥' : 'Alt');
   if (shortcut.meta) parts.push('⌘');
   
-  // Format key
+  
   let key = shortcut.key;
   if (key === ' ') key = 'Space';
   if (key.length === 1) key = key.toUpperCase();
@@ -300,9 +300,9 @@ export function formatShortcut(shortcut: {
   return parts.join(isMac ? '' : '+');
 }
 
-/**
- * Check if Mac
- */
+
+
+
 export function isMac(): boolean {
   return typeof navigator !== 'undefined' && /Mac/.test(navigator.platform);
 }

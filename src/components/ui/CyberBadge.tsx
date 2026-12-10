@@ -1,7 +1,7 @@
-/**
- * CyberBadge Component
- * Status badges and labels with cyberpunk styling
- */
+
+
+
+
 
 import { motion, type HTMLMotionProps } from 'motion/react';
 import { type ReactNode } from 'react';
@@ -85,9 +85,9 @@ export function CyberBadge({
   );
 }
 
-/**
- * Dot Badge - Small status indicator
- */
+
+
+
 interface CyberDotBadgeProps extends Omit<HTMLMotionProps<'span'>, 'children'> {
   variant?: BadgeVariant;
   pulse?: boolean;
@@ -128,9 +128,9 @@ export function CyberDotBadge({
   );
 }
 
-/**
- * Counter Badge - Notification count
- */
+
+
+
 interface CyberCounterBadgeProps {
   count: number;
   max?: number;

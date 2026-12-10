@@ -26,6 +26,16 @@ export function HoverCard3D({
   
   const shineX = useTransform(mouseX, [0, 1], ['0%', '100%']);
   const shineY = useTransform(mouseY, [0, 1], ['0%', '100%']);
+  
+  const shineBackground = useTransform(
+    [shineX, shineY],
+    ([x, y]) => `radial-gradient(circle at ${x} ${y}, ${glowColor} 0%, transparent 60%)`
+  );
+  
+  const shadowTransform = useTransform(
+    [rotateX, rotateY],
+    ([x, y]) => `0 ${y}px 40px rgba(0, 0, 0, 0.3), ${y}px 0 40px rgba(0, 0, 0, 0.3)`
+  );
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -77,27 +87,20 @@ export function HoverCard3D({
       >
         {children}
         
-        {/* Shine overlay */}
+        {}
         {shine && (
           <motion.div
             className="absolute inset-0 rounded-[inherit] pointer-events-none overflow-hidden"
             style={{
-              background: useTransform(
-                [shineX, shineY],
-                ([x, y]) => `radial-gradient(circle at ${x} ${y}, ${glowColor} 0%, transparent 60%)`
-              ),
+              background: shineBackground,
             }}
           />
         )}
         
-        {/* Edge glow */}
         <motion.div
           className="absolute inset-0 rounded-[inherit] pointer-events-none"
           style={{
-            boxShadow: useTransform(
-              [rotateX, rotateY],
-              ([x, y]) => `0 ${y}px 40px rgba(0, 0, 0, 0.3), ${y}px 0 40px rgba(0, 0, 0, 0.3)`
-            ),
+            boxShadow: shadowTransform,
           }}
         />
       </motion.div>

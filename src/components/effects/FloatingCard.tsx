@@ -77,7 +77,7 @@ export function FloatingCard({
       >
         {children}
         
-        {/* Shine effect overlay */}
+        {}
         <motion.div
           className="absolute inset-0 rounded-[inherit] pointer-events-none overflow-hidden"
           style={{

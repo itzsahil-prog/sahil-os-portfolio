@@ -13,21 +13,21 @@ type AppMode = 'landing' | 'desktop';
 export default function App() {
   const { isBooting, isLoggedIn, theme } = useOSStore();
   
-  // App mode: 'landing' (default) or 'desktop' (OS experience)
+  
   const [mode, setMode] = useState<AppMode>('landing');
 
 
   useEffect(() => {
-    // Apply theme to body
+    
     document.body.className = theme;
   }, [theme]);
 
-  // Handler to switch to desktop OS mode
+  
   const handleLaunchDesktop = () => {
     setMode('desktop');
   };
 
-  // Handler to return to landing page
+  
   const handleBackToLanding = () => {
     setMode('landing');
   };

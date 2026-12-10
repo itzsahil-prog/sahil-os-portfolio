@@ -1,7 +1,7 @@
-/**
- * CyberInput Component
- * Form inputs with cyberpunk styling and neon focus states
- */
+
+
+
+
 
 import { motion } from 'motion/react';
 import { type InputHTMLAttributes, type TextareaHTMLAttributes, useState } from 'react';
@@ -101,9 +101,9 @@ export function CyberInput({
   );
 }
 
-/**
- * Textarea variant
- */
+
+
+
 interface CyberTextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
   error?: string;
@@ -201,9 +201,9 @@ export function CyberTextarea({
   );
 }
 
-/**
- * Select variant
- */
+
+
+
 interface CyberSelectProps extends InputHTMLAttributes<HTMLSelectElement> {
   label?: string;
   error?: string;

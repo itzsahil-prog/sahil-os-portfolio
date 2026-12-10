@@ -1,11 +1,11 @@
-/**
- * SAHIL OS Cyberpunk Animation Presets
- * Spring-based animations for smooth, natural motion
- */
+
+
+
+
 
 import type { Transition, Variants } from 'motion/react';
 
-// ===== SPRING PRESETS =====
+
 export const cyberpunkSpring: Transition = {
   type: "spring",
   stiffness: 400,
@@ -26,7 +26,7 @@ export const cyberpunkSpringGentle: Transition = {
   mass: 1,
 };
 
-// ===== TIMING PRESETS =====
+
 export const cyberpunkTransitions = {
   fast: { duration: 0.2, ease: [0.4, 0, 0.2, 1] as [number, number, number, number] },
   normal: { duration: 0.3, ease: [0.4, 0, 0.2, 1] as [number, number, number, number] },
@@ -34,7 +34,7 @@ export const cyberpunkTransitions = {
   bounce: { duration: 0.6, ease: [0.68, -0.55, 0.265, 1.55] as [number, number, number, number] },
 };
 
-// ===== FADE ANIMATIONS =====
+
 export const fadeIn: Variants = {
   hidden: { opacity: 0 },
   visible: {
@@ -79,7 +79,7 @@ export const fadeInRight: Variants = {
   },
 };
 
-// ===== SCALE ANIMATIONS =====
+
 export const scaleIn: Variants = {
   hidden: { opacity: 0, scale: 0.8 },
   visible: {
@@ -98,7 +98,7 @@ export const scaleInBounce: Variants = {
   },
 };
 
-// ===== GLITCH ANIMATION =====
+
 export const glitchAnimation: Variants = {
   hidden: { opacity: 0, x: -20, skewX: -5 },
   visible: {
@@ -124,7 +124,7 @@ export const glitchHover: Variants = {
   },
 };
 
-// ===== NEON PULSE ANIMATION =====
+
 export const neonPulse: Variants = {
   initial: { 
     scale: 1, 
@@ -159,7 +159,7 @@ export const neonGlow: Variants = {
   },
 };
 
-// ===== SLIDE ANIMATIONS =====
+
 export const slideInFromLeft: Variants = {
   hidden: { x: "-100%", opacity: 0 },
   visible: {
@@ -202,7 +202,7 @@ export const slideInFromBottom: Variants = {
   },
 };
 
-// ===== STAGGER CHILDREN =====
+
 export const staggerContainer: Variants = {
   hidden: { opacity: 0 },
   visible: {
@@ -223,7 +223,7 @@ export const staggerItem: Variants = {
   },
 };
 
-// ===== 3D TILT ANIMATION =====
+
 export const tilt3D: Variants = {
   initial: { 
     rotateX: 0, 
@@ -237,7 +237,7 @@ export const tilt3D: Variants = {
   }),
 };
 
-// ===== FLOAT ANIMATION =====
+
 export const floatAnimation: Variants = {
   initial: { y: 0 },
   animate: {
@@ -250,7 +250,7 @@ export const floatAnimation: Variants = {
   },
 };
 
-// ===== ROTATION ANIMATION =====
+
 export const rotateAnimation: Variants = {
   initial: { rotate: 0 },
   animate: {
@@ -263,7 +263,7 @@ export const rotateAnimation: Variants = {
   },
 };
 
-// ===== UTILITY: Get animation based on reduced motion preference =====
+
 export function getAnimation(
   animation: Variants,
   prefersReducedMotion: boolean
@@ -277,7 +277,7 @@ export function getAnimation(
   return animation;
 }
 
-// ===== UTILITY: Spring config based on reduced motion =====
+
 export function getSpring(
   prefersReducedMotion: boolean
 ): Transition {

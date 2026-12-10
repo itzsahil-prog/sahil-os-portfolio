@@ -1,14 +1,13 @@
-/**
- * SAHIL OS Accessibility Utilities
- * Ensures cyberpunk portfolio is accessible to all users
- */
+
+
+
+
 
 import { useState, useEffect } from 'react';
 
-/**
- * Hook to detect user's reduced motion preference
- * Returns true if user prefers reduced motion
- */
+
+
+
 export function usePrefersReducedMotion(): boolean {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
@@ -20,12 +19,12 @@ export function usePrefersReducedMotion(): boolean {
       setPrefersReducedMotion(event.matches);
     };
 
-    // Modern browsers
+    
     if (mediaQuery.addEventListener) {
       mediaQuery.addEventListener('change', handleChange);
       return () => mediaQuery.removeEventListener('change', handleChange);
     }
-    // Legacy browsers
+    
     else if (mediaQuery.addListener) {
       mediaQuery.addListener(handleChange);
       return () => mediaQuery.removeListener(handleChange);
@@ -35,10 +34,9 @@ export function usePrefersReducedMotion(): boolean {
   return prefersReducedMotion;
 }
 
-/**
- * Hook to detect user's color scheme preference
- * Returns 'dark', 'light', or 'no-preference'
- */
+
+
+
 export function usePrefersColorScheme(): 'dark' | 'light' | 'no-preference' {
   const [colorScheme, setColorScheme] = useState<'dark' | 'light' | 'no-preference'>('dark');
 
@@ -71,10 +69,9 @@ export function usePrefersColorScheme(): 'dark' | 'light' | 'no-preference' {
   return colorScheme;
 }
 
-/**
- * Hook to detect high contrast mode
- * Returns true if high contrast is enabled
- */
+
+
+
 export function usePrefersHighContrast(): boolean {
   const [prefersHighContrast, setPrefersHighContrast] = useState(false);
 
@@ -95,9 +92,9 @@ export function usePrefersHighContrast(): boolean {
   return prefersHighContrast;
 }
 
-/**
- * Utility to get ARIA label for keyboard shortcuts
- */
+
+
+
 export function getKeyboardShortcutLabel(key: string, modifiers?: string[]): string {
   const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPod|iPad/.test(navigator.platform);
   const mod = isMac ? '⌘' : 'Ctrl';
@@ -115,9 +112,9 @@ export function getKeyboardShortcutLabel(key: string, modifiers?: string[]): str
   return key.toUpperCase();
 }
 
-/**
- * Utility to announce screen reader messages
- */
+
+
+
 export function announceToScreenReader(message: string, priority: 'polite' | 'assertive' = 'polite') {
   const announcement = document.createElement('div');
   announcement.setAttribute('role', 'status');
@@ -133,13 +130,12 @@ export function announceToScreenReader(message: string, priority: 'polite' | 'as
   }, 1000);
 }
 
-/**
- * Check if color contrast meets WCAG AA standards
- * Returns true if contrast ratio is >= 4.5:1
- */
+
+
+
 export function checkColorContrast(foreground: string, background: string): boolean {
   const getLuminance = (color: string): number => {
-    // Simple luminance calculation for hex colors
+    
     const hex = color.replace('#', '');
     const r = parseInt(hex.substr(0, 2), 16) / 255;
     const g = parseInt(hex.substr(2, 2), 16) / 255;
@@ -160,12 +156,12 @@ export function checkColorContrast(foreground: string, background: string): bool
   
   const contrast = (lighter + 0.05) / (darker + 0.05);
   
-  return contrast >= 4.5; // WCAG AA standard
+  return contrast >= 4.5; 
 }
 
-/**
- * Utility to focus trap within a modal/dialog
- */
+
+
+
 export function createFocusTrap(element: HTMLElement) {
   const focusableElements = element.querySelectorAll<HTMLElement>(
     'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -198,9 +194,9 @@ export function createFocusTrap(element: HTMLElement) {
   };
 }
 
-/**
- * Screen reader only CSS class (add to global styles)
- */
+
+
+
 export const srOnlyStyles = {
   position: 'absolute' as const,
   width: '1px',

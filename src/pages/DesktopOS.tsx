@@ -18,7 +18,7 @@ import { DesignSystemDemo } from '../components/demos/DesignSystemDemo';
 import { ParticleField } from '../components/effects/ParticleField';
 import { useKeyboardShortcuts } from '../lib/keyboardShortcuts';
 
-// Lazy load app components for better performance
+
 const TerminalApp = lazy(() => import('../components/apps/TerminalApp').then(m => ({ default: m.TerminalApp })));
 const SearchApp = lazy(() => import('../components/apps/SearchApp').then(m => ({ default: m.SearchApp })));
 const StreamApp = lazy(() => import('../components/apps/StreamApp').then(m => ({ default: m.StreamApp })));
@@ -93,7 +93,7 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
   const [enableParticles, setEnableParticles] = useState(false);
   const [showDesktopIntro, setShowDesktopIntro] = useState(true);
 
-  // Register keyboard shortcuts using our centralized system
+  
   useKeyboardShortcuts([
     {
       key: 'k',
@@ -187,46 +187,13 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
     },
   ]);
 
-  // Old keyboard shortcuts logic - can be removed
-  /*
-  useEffect(() => {
-    const handleKeyPress = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        setShowCommandPalette(prev => !prev);
-        return;
-      }
-      if (e.key === 'b' || e.key === 'B') {
-        setUseDynamicBackground(prev => !prev);
-        setShowIndicator(true);
-        setTimeout(() => setShowIndicator(false), 2000);
-      }
-      if (e.key >= '1' && e.key <= '5' && useDynamicBackground) {
-        const types: Array<'mesh' | 'wave' | 'colorshift' | 'aurora' | 'hybrid'> = ['mesh', 'wave', 'colorshift', 'aurora', 'hybrid'];
-        setBackgroundType(types[parseInt(e.key) - 1]);
-        setShowIndicator(true);
-        setTimeout(() => setShowIndicator(false), 2000);
-      }
-      if (e.key === 'p' || e.key === 'P') {
-        setShowPerformance(prev => !prev);
-      }
-      if (e.key === 's' || e.key === 'S') {
-        setShowShowcase(prev => !prev);
-      }
-      if (e.key === 'd' || e.key === 'D') {
-        setShowDesignSystem(prev => !prev);
-      }
-      if (e.key === 't' || e.key === 'T') {
-        setEnableParticles(prev => !prev);
-      }
-    };
-    
-    window.addEventListener('keydown', handleKeyPress);
-    return () => window.removeEventListener('keydown', handleKeyPress);
-  }, [useDynamicBackground]);
-  */
+  
+  
 
-  // Wallpaper auto-change
+
+
+
+  
   useEffect(() => {
     if (!autoChangeWallpaper || wallpapers.length <= 1 || !useDynamicBackground) return;
 
@@ -239,7 +206,7 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
 
   const currentWallpaper = wallpapers[currentWallpaperIndex] || 'https://picsum.photos/seed/macos/1920/1080?blur=2';
 
-  // Command palette commands
+  
   const commands = [
     {
       id: 'toggle-background',
@@ -330,7 +297,7 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
         <TopBar onBackToLanding={onBackToLanding} />
         <Desktop />
         
-        {/* Desktop Introduction Card */}
+        {}
         {showDesktopIntro && (
           <DesktopIntro onMinimize={() => setShowDesktopIntro(false)} />
         )}

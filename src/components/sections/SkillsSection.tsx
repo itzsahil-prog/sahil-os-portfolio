@@ -1,7 +1,7 @@
-/**
- * SkillsSection Component  
- * Interactive skills display with proficiency indicators
- */
+
+
+
+
 
 import { motion } from 'motion/react';
 import { usePortfolioStore } from '../../store/portfolioStore';
@@ -48,7 +48,7 @@ export function SkillsSection() {
   return (
     <section id="skills" className="relative min-h-screen py-20 px-4">
       <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
+        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -64,7 +64,7 @@ export function SkillsSection() {
           </CyberText>
         </motion.div>
 
-        {/* Skills Grid */}
+        {}
         <motion.div
           variants={prefersReducedMotion ? undefined : staggerContainer}
           initial="hidden"
@@ -87,7 +87,7 @@ export function SkillsSection() {
                   className="p-6 h-full border-t-4"
                   style={{ borderTopColor: `var(--cyber-${color})` }}
                 >
-                  {/* Category Header */}
+                  {}
                   <div className="flex items-center gap-3 mb-4">
                     <Icon 
                       className={`text-cyber-${color}`}
@@ -99,7 +99,7 @@ export function SkillsSection() {
                     </h3>
                   </div>
 
-                  {/* Skills List */}
+                  {}
                   <div className="space-y-2">
                     {skillsList.map((skill, skillIndex) => (
                       <CyberTooltip
@@ -131,7 +131,7 @@ export function SkillsSection() {
                     ))}
                   </div>
 
-                  {/* Skill Count */}
+                  {}
                   <div className="mt-4 pt-4 border-t border-cyber-gray">
                     <span className="font-cyber-mono text-xs text-gray-500">
                       {skillsList.length} skills in this category
@@ -143,7 +143,7 @@ export function SkillsSection() {
           })}
         </motion.div>
 
-        {/* Summary Stats */}
+        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}

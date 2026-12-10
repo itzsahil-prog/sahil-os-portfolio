@@ -1,0 +1,36 @@
+OK | PLGXtZOxSW_8BdTDgodImMR7sf8vysdyHH | tracks_seen=153 | method=https://www.youtube.com/playlist?list=PLGXtZOxSW_8BdTDgodImMR7sf8vysdyHH
+OK | RD2e35UfI_Q8w | tracks_seen=258 | method=https://www.youtube.com/watch?v=2e35UfI_Q8w&list=RD2e35UfI_Q8w
+OK | RDriVOHkYvzjI | tracks_seen=489 | method=https://www.youtube.com/watch?v=riVOHkYvzjI&list=RDriVOHkYvzjI
+OK | RD-fTqG6hEGm4 | tracks_seen=449 | method=https://www.youtube.com/watch?v=-fTqG6hEGm4&list=RD-fTqG6hEGm4
+OK | RDEMbG6M0o7YPCai_G2bnilIZA | tracks_seen=60 | method=https://www.youtube.com/watch?v=EMbG6M0o7YPCai_G2bnilIZA&list=RDEMbG6M0o7YPCai_G2bnilIZA
+OK | RDfuTPxl-h_FQ | tracks_seen=588 | method=https://www.youtube.com/watch?v=fuTPxl-h_FQ&list=RDfuTPxl-h_FQ
+OK | RDRIofkrOFFSw | tracks_seen=564 | method=https://www.youtube.com/watch?v=RIofkrOFFSw&list=RDRIofkrOFFSw
+OK | RDcNgL40UfhbA | tracks_seen=537 | method=https://www.youtube.com/watch?v=cNgL40UfhbA&list=RDcNgL40UfhbA
+OK | RDfWvQOxew84s | tracks_seen=285 | method=https://www.youtube.com/watch?v=fWvQOxew84s&list=RDfWvQOxew84s
+OK | RDDeumyOzKqgI | tracks_seen=487 | method=https://www.youtube.com/watch?v=DeumyOzKqgI&list=RDDeumyOzKqgI
+OK | RDr7qovpFAGrQ | tracks_seen=474 | method=https://www.youtube.com/watch?v=r7qovpFAGrQ&list=RDr7qovpFAGrQ
+OK | RDHhjHYkPQ8F0 | tracks_seen=563 | method=https://www.youtube.com/watch?v=HhjHYkPQ8F0&list=RDHhjHYkPQ8F0
+OK | RDAtnB0DbuFFU | tracks_seen=507 | method=https://www.youtube.com/watch?v=AtnB0DbuFFU&list=RDAtnB0DbuFFU
+OK | RDyANcfPr-EOM | tracks_seen=628 | method=https://www.youtube.com/watch?v=yANcfPr-EOM&list=RDyANcfPr-EOM
+OK | RDJdgNBHCaQdY | tracks_seen=578 | method=https://www.youtube.com/watch?v=JdgNBHCaQdY&list=RDJdgNBHCaQdY
+OK | RD8of5w7RgcTc | tracks_seen=588 | method=https://www.youtube.com/watch?v=8of5w7RgcTc&list=RD8of5w7RgcTc
+OK | RDWp0c7OtuS44 | tracks_seen=681 | method=https://www.youtube.com/watch?v=Wp0c7OtuS44&list=RDWp0c7OtuS44
+OK | RDgk6Jri1kGTs | tracks_seen=518 | method=https://www.youtube.com/watch?v=gk6Jri1kGTs&list=RDgk6Jri1kGTs
+OK | RDDnjFHvFF5VI | tracks_seen=360 | method=https://www.youtube.com/watch?v=DnjFHvFF5VI&list=RDDnjFHvFF5VI
+OK | RD-UocJuq2on4 | tracks_seen=492 | method=https://www.youtube.com/watch?v=-UocJuq2on4&list=RD-UocJuq2on4
+OK | RDV9ubInQ7-iI | tracks_seen=396 | method=https://www.youtube.com/watch?v=V9ubInQ7-iI&list=RDV9ubInQ7-iI
+OK | RDllcnxNowkwM | tracks_seen=574 | method=https://www.youtube.com/watch?v=llcnxNowkwM&list=RDllcnxNowkwM
+OK | RDJFUoE0ArWd4 | tracks_seen=485 | method=https://www.youtube.com/watch?v=JFUoE0ArWd4&list=RDJFUoE0ArWd4
+OK | RDb9D97ybeuAk | tracks_seen=321 | method=https://www.youtube.com/watch?v=b9D97ybeuAk&list=RDb9D97ybeuAk
+OK | RDxFQRO9Kv8Rs | tracks_seen=689 | method=https://www.youtube.com/watch?v=xFQRO9Kv8Rs&list=RDxFQRO9Kv8Rs
+OK | RD9_dOiqnDGP8 | tracks_seen=565 | method=https://www.youtube.com/watch?v=9_dOiqnDGP8&list=RD9_dOiqnDGP8
+OK | RD-ollGwMwYdM | tracks_seen=466 | method=https://www.youtube.com/watch?v=-ollGwMwYdM&list=RD-ollGwMwYdM
+OK | RDAB-I3vsUk6g | tracks_seen=539 | method=https://www.youtube.com/watch?v=AB-I3vsUk6g&list=RDAB-I3vsUk6g
+OK | RDxXfAVXNo7fo | tracks_seen=523 | method=https://www.youtube.com/watch?v=xXfAVXNo7fo&list=RDxXfAVXNo7fo
+OK | RDhI89-TzlUhI | tracks_seen=443 | method=https://www.youtube.com/watch?v=hI89-TzlUhI&list=RDhI89-TzlUhI
+OK | RDayAxUae48uI | tracks_seen=200 | method=https://www.youtube.com/watch?v=ayAxUae48uI&list=RDayAxUae48uI
+
+Playlist sources attempted: 31
+Sources with extracted tracks: 31
+Sources not extracted: 0
+Unique video IDs collected: 8431

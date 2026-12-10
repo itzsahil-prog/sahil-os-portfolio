@@ -1,7 +1,7 @@
-/**
- * AboutSection Component
- * Professional about section with real data and interactive elements
- */
+
+
+
+
 
 import { motion } from 'motion/react';
 import { usePortfolioStore } from '../../store/portfolioStore';
@@ -62,7 +62,7 @@ export function AboutSection() {
   return (
     <section id="about" className="relative min-h-screen py-20 px-4">
       <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
+        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -78,9 +78,9 @@ export function AboutSection() {
           </CyberText>
         </motion.div>
 
-        {/* Main Content Grid */}
+        {}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-          {/* Profile Card */}
+          {}
           <motion.div
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: -50 }}
             whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
@@ -114,7 +114,7 @@ export function AboutSection() {
               </div>
             </CyberCard>
 
-            {/* Education Card */}
+            {}
             <CyberCard variant="default" className="p-6 mt-6">
               <div className="flex items-center gap-3 mb-4">
                 <GraduationCap className="text-cyber-blue" size={24} />
@@ -139,7 +139,7 @@ export function AboutSection() {
             </CyberCard>
           </motion.div>
 
-          {/* Bio and Highlights */}
+          {}
           <motion.div
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 50 }}
             whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -147,7 +147,7 @@ export function AboutSection() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="lg:col-span-2 space-y-8"
           >
-            {/* Bio */}
+            {}
             <CyberCard variant="default" className="p-6">
               <div className="flex items-center gap-3 mb-4">
                 <BookOpen className="text-cyber-lime" size={24} />
@@ -160,7 +160,7 @@ export function AboutSection() {
               </CyberText>
             </CyberCard>
 
-            {/* Highlights Grid */}
+            {}
             <motion.div
               variants={prefersReducedMotion ? undefined : staggerContainer}
               initial="hidden"
@@ -204,7 +204,7 @@ export function AboutSection() {
               })}
             </motion.div>
 
-            {/* Key Achievements */}
+            {}
             <CyberCard variant="default" className="p-6">
               <div className="flex items-center gap-3 mb-4">
                 <Award className="text-cyber-magenta" size={24} />

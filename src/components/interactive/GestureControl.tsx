@@ -26,7 +26,7 @@ export function GestureControl({
   const handleDragEnd = (event: any, info: PanInfo) => {
     const { offset, velocity } = info;
     
-    // Swipe detection
+    
     if (Math.abs(offset.x) > threshold && Math.abs(velocity.x) > 300) {
       if (offset.x > 0 && onSwipeRight) {
         onSwipeRight();
@@ -43,7 +43,7 @@ export function GestureControl({
       }
     }
 
-    // Reset position
+    
     controls.start({ x: 0, y: 0 });
   };
 

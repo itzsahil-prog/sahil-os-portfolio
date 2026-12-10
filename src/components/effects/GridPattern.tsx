@@ -15,7 +15,7 @@ export function GridPattern({
 }: GridPatternProps) {
   return (
     <div className={`absolute inset-0 overflow-hidden pointer-events-none ${className}`}>
-      {/* Animated grid with perspective */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -38,7 +38,7 @@ export function GridPattern({
         }}
       />
       
-      {/* Pulsing grid overlay */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -58,7 +58,7 @@ export function GridPattern({
         }}
       />
       
-      {/* Radial fade from center */}
+      {}
       <div 
         className="absolute inset-0"
         style={{

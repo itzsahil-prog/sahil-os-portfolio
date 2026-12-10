@@ -1,11 +1,5 @@
-/**
- * Centralized Portfolio Context for AI
- * Single source of truth for Sahil's portfolio data
- * Used by: AI Chatbot, Analytics, Admin Dashboard
- * 
- * NOTE: This data is synchronized with src/data/portfolioData.ts
- * Any changes should be made in both locations
- */
+
+
 
 export const PORTFOLIO_CONTEXT = `
 You are an AI assistant for Sahil Goyal's portfolio. Answer questions about Sahil professionally and helpfully.
@@ -141,9 +135,7 @@ RESPONSE GUIDELINES:
 - Redirect to appropriate apps: "Check the About Me app for details!"
 `;
 
-/**
- * Portfolio data for other uses (analytics, admin dashboard)
- */
+
 export const PORTFOLIO_DATA = {
   profile: {
     name: "Sahil Goyal",

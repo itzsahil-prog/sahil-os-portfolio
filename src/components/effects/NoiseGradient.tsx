@@ -8,7 +8,7 @@ interface NoiseGradientProps {
 export function NoiseGradient({ className = '', opacity = 0.03 }: NoiseGradientProps) {
   return (
     <div className={`absolute inset-0 overflow-hidden pointer-events-none ${className}`}>
-      {/* Noise texture overlay */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -26,7 +26,7 @@ export function NoiseGradient({ className = '', opacity = 0.03 }: NoiseGradientP
         }}
       />
       
-      {/* Animated grain pattern */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{

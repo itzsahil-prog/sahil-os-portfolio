@@ -1,7 +1,7 @@
-/**
- * Error Boundary Component
- * Gracefully handle React errors
- */
+
+
+
+
 
 import { Component, ReactNode } from 'react';
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
@@ -46,12 +46,12 @@ export class ErrorBoundary extends Component<Props, State> {
       errorInfo,
     });
 
-    // Call custom error handler if provided
+    
     if (this.props.onError) {
       this.props.onError(error, errorInfo);
     }
 
-    // Track error in analytics if available
+    
     if (typeof window !== 'undefined' && (window as any).gtag) {
       (window as any).gtag('event', 'exception', {
         description: error.message,
@@ -78,24 +78,24 @@ export class ErrorBoundary extends Component<Props, State> {
 
   render() {
     if (this.state.hasError) {
-      // Use custom fallback if provided
+      
       if (this.props.fallback) {
         return this.props.fallback;
       }
 
-      // Default error UI
+      
       return (
         <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-gray-900 via-red-900/20 to-gray-900">
           <CyberCard className="max-w-2xl w-full p-8">
             <div className="text-center space-y-6">
-              {/* Error Icon */}
+              {}
               <div className="flex justify-center">
                 <div className="w-20 h-20 rounded-full bg-red-500/20 flex items-center justify-center">
                   <AlertTriangle className="w-10 h-10 text-red-400" />
                 </div>
               </div>
 
-              {/* Error Message */}
+              {}
               <div>
                 <h1 className="text-3xl font-bold text-white mb-2">
                   Oops! Something went wrong

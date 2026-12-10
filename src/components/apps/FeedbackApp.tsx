@@ -75,7 +75,7 @@ export function FeedbackApp() {
 
   return (
     <div className="h-full w-full bg-[#f8f9fa] flex flex-col text-gray-800">
-      {/* Header */}
+      {}
       <div className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-2">
           <MessageSquare className="w-5 h-5 text-blue-600" />
@@ -89,7 +89,7 @@ export function FeedbackApp() {
         )}
       </div>
 
-      {/* Feedback List */}
+      {}
       <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
         {isLoading ? (
           <div className="flex-1 flex items-center justify-center">
@@ -124,7 +124,7 @@ export function FeedbackApp() {
         )}
       </div>
 
-      {/* Input Area */}
+      {}
       <div className="bg-white border-t border-gray-200 p-4">
         <form onSubmit={handleSubmit} className="flex gap-3 max-w-4xl mx-auto">
           <div className="flex-1 relative">

@@ -104,7 +104,7 @@ export function WhatsAppApp() {
   }, [messages]);
 
   useEffect(() => {
-    // Load initial messages when contact is selected
+    
     if (selectedContact) {
       const initialMessages: Message[] = [
         {
@@ -140,7 +140,7 @@ export function WhatsAppApp() {
     setMessages((prev) => [...prev, newMessage]);
     setInputMessage('');
 
-    // Update message status
+    
     setTimeout(() => {
       setMessages((prev) =>
         prev.map((msg) =>
@@ -157,7 +157,7 @@ export function WhatsAppApp() {
       );
     }, 1000);
 
-    // Auto-reply simulation
+    
     setTimeout(() => {
       setIsTyping(true);
     }, 1500);
@@ -167,7 +167,7 @@ export function WhatsAppApp() {
       const lowerMessage = inputMessage.toLowerCase();
       let replyText = AUTO_REPLIES.default[0];
 
-      // Find matching auto-reply
+      
       for (const [key, replies] of Object.entries(AUTO_REPLIES)) {
         if (lowerMessage.includes(key)) {
           replyText = replies[Math.floor(Math.random() * replies.length)];
@@ -201,13 +201,13 @@ export function WhatsAppApp() {
 
   return (
     <div className="flex h-full bg-gray-900 text-gray-100 overflow-hidden">
-      {/* Sidebar - Chat List */}
+      {}
       <div
         className={`${
           selectedContact ? 'hidden md:flex' : 'flex'
         } flex-col w-full md:w-96 border-r border-gray-800 bg-gray-900/95`}
       >
-        {/* Header */}
+        {}
         <div className="flex items-center justify-between p-4 border-b border-gray-800 bg-gradient-to-r from-green-900/20 to-cyan-900/20">
           <h2 className="text-xl font-bold text-green-400">WhatsApp</h2>
           <div className="flex gap-2">
@@ -220,7 +220,7 @@ export function WhatsAppApp() {
           </div>
         </div>
 
-        {/* Search */}
+        {}
         <div className="p-3 border-b border-gray-800">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
@@ -234,7 +234,7 @@ export function WhatsAppApp() {
           </div>
         </div>
 
-        {/* Chat List */}
+        {}
         <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent">
           <AnimatePresence mode="popLayout">
             {filteredContacts.map((contact) => (
@@ -286,10 +286,10 @@ export function WhatsAppApp() {
         </div>
       </div>
 
-      {/* Chat Area */}
+      {}
       {selectedContact ? (
         <div className="flex-1 flex flex-col bg-[#0a0a0a]">
-          {/* Chat Header */}
+          {}
           <div className="flex items-center gap-3 p-4 border-b border-gray-800 bg-gradient-to-r from-green-900/20 to-cyan-900/20">
             <button
               onClick={() => setSelectedContact(null)}
@@ -324,7 +324,7 @@ export function WhatsAppApp() {
             </div>
           </div>
 
-          {/* Messages */}
+          {}
           <div className="flex-1 overflow-y-auto p-4 space-y-3 scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAwIDEwIEwgNDAgMTAgTSAxMCAwIEwgMTAgNDAgTSAwIDIwIEwgNDAgMjAgTSAyMCAwIEwgMjAgNDAgTSAwIDMwIEwgNDAgMzAgTSAzMCAwIEwgMzAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAyKSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] bg-repeat">
             <AnimatePresence mode="popLayout">
               {messages.map((message) => (
@@ -395,7 +395,7 @@ export function WhatsAppApp() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input Area */}
+          {}
           <div className="p-4 border-t border-gray-800 bg-gray-900/95">
             <div className="flex items-center gap-2">
               <button className="p-2 hover:bg-gray-800 rounded-lg transition-colors">

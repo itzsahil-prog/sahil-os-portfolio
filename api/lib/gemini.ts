@@ -1,19 +1,12 @@
 import { PORTFOLIO_CONTEXT } from './portfolioContext';
 
-/**
- * Gemini AI Client
- * Handles secure communication with Google Gemini API
- */
 
 interface Message {
   role: 'user' | 'assistant' | 'system';
   content: string;
 }
 
-/**
- * Generate AI response using Google Gemini API
- * API key is stored securely in Vercel environment variables
- */
+
 export async function generateAIResponse(
   userMessage: string,
   conversationHistory: Message[] = []
@@ -25,14 +18,14 @@ export async function generateAIResponse(
   }
 
   try {
-    // Build conversation context
+    
     const conversationContext = conversationHistory
       .map((msg) => `${msg.role === 'user' ? 'User' : 'Assistant'}: ${msg.content}`)
       .join('\n');
 
     const fullPrompt = `${PORTFOLIO_CONTEXT}\n\n${conversationContext}\n\nUser: ${userMessage}\n\nAssistant:`;
 
-    // Call Gemini API (server-side only - key is secure)
+    
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${apiKey}`,
       {
@@ -85,7 +78,7 @@ export async function generateAIResponse(
 
     const data = await response.json();
     
-    // Extract response text
+    
     const aiResponse =
       data.candidates?.[0]?.content?.parts?.[0]?.text ||
       'I apologize, but I could not generate a response at this time.';
@@ -94,15 +87,12 @@ export async function generateAIResponse(
   } catch (error: any) {
     console.error('🤖 Gemini API error:', error);
     
-    // Return fallback response instead of exposing error
+    
     return getFallbackResponse(userMessage);
   }
 }
 
-/**
- * Fallback responses when API is unavailable
- * Uses pattern matching for common questions
- */
+
 function getFallbackResponse(userMessage: string): string {
   const lowerMessage = userMessage.toLowerCase();
 
@@ -133,9 +123,7 @@ function getFallbackResponse(userMessage: string): string {
   return "I'm Sahil's AI assistant! Ask me about his technical skills, work experience, projects, or education. I can also help you explore portfolio features.";
 }
 
-/**
- * Get suggested questions for users
- */
+
 export function getSuggestedQuestions(): string[] {
   return [
     "What are Sahil's main technical skills?",

@@ -35,7 +35,7 @@ export function MagneticButton({
         Math.pow(e.clientX - centerX, 2) + Math.pow(e.clientY - centerY, 2)
       );
       
-      // Magnetic effect within 100px radius
+      
       if (distance < 100) {
         const offsetX = (e.clientX - centerX) * strength;
         const offsetY = (e.clientY - centerY) * strength;

@@ -177,7 +177,7 @@ export function MusicPlayerApp() {
 
   return (
     <div className="h-full flex flex-col bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900">
-      {/* Header */}
+      {}
       <div className="flex items-center justify-between p-4 border-b border-gray-800">
         <div className="flex items-center gap-2">
           <Music className="w-6 h-6 text-purple-400" />
@@ -215,7 +215,7 @@ export function MusicPlayerApp() {
             className="flex-1 flex items-center justify-center p-8"
           >
             <div className="w-full max-w-2xl space-y-8">
-              {/* Album Art */}
+              {}
               <div className="relative mx-auto w-80 h-80">
                 <motion.div
                   animate={{
@@ -230,11 +230,11 @@ export function MusicPlayerApp() {
                 >
                   {currentTrack.cover}
                 </motion.div>
-                {/* Glow effect */}
+                {}
                 <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-500/30 via-pink-500/30 to-cyan-500/30 blur-3xl -z-10" />
               </div>
 
-              {/* Track Info */}
+              {}
               <div className="text-center space-y-2">
                 <h2 className="text-3xl font-bold text-white">
                   {currentTrack.title}
@@ -243,7 +243,7 @@ export function MusicPlayerApp() {
                 <p className="text-sm text-gray-500">{currentTrack.album}</p>
               </div>
 
-              {/* Progress Bar */}
+              {}
               <div className="space-y-2">
                 <div className="relative">
                   <input
@@ -264,7 +264,7 @@ export function MusicPlayerApp() {
                 </div>
               </div>
 
-              {/* Controls */}
+              {}
               <div className="flex items-center justify-center gap-4">
                 <CyberButton
                   variant="ghost"
@@ -304,7 +304,7 @@ export function MusicPlayerApp() {
                 </CyberButton>
               </div>
 
-              {/* Volume Control */}
+              {}
               <div className="flex items-center gap-4 max-w-xs mx-auto">
                 <button onClick={toggleMute} className="text-gray-400 hover:text-white">
                   {isMuted || volume === 0 ? (
@@ -396,7 +396,7 @@ export function MusicPlayerApp() {
         )}
       </AnimatePresence>
 
-      {/* Now Playing Bar (Mini Player) */}
+      {}
       {view === 'playlist' && (
         <div className="border-t border-gray-800 bg-gray-900/95 p-4">
           <div className="flex items-center gap-4">

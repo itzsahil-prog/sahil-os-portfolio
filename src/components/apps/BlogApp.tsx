@@ -39,7 +39,7 @@ export function BlogApp() {
 
   const publishedPosts = posts.filter((post) => post.published);
 
-  // Filter posts
+  
   const filteredPosts = publishedPosts.filter((post) => {
     const matchesSearch =
       post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -52,10 +52,10 @@ export function BlogApp() {
     return matchesSearch && matchesCategory && matchesTag;
   });
 
-  // Get all categories
+  
   const categories = Array.from(new Set(publishedPosts.map((post) => post.category)));
 
-  // Get all tags
+  
   const allTags = Array.from(
     new Set(publishedPosts.flatMap((post) => post.tags))
   );
@@ -80,8 +80,8 @@ export function BlogApp() {
       const next = exists ? prev.filter((id) => id !== postId) : [...prev, postId];
       try {
         localStorage.setItem('sahil-os-saved-posts', JSON.stringify(next));
-      } catch {
-        // Ignore storage errors
+      } catch (storageError) {
+        console.error('Failed to save to localStorage:', storageError);
       }
       showToast(exists ? 'Removed from saved posts' : 'Post saved!', 'success');
       return next;
@@ -112,7 +112,7 @@ export function BlogApp() {
 
   return (
     <div className="h-full flex flex-col bg-gradient-to-br from-gray-900 via-blue-900/10 to-gray-900">
-      {/* Header */}
+      {}
       <div className="flex items-center justify-between p-4 border-b border-gray-800 bg-gradient-to-r from-blue-900/20 to-cyan-900/20">
         <div className="flex items-center gap-3">
           {selectedPost && (
@@ -146,9 +146,9 @@ export function BlogApp() {
             className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent"
           >
             <div className="p-6 space-y-6">
-              {/* Search & Filters */}
+              {}
               <div className="space-y-4">
-                {/* Search */}
+                {}
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                   <input
@@ -160,7 +160,7 @@ export function BlogApp() {
                   />
                 </div>
 
-                {/* Categories */}
+                {}
                 <div className="flex flex-wrap gap-2">
                   <CyberButton
                     variant={!selectedCategory ? 'primary' : 'ghost'}
@@ -182,7 +182,7 @@ export function BlogApp() {
                   ))}
                 </div>
 
-                {/* Tags */}
+                {}
                 {allTags.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {allTags.slice(0, 8).map((tag) => (
@@ -202,7 +202,7 @@ export function BlogApp() {
                 )}
               </div>
 
-              {/* Posts Grid */}
+              {}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {filteredPosts.map((post, index) => (
                   <motion.div
@@ -279,7 +279,7 @@ export function BlogApp() {
             className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent"
           >
             <div className="max-w-4xl mx-auto p-6 space-y-6">
-              {/* Cover Image */}
+              {}
               {selectedPost.coverImage && (
                 <div className="relative h-96 overflow-hidden rounded-lg">
                   <img
@@ -291,7 +291,7 @@ export function BlogApp() {
                 </div>
               )}
 
-              {/* Post Header */}
+              {}
               <div className="space-y-4">
                 <div className="flex items-center gap-2 flex-wrap">
                   <CyberBadge variant="info">{selectedPost.category}</CyberBadge>
@@ -322,12 +322,12 @@ export function BlogApp() {
                 </div>
               </div>
 
-              {/* Post Content */}
+              {}
               <CyberCard className="p-8">
                 <MarkdownRenderer content={selectedPost.content} />
               </CyberCard>
 
-              {/* Post Actions */}
+              {}
               <div className="flex items-center justify-between p-4 bg-gray-800/50 rounded-lg border border-gray-700">
                 <div className="flex items-center gap-4">
                   <CyberButton

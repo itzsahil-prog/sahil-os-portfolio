@@ -32,7 +32,7 @@ interface OSState {
   updateWindowPosition: (id: string, position: { x: number; y: number }) => void;
   updateWindowSize: (id: string, size: { width: number; height: number }) => void;
   
-  // Personalization
+  
   userName: string;
   setUserName: (name: string) => void;
   theme: 'dark' | 'light';
@@ -162,7 +162,7 @@ export const useOSStore = create<OSState>()(
     }),
     {
       name: 'sahil-os-storage',
-      partialize: (state) => ({ userName: state.userName, theme: state.theme, soundEnabled: state.soundEnabled }), // Only persist these
+      partialize: (state) => ({ userName: state.userName, theme: state.theme, soundEnabled: state.soundEnabled }), 
     }
   )
 );

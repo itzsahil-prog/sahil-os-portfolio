@@ -10,27 +10,27 @@ export function AITaskManagerApp() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [memoryHistory, setMemoryHistory] = useState<{ time: string, memory: number }[]>([]);
 
-  // Baseline OS memory (500MB)
+  
   const OS_BASELINE_MB = 532.4;
 
   useEffect(() => {
-    // Generate initial specific memory for each running window
+    
     const newMemory: Record<string, number> = {};
     windows.forEach(w => {
-      newMemory[w.id] = Math.floor(Math.random() * 200) + 50; // Random between 50 and 250 MB
+      newMemory[w.id] = Math.floor(Math.random() * 200) + 50; 
     });
     setMemoryUsage(newMemory);
 
-    // Simulate memory fluctuations to make it feel alive
+    
     const interval = setInterval(() => {
       setMemoryUsage(prev => {
         const next = { ...prev };
         windows.forEach(w => {
           if (next[w.id] !== undefined) {
-             // Random fluctuation between -5 and +5 MB
+             
             next[w.id] = Math.max(10, next[w.id] + (Math.random() * 10 - 5));
           } else {
-             // New window just opened
+             
             next[w.id] = Math.floor(Math.random() * 200) + 50;
           }
         });
@@ -41,7 +41,7 @@ export function AITaskManagerApp() {
     return () => clearInterval(interval);
   }, []);
 
-  // Ensure new windows get memory usage if they weren't in the initial snapshot
+  
   useEffect(() => {
     setMemoryUsage(prev => {
       let changed = false;
@@ -70,7 +70,7 @@ export function AITaskManagerApp() {
     });
   }, [totalMemory]);
   
-  // Simulated CPU usage for the OS based on number of apps + somewhat random
+  
   const cpuUsage = Math.min(100, Math.max(1, windows.length * 2 + Math.floor(Math.random() * 15)));
 
   const handleRefresh = () => {
@@ -80,7 +80,7 @@ export function AITaskManagerApp() {
 
   return (
     <div className="h-full w-full bg-[#111111] text-gray-200 flex flex-col font-sans overflow-hidden">
-      {/* Header */}
+      {}
       <div className="flex items-center justify-between p-4 border-b border-white/10 bg-black/40">
         <div className="flex items-center gap-3">
           <div className="p-2 bg-teal-500/20 rounded-lg">
@@ -97,7 +97,7 @@ export function AITaskManagerApp() {
         </button>
       </div>
 
-      {/* System Stats Overview */}
+      {}
       <div className="grid grid-cols-2 gap-4 p-4 border-b border-white/5 bg-black/20">
         <div className="bg-white/5 p-4 rounded-xl border border-white/5 shadow-inner">
           <div className="flex items-center justify-between mb-2">
@@ -127,13 +127,13 @@ export function AITaskManagerApp() {
             <motion.div 
               className="bg-purple-500 h-full"
               initial={{ width: 0 }}
-              animate={{ width: `${Math.min(100, (totalMemory / 4096) * 100)}%` }} // Assume 4GB max for visual
+              animate={{ width: `${Math.min(100, (totalMemory / 4096) * 100)}%` }} 
               transition={{ type: 'spring', bounce: 0 }}
             />
           </div>
         </div>
 
-        {/* Memory History Chart */}
+        {}
         <div className="col-span-2 bg-white/5 p-4 rounded-xl border border-white/5 shadow-inner h-40">
           <h3 className="text-xs text-gray-400 font-medium mb-3">Memory History (last 30s)</h3>
           <div className="w-full h-28">
@@ -168,7 +168,7 @@ export function AITaskManagerApp() {
         </div>
       </div>
 
-      {/* Process List */}
+      {}
       <div className="flex-1 overflow-auto p-4">
         <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3 px-1">Active Processes ({windows.length})</h3>
         
@@ -211,7 +211,7 @@ export function AITaskManagerApp() {
               </motion.div>
             ))}
             
-            {/* System Process */}
+            {}
             <motion.div
                 layout
                 className="flex items-center justify-between bg-black/40 border border-white/5 p-3 rounded-lg"

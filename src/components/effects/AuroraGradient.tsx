@@ -7,7 +7,7 @@ interface AuroraGradientProps {
 export function AuroraGradient({ className = '' }: AuroraGradientProps) {
   return (
     <div className={`absolute inset-0 overflow-hidden ${className}`}>
-      {/* Aurora layer 1 - Purple/Blue */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -24,7 +24,7 @@ export function AuroraGradient({ className = '' }: AuroraGradientProps) {
         }}
       />
       
-      {/* Aurora layer 2 - Cyan */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -41,7 +41,7 @@ export function AuroraGradient({ className = '' }: AuroraGradientProps) {
         }}
       />
       
-      {/* Aurora layer 3 - Green */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -58,7 +58,7 @@ export function AuroraGradient({ className = '' }: AuroraGradientProps) {
         }}
       />
       
-      {/* Aurora layer 4 - Pink */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -76,7 +76,7 @@ export function AuroraGradient({ className = '' }: AuroraGradientProps) {
         }}
       />
       
-      {/* Shimmer effect */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -92,7 +92,7 @@ export function AuroraGradient({ className = '' }: AuroraGradientProps) {
         }}
       />
       
-      {/* Subtle star field effect */}
+      {}
       <div className="absolute inset-0">
         {[...Array(30)].map((_, i) => (
           <motion.div

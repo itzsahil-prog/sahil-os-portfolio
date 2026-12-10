@@ -49,7 +49,7 @@ export function MeshGradient({ className = '', colorScheme = 'default' }: MeshGr
 
   return (
     <div className={`absolute inset-0 overflow-hidden ${className}`}>
-      {/* Animated mesh gradient orbs */}
+      {}
       {scheme.colors.map((color, index) => {
         const baseDelay = index * 2;
         const duration = 20 + (index * 3);
@@ -93,7 +93,7 @@ export function MeshGradient({ className = '', colorScheme = 'default' }: MeshGr
         );
       })}
       
-      {/* Additional animated overlay for depth */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{

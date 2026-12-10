@@ -16,12 +16,12 @@ export default defineConfig(({mode}) => {
       },
     },
     server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
+      
+      
       hmr: process.env.DISABLE_HMR !== 'true',
     },
     build: {
-      // Performance optimization
+      
       target: 'esnext',
       minify: 'terser',
       terserOptions: {
@@ -32,26 +32,26 @@ export default defineConfig(({mode}) => {
       },
       rollupOptions: {
         output: {
-          // Manual chunks for better code splitting
+          
           manualChunks: {
-            // React core
+            
             'react-vendor': ['react', 'react-dom'],
-            // Firebase
+            
             'firebase-vendor': [
               'firebase/app',
               'firebase/firestore',
               'firebase/auth'
             ],
-            // Motion animation library
+            
             'motion-vendor': ['motion'],
-            // State management
+            
             'zustand-vendor': ['zustand'],
-            // Icons
+            
             'icons-vendor': ['lucide-react'],
           },
         },
       },
-      // Chunk size warnings
+      
       chunkSizeWarningLimit: 1000,
     },
   };

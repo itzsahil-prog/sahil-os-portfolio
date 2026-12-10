@@ -1,7 +1,7 @@
-/**
- * MarkdownRenderer Component
- * Enhanced Markdown rendering with syntax highlighting and rich features
- */
+
+
+
+
 
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -15,7 +15,7 @@ interface MarkdownRendererProps {
 
 export function MarkdownRenderer({ content, className = '' }: MarkdownRendererProps) {
   const components: Components = {
-    // Headers
+    
     h1: ({ children }) => (
       <h1 className="text-4xl font-bold text-white mt-8 mb-4 pb-2 border-b-2 border-purple-500/30">
         {children}
@@ -47,14 +47,14 @@ export function MarkdownRenderer({ content, className = '' }: MarkdownRendererPr
       </h6>
     ),
 
-    // Paragraphs
+    
     p: ({ children }) => (
       <p className="text-gray-300 mb-4 leading-relaxed">
         {children}
       </p>
     ),
 
-    // Lists
+    
     ul: ({ children }) => (
       <ul className="list-disc list-inside mb-4 space-y-1 text-gray-300">
         {children}
@@ -71,7 +71,7 @@ export function MarkdownRenderer({ content, className = '' }: MarkdownRendererPr
       </li>
     ),
 
-    // Links
+    
     a: ({ href, children }) => (
       <a
         href={href}
@@ -83,7 +83,7 @@ export function MarkdownRenderer({ content, className = '' }: MarkdownRendererPr
       </a>
     ),
 
-    // Inline code
+    
     code: ({ children, className }) => {
       const isInline = !className;
       
@@ -95,7 +95,7 @@ export function MarkdownRenderer({ content, className = '' }: MarkdownRendererPr
         );
       }
 
-      // Code block
+      
       const language = className?.replace('language-', '') || 'text';
       
       return (
@@ -112,33 +112,33 @@ export function MarkdownRenderer({ content, className = '' }: MarkdownRendererPr
       );
     },
 
-    // Blockquote
+    
     blockquote: ({ children }) => (
       <blockquote className="border-l-4 border-purple-500 pl-4 py-2 my-4 bg-purple-900/10 italic text-gray-300">
         {children}
       </blockquote>
     ),
 
-    // Horizontal rule
+    
     hr: () => (
       <hr className="my-6 border-t border-gray-700" />
     ),
 
-    // Strong (bold)
+    
     strong: ({ children }) => (
       <strong className="font-bold text-white">
         {children}
       </strong>
     ),
 
-    // Emphasis (italic)
+    
     em: ({ children }) => (
       <em className="italic text-gray-200">
         {children}
       </em>
     ),
 
-    // Tables
+    
     table: ({ children }) => (
       <div className="my-4 overflow-x-auto rounded-lg border border-gray-700">
         <table className="min-w-full divide-y divide-gray-700">
@@ -172,7 +172,7 @@ export function MarkdownRenderer({ content, className = '' }: MarkdownRendererPr
       </td>
     ),
 
-    // Task list (GFM)
+    
     input: ({ checked, type }) => {
       if (type === 'checkbox') {
         return (
@@ -187,7 +187,7 @@ export function MarkdownRenderer({ content, className = '' }: MarkdownRendererPr
       return <input type={type} />;
     },
 
-    // Images
+    
     img: ({ src, alt }) => (
       <img
         src={src}

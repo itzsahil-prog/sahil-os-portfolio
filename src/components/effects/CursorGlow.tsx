@@ -21,7 +21,7 @@ export function CursorGlow() {
 
   return (
     <>
-      {/* Outer glow */}
+      {}
       <motion.div
         className="pointer-events-none fixed inset-0 z-[10000]"
         style={{
@@ -29,7 +29,7 @@ export function CursorGlow() {
         }}
       />
       
-      {/* Inner spotlight */}
+      {}
       <motion.div
         className="pointer-events-none fixed w-96 h-96 rounded-full blur-3xl opacity-20 z-[10000]"
         style={{

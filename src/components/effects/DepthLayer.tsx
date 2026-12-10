@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 
 interface DepthLayerProps {
   children: ReactNode;
-  depth?: number; // 0-100, higher = closer to viewer
+  depth?: number; 
   className?: string;
   enableParallax?: boolean;
 }
@@ -14,10 +14,10 @@ export function DepthLayer({
   className = '',
   enableParallax = true 
 }: DepthLayerProps) {
-  // Calculate translateZ based on depth (0-100 scale)
-  const translateZ = (depth - 50) * 2; // -100 to +100px range
   
-  // Calculate scale to maintain apparent size
+  const translateZ = (depth - 50) * 2; 
+  
+  
   const scale = 1 + (translateZ / 1000);
 
   return (

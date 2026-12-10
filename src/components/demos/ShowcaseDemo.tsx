@@ -29,7 +29,7 @@ export function ShowcaseDemo({ onClose }: ShowcaseDemoProps) {
         onClick={(e) => e.stopPropagation()}
         className="relative w-full max-w-6xl h-[80vh] glass-morphism-strong rounded-3xl border border-white/20 shadow-2xl overflow-hidden"
       >
-        {/* Header */}
+        {}
         <div className="absolute top-0 left-0 right-0 h-16 glass-morphism border-b border-white/20 flex items-center justify-between px-6 z-10">
           <h2 className="text-white text-xl font-bold flex items-center gap-2">
             <Sparkles className="w-6 h-6 text-purple-400" />
@@ -43,7 +43,7 @@ export function ShowcaseDemo({ onClose }: ShowcaseDemoProps) {
           </button>
         </div>
 
-        {/* Tabs */}
+        {}
         <div className="absolute top-20 left-0 right-0 flex gap-2 px-6 z-10">
           {[
             { id: '3d', label: '3D Effects', icon: Layers },
@@ -77,7 +77,7 @@ export function ShowcaseDemo({ onClose }: ShowcaseDemoProps) {
           })}
         </div>
 
-        {/* Content */}
+        {}
         <div className="absolute top-36 left-0 right-0 bottom-0 overflow-y-auto p-6">
           <AnimatePresence mode="wait">
             {activeTab === '3d' && (
@@ -88,7 +88,7 @@ export function ShowcaseDemo({ onClose }: ShowcaseDemoProps) {
                 exit={{ opacity: 0, x: 20 }}
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
               >
-                {/* FloatingCard Demo */}
+                {}
                 <div>
                   <h3 className="text-white text-sm font-semibold mb-3">Floating Card</h3>
                   <FloatingCard className="w-full h-48">
@@ -99,7 +99,7 @@ export function ShowcaseDemo({ onClose }: ShowcaseDemoProps) {
                   </FloatingCard>
                 </div>
 
-                {/* HoverCard3D Demo */}
+                {}
                 <div>
                   <h3 className="text-white text-sm font-semibold mb-3">Hover Card 3D</h3>
                   <HoverCard3D className="w-full h-48">
@@ -110,7 +110,7 @@ export function ShowcaseDemo({ onClose }: ShowcaseDemoProps) {
                   </HoverCard3D>
                 </div>
 
-                {/* Card3D Demo */}
+                {}
                 <div>
                   <h3 className="text-white text-sm font-semibold mb-3">Flip Card</h3>
                   <Card3D

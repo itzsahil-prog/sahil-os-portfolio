@@ -11,15 +11,15 @@ interface CodeSnippet {
 export function FloatingCodeEditor({ snippet }: { snippet: CodeSnippet }) {
   const { language, code, title, filename } = snippet;
   
-  // Syntax highlighting with simple color coding
+  
   const highlightCode = (code: string) => {
     return code
       .split('\n')
       .map((line, i) => {
-        // Simple keyword highlighting
+        
         let highlighted = line;
         
-        // Keywords (cyan)
+        
         const keywords = ['const', 'let', 'var', 'function', 'return', 'import', 'export', 'default', 'from', 'interface', 'type'];
         keywords.forEach(keyword => {
           highlighted = highlighted.replace(
@@ -28,7 +28,7 @@ export function FloatingCodeEditor({ snippet }: { snippet: CodeSnippet }) {
           );
         });
         
-        // Strings (green)
+        
         highlighted = highlighted.replace(
           /(['"`])(.*?)\1/g,
           '<span class="text-green-400">$1$2$1</span>'

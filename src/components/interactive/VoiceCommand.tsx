@@ -43,12 +43,12 @@ export function VoiceCommand({ onCommand, commands, className = '' }: VoiceComma
       if (event.results[current].isFinal) {
         const command = transcriptText.toLowerCase().trim();
         
-        // Execute command if it matches
+        
         if (commandsRef.current && commandsRef.current[command]) {
           commandsRef.current[command]();
         }
         
-        // Callback for custom handling
+        
         if (onCommandRef.current) {
           onCommandRef.current(command);
         }

@@ -1,7 +1,7 @@
-/**
- * CyberCard Component
- * Glassmorphism panel with cyberpunk styling and variants
- */
+
+
+
+
 
 import { motion, type HTMLMotionProps } from 'motion/react';
 import { type ReactNode } from 'react';
@@ -60,9 +60,9 @@ export function CyberCard({
   );
 }
 
-/**
- * CyberCard with hover effect
- */
+
+
+
 interface CyberCardHoverProps extends CyberCardProps {
   hoverScale?: number;
   hoverGlow?: boolean;
@@ -92,9 +92,9 @@ export function CyberCardHover({
   );
 }
 
-/**
- * CyberCard with 3D tilt effect
- */
+
+
+
 interface CyberCard3DProps extends CyberCardProps {
   tiltIntensity?: number;
 }

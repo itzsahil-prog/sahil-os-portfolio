@@ -1,7 +1,7 @@
-/**
- * ProjectsSection Component
- * Interactive project showcase with detail modals
- */
+
+
+
+
 
 import { motion } from 'motion/react';
 import { useState } from 'react';
@@ -36,7 +36,7 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="relative min-h-screen py-20 px-4">
       <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
+        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -63,7 +63,7 @@ export function ProjectsSection() {
           </div>
         </motion.div>
 
-        {/* Projects Grid */}
+        {}
         <motion.div
           variants={prefersReducedMotion ? undefined : staggerContainer}
           initial="hidden"
@@ -86,7 +86,7 @@ export function ProjectsSection() {
                   onClick={() => setSelectedProject(project)}
                   hoverScale={1.03}
                 >
-                  {/* Project Icon/Badge */}
+                  {}
                   <div className="flex items-start justify-between mb-4">
                     <div className="p-3 bg-cyber-dark border border-cyber-lime/20 rounded-cyber-md">
                       <Icon className="text-cyber-lime" size={28} />
@@ -96,12 +96,12 @@ export function ProjectsSection() {
                     </CyberBadge>
                   </div>
 
-                  {/* Project Name */}
+                  {}
                   <h3 className="text-xl font-cyber-heading font-bold text-white mb-2">
                     {project.name}
                   </h3>
 
-                  {/* Description */}
+                  {}
                   <CyberText 
                     variant="caption" 
                     className="text-gray-400 mb-4 flex-1 line-clamp-3"
@@ -109,7 +109,7 @@ export function ProjectsSection() {
                     {project.desc}
                   </CyberText>
 
-                  {/* Tech Stack */}
+                  {}
                   <div className="mb-4">
                     <div className="flex flex-wrap gap-2">
                       {project.tech.split(',').slice(0, 3).map((tech, i) => (
@@ -128,7 +128,7 @@ export function ProjectsSection() {
                     </div>
                   </div>
 
-                  {/* Action Hint */}
+                  {}
                   <div className="flex items-center gap-2 text-sm text-cyber-lime font-cyber-mono">
                     <span>View Details</span>
                     <ExternalLink size={14} />
@@ -139,7 +139,7 @@ export function ProjectsSection() {
           })}
         </motion.div>
 
-        {/* Call to Action */}
+        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -161,7 +161,7 @@ export function ProjectsSection() {
         </motion.div>
       </div>
 
-      {/* Project Detail Modal */}
+      {}
       {selectedProject && (
         <CyberModal
           isOpen={!!selectedProject}
@@ -170,7 +170,7 @@ export function ProjectsSection() {
           size="lg"
         >
           <div className="space-y-6">
-            {/* Description */}
+            {}
             <div>
               <h4 className="text-lg font-cyber-heading font-bold text-cyber-lime mb-3">
                 About This Project
@@ -180,7 +180,7 @@ export function ProjectsSection() {
               </CyberText>
             </div>
 
-            {/* Tech Stack */}
+            {}
             <div>
               <h4 className="text-lg font-cyber-heading font-bold text-cyber-blue mb-3">
                 Technologies Used
@@ -194,7 +194,7 @@ export function ProjectsSection() {
               </div>
             </div>
 
-            {/* Links */}
+            {}
             <div className="flex flex-wrap gap-4 pt-4 border-t border-cyber-lime/20">
               {selectedProject.link && selectedProject.link !== '#' && (
                 <CyberButton

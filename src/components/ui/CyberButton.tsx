@@ -1,7 +1,7 @@
-/**
- * CyberButton Component
- * Styled buttons for SAHIL OS with neon effects
- */
+
+
+
+
 
 import { motion, type HTMLMotionProps } from 'motion/react';
 import { type ReactNode } from 'react';
@@ -98,9 +98,9 @@ export function CyberButton({
   );
 }
 
-/**
- * Icon Button variant
- */
+
+
+
 interface CyberIconButtonProps extends Omit<CyberButtonProps, 'children'> {
   icon: ReactNode;
   'aria-label': string;
@@ -128,9 +128,9 @@ export function CyberIconButton({
   );
 }
 
-/**
- * Button with loading state
- */
+
+
+
 interface CyberButtonLoadingProps extends CyberButtonProps {
   loading?: boolean;
   loadingText?: string;

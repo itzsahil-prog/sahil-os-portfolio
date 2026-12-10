@@ -1,7 +1,7 @@
-/**
- * CyberText Component
- * Typography system for SAHIL OS cyberpunk theme
- */
+
+
+
+
 
 import { motion, type HTMLMotionProps } from 'motion/react';
 import { type ReactNode } from 'react';
@@ -53,7 +53,7 @@ export function CyberText({
     ? { ...fadeInUp }
     : {};
 
-  // Use appropriate HTML element based on variant
+  
   if (variant === 'h1') {
     return (
       <motion.h1 className={baseClass} {...animationProps} {...props}>
@@ -90,9 +90,9 @@ export function CyberText({
   );
 }
 
-/**
- * Pre-configured heading components
- */
+
+
+
 export function CyberH1(props: Omit<CyberTextProps, 'variant'>) {
   return <CyberText variant="h1" {...props} />;
 }
@@ -109,9 +109,9 @@ export function CyberH4(props: Omit<CyberTextProps, 'variant'>) {
   return <CyberText variant="h4" {...props} />;
 }
 
-/**
- * Animated typing text effect
- */
+
+
+
 interface TypewriterTextProps {
   text: string;
   speed?: number;
@@ -159,9 +159,9 @@ export function TypewriterText({
   );
 }
 
-/**
- * Glitch text effect
- */
+
+
+
 interface GlitchTextProps {
   text: string;
   glow?: GlowColor;

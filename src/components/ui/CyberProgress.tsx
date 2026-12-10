@@ -1,13 +1,13 @@
-/**
- * CyberProgress Component
- * Progress bars and loaders with cyberpunk styling
- */
+
+
+
+
 
 import { motion } from 'motion/react';
 import { usePrefersReducedMotion } from '../../lib/accessibility';
 
 interface CyberProgressProps {
-  value: number; // 0-100
+  value: number; 
   variant?: 'default' | 'success' | 'warning' | 'error';
   size?: 'sm' | 'md' | 'lg';
   glow?: boolean;
@@ -70,9 +70,9 @@ export function CyberProgress({
   );
 }
 
-/**
- * Circular Progress / Spinner
- */
+
+
+
 interface CyberSpinnerProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
   variant?: 'default' | 'success' | 'warning' | 'error';
@@ -129,9 +129,9 @@ export function CyberSpinner({
   );
 }
 
-/**
- * Loading skeleton
- */
+
+
+
 interface CyberSkeletonProps {
   width?: string;
   height?: string;
@@ -177,9 +177,9 @@ export function CyberSkeleton({
   );
 }
 
-/**
- * Indeterminate progress bar
- */
+
+
+
 interface CyberLoadingBarProps {
   variant?: 'default' | 'success' | 'warning' | 'error';
   size?: 'sm' | 'md' | 'lg';

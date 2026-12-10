@@ -100,7 +100,7 @@ export function SettingsApp() {
     const targetIndex = direction === 'up' ? index - 1 : index + 1;
     if (targetIndex < 0 || targetIndex >= apps.length) return;
 
-    // Direct swap ordering indexes safely
+    
     const originalOrder = apps[index].order ?? index;
     const targetOrder = apps[targetIndex].order ?? targetIndex;
 
@@ -128,7 +128,7 @@ export function SettingsApp() {
 
   return (
     <div className="h-full w-full bg-[#f8fafc] flex flex-col md:flex-row text-slate-800">
-      {/* Sidebar */}
+      {}
       <div className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col py-4">
         <div className="px-6 mb-4 md:mb-6 flex items-center justify-between">
           <h2 className="text-xl font-bold text-slate-900">Settings</h2>
@@ -156,7 +156,7 @@ export function SettingsApp() {
         </div>
       </div>
 
-      {/* Content */}
+      {}
       <div className="flex-1 p-6 md:p-8 overflow-y-auto bg-white">
         
         {activeTab === 'general' && (
@@ -268,7 +268,7 @@ export function SettingsApp() {
               <div className="divide-y divide-slate-100">
                 {sortedApps.map((app, index) => (
                   <div key={app.id} className="grid grid-cols-12 items-center px-4 py-3.5 hover:bg-slate-50/50 transition-colors">
-                    {/* Move operations */}
+                    {}
                     <div className="col-span-1 flex flex-col items-center gap-1">
                       <button 
                         onClick={() => handleMoveApp(index, 'up')}
@@ -288,7 +288,7 @@ export function SettingsApp() {
                       </button>
                     </div>
 
-                    {/* App Identity */}
+                    {}
                     <div className="col-span-3 flex items-center gap-3">
                       <div className="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-lg overflow-hidden select-none">
                         {app.iconUrl ? (
@@ -307,7 +307,7 @@ export function SettingsApp() {
                       />
                     </div>
 
-                    {/* Enable Toggle */}
+                    {}
                     <div className="col-span-2 flex justify-center">
                       <button
                         onClick={() => handleToggleAppVisibility(app.id)}
@@ -321,7 +321,7 @@ export function SettingsApp() {
                       </button>
                     </div>
 
-                    {/* App Icon Editor style */}
+                    {}
                     <div className="col-span-6 flex items-center gap-2">
                       <div className="flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 flex-shrink-0">
                         <button
@@ -383,7 +383,7 @@ export function SettingsApp() {
 
             <div className="space-y-6">
               
-              {/* Lock Screen Configuration */}
+              {}
               <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                 <div className="md:col-span-4 flex flex-col gap-2 items-center">
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block text-center">Lockscreen Preview</span>
@@ -406,7 +406,7 @@ export function SettingsApp() {
                 </div>
               </div>
 
-              {/* About Me Background Image Configuration */}
+              {}
               <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                 <div className="md:col-span-4 flex flex-col gap-2 items-center">
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block text-center">About Me Preview</span>

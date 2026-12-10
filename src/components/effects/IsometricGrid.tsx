@@ -15,7 +15,7 @@ export function IsometricGrid({
 }: IsometricGridProps) {
   return (
     <div className={`absolute inset-0 overflow-hidden pointer-events-none ${className}`}>
-      {/* Isometric grid with 3D perspective */}
+      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -24,7 +24,7 @@ export function IsometricGrid({
           opacity,
         }}
       >
-        {/* Horizontal lines (receding into distance) */}
+        {}
         <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <pattern
@@ -49,7 +49,7 @@ export function IsometricGrid({
           <rect width="100%" height="100%" fill="url(#isometric-grid-h)" />
         </svg>
 
-        {/* Vertical lines (receding into distance) */}
+        {}
         <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <pattern
@@ -74,7 +74,7 @@ export function IsometricGrid({
           <rect width="100%" height="100%" fill="url(#isometric-grid-v)" />
         </svg>
 
-        {/* Animated glow effect along grid lines */}
+        {}
         <motion.div
           className="absolute inset-0"
           style={{
@@ -92,7 +92,7 @@ export function IsometricGrid({
         />
       </motion.div>
 
-      {/* Fade overlay for depth effect */}
+      {}
       <div
         className="absolute inset-0"
         style={{

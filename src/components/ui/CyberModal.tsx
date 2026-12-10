@@ -1,7 +1,7 @@
-/**
- * CyberModal Component
- * Modal dialogs with cyberpunk styling
- */
+
+
+
+
 
 import { motion, AnimatePresence } from 'motion/react';
 import { type ReactNode, useEffect } from 'react';
@@ -33,7 +33,7 @@ export function CyberModal({
 }: CyberModalProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
 
-  // Handle escape key
+  
   useEffect(() => {
     if (!closeOnEscape || !isOpen) return;
 
@@ -47,7 +47,7 @@ export function CyberModal({
     return () => window.removeEventListener('keydown', handleEscape);
   }, [isOpen, onClose, closeOnEscape]);
 
-  // Prevent body scroll when modal is open
+  
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -71,7 +71,7 @@ export function CyberModal({
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
-          {/* Backdrop */}
+          {}
           <motion.div
             initial={prefersReducedMotion ? { opacity: 0 } : (fadeIn.hidden as any)}
             animate={prefersReducedMotion ? { opacity: 1 } : (fadeIn.visible as any)}
@@ -80,7 +80,7 @@ export function CyberModal({
             onClick={closeOnBackdrop ? onClose : undefined}
           />
 
-          {/* Modal Content */}
+          {}
           <motion.div
             initial={prefersReducedMotion ? { opacity: 0 } : (scaleIn.hidden as any)}
             animate={prefersReducedMotion ? { opacity: 1 } : (scaleIn.visible as any)}
@@ -95,7 +95,7 @@ export function CyberModal({
               overflow-hidden
             `}
           >
-            {/* Header */}
+            {}
             {(title || showCloseButton) && (
               <div className="flex items-center justify-between px-6 py-4 border-b border-cyber-lime/30">
                 {title && (
@@ -121,7 +121,7 @@ export function CyberModal({
               </div>
             )}
 
-            {/* Body */}
+            {}
             <div className="px-6 py-4 max-h-[calc(100vh-200px)] overflow-y-auto scrollbar-hide">
               {children}
             </div>
@@ -132,9 +132,9 @@ export function CyberModal({
   );
 }
 
-/**
- * Confirmation Dialog
- */
+
+
+
 interface CyberConfirmDialogProps {
   isOpen: boolean;
   onClose: () => void;
@@ -183,9 +183,9 @@ export function CyberConfirmDialog({
   );
 }
 
-/**
- * Alert Dialog
- */
+
+
+
 interface CyberAlertDialogProps {
   isOpen: boolean;
   onClose: () => void;

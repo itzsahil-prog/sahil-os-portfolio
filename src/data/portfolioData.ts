@@ -1,8 +1,5 @@
-/**
- * Centralized Portfolio Data
- * Single source of truth for all portfolio information
- * Used by: AI Assistant, Website Components, Admin Panel
- */
+
+
 
 export const portfolioData = {
   profile: {
@@ -165,7 +162,7 @@ export const portfolioData = {
   ],
 };
 
-// Helper functions to get specific data
+
 export const getFeaturedProjects = () => 
   portfolioData.projects.filter(p => p.featured);
 
@@ -178,7 +175,7 @@ export const getRecentExperience = (count = 3) =>
   portfolioData.experience.slice(0, count);
 
 export const getTotalYearsOfExperience = () => {
-  // Calculate based on first internship date
+  
   const firstInternship = new Date('2025-05-01');
   const now = new Date();
   return Math.floor((now.getTime() - firstInternship.getTime()) / (1000 * 60 * 60 * 24 * 365 * 1000));

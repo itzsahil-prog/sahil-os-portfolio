@@ -48,7 +48,7 @@ export function Card3D({
           damping: 25,
         }}
       >
-        {/* Front Face */}
+        {}
         <motion.div
           style={{
             backfaceVisibility: 'hidden',
@@ -59,7 +59,7 @@ export function Card3D({
           {children}
         </motion.div>
 
-        {/* Back Face */}
+        {}
         {backContent && (
           <motion.div
             style={{

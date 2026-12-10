@@ -6,10 +6,10 @@ export function CyberGrid() {
   
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-      {/* Base black background */}
+      {}
       <div className="absolute inset-0 bg-cyber-black" />
       
-      {/* Animated perspective grid */}
+      {}
       <div className="absolute inset-0 opacity-30">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -31,7 +31,7 @@ export function CyberGrid() {
         </svg>
       </div>
       
-      {/* Ambient light orb 1 - Neon lime */}
+      {}
       <motion.div
         className="absolute w-96 h-96 rounded-full blur-3xl opacity-40"
         style={{
@@ -50,7 +50,7 @@ export function CyberGrid() {
         }}
       />
       
-      {/* Ambient light orb 2 - Electric blue */}
+      {}
       <motion.div
         className="absolute w-80 h-80 rounded-full blur-3xl opacity-30"
         style={{
@@ -70,7 +70,7 @@ export function CyberGrid() {
         }}
       />
       
-      {/* Ambient light orb 3 - Magenta */}
+      {}
       <motion.div
         className="absolute w-72 h-72 rounded-full blur-3xl opacity-25"
         style={{
@@ -90,7 +90,7 @@ export function CyberGrid() {
         }}
       />
       
-      {/* Scanline effect overlay */}
+      {}
       <motion.div
         className="absolute inset-0 opacity-10 pointer-events-none"
         style={{

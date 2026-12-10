@@ -84,7 +84,7 @@ export function NotesApp() {
   const [isSaved, setIsSaved] = useState(true);
   const [copied, setCopied] = useState(false);
 
-  // Load notes from localStorage
+  
   useEffect(() => {
     const stored = localStorage.getItem('sahil-os-notes');
     if (stored) {
@@ -102,7 +102,7 @@ export function NotesApp() {
     }
   }, []);
 
-  // Save notes to localStorage
+  
   useEffect(() => {
     if (notes.length > 0) {
       localStorage.setItem('sahil-os-notes', JSON.stringify(notes));
@@ -177,9 +177,9 @@ export function NotesApp() {
 
   return (
     <div className="h-full flex bg-gray-900">
-      {/* Sidebar - Notes List */}
+      {}
       <div className="w-80 border-r border-gray-800 flex flex-col bg-gray-900/95">
-        {/* Search */}
+        {}
         <div className="p-4 border-b border-gray-800">
           <div className="relative mb-3">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
@@ -197,7 +197,7 @@ export function NotesApp() {
           </CyberButton>
         </div>
 
-        {/* Notes List */}
+        {}
         <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent">
           <AnimatePresence mode="popLayout">
             {filteredNotes.map((note) => (
@@ -233,10 +233,10 @@ export function NotesApp() {
         </div>
       </div>
 
-      {/* Editor/Preview Area */}
+      {}
       {selectedNote ? (
         <div className="flex-1 flex flex-col">
-          {/* Toolbar */}
+          {}
           <div className="flex items-center justify-between p-4 border-b border-gray-800 bg-gray-900/95">
             <input
               type="text"
@@ -281,7 +281,7 @@ export function NotesApp() {
             </div>
           </div>
 
-          {/* Content Area */}
+          {}
           <div className="flex-1 overflow-hidden">
             <AnimatePresence mode="wait">
               {editMode ? (
@@ -309,7 +309,7 @@ export function NotesApp() {
             </AnimatePresence>
           </div>
 
-          {/* Footer */}
+          {}
           <div className="flex items-center justify-between px-6 py-3 border-t border-gray-800 bg-gray-900/95 text-xs text-gray-500">
             <span>
               Created: {selectedNote.createdAt.toLocaleDateString()} •

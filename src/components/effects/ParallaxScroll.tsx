@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 
 interface ParallaxScrollProps {
   children: ReactNode;
-  speed?: number; // -1 to 1, negative = slower, positive = faster
+  speed?: number; 
   className?: string;
 }
 

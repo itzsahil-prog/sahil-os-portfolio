@@ -86,11 +86,11 @@ interface PortfolioState {
   systemAppsConfig: Record<string, SystemAppConfig>;
   streamAppConfig: StreamAppConfig;
   
-  // Custom backgrounds requested by user
+  
   lockScreenImage: string;
   aboutMeBackgroundImage: string;
   
-  // Wallpaper settings
+  
   wallpapers: string[];
   currentWallpaperIndex: number;
   autoChangeWallpaper: boolean;
@@ -281,7 +281,7 @@ export const usePortfolioStore = create<PortfolioState>()(
       wallpapers: DEFAULT_WALLPAPERS,
       currentWallpaperIndex: 0,
       autoChangeWallpaper: true,
-      wallpaperIntervalMinutes: 1, // Change every 1 minute by default for demo purposes
+      wallpaperIntervalMinutes: 1, 
  
       setProfile: (profile) => set({ profile }),
       setExperience: (experience) => set({ experience }),

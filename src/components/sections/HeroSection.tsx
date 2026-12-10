@@ -15,7 +15,7 @@ export function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center px-4 py-20">
-      {/* Large SAHIL OS title with neon glow */}
+      {}
       <motion.h1
         className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[8rem] font-cyber-heading font-black text-center tracking-tighter mb-4"
         style={{
@@ -34,7 +34,7 @@ export function HeroSection() {
         SAHIL OS
       </motion.h1>
       
-      {/* Subtitle with glitch effect */}
+      {}
       <motion.p
         className="text-xl sm:text-2xl md:text-3xl font-cyber-body text-center mb-2"
         style={{ color: 'var(--cyber-blue)' }}
@@ -55,7 +55,7 @@ export function HeroSection() {
         Building the future, one line of code at a time
       </motion.p>
       
-      {/* CTA Buttons */}
+      {}
       <motion.div
         className="flex flex-col sm:flex-row gap-4 mb-16"
         initial={{ opacity: 0, y: 20 }}
@@ -80,7 +80,7 @@ export function HeroSection() {
         </CyberButton>
       </motion.div>
       
-      {/* Interactive Terminal Component */}
+      {}
       <motion.div
         className="w-full max-w-3xl"
         initial={{ opacity: 0, y: 30 }}
@@ -90,7 +90,7 @@ export function HeroSection() {
         <CyberTerminalPreview />
       </motion.div>
       
-      {/* Scroll indicator */}
+      {}
       <motion.div
         className="absolute bottom-10 left-1/2 -translate-x-1/2"
         initial={{ opacity: 0 }}
