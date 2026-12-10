@@ -7,6 +7,7 @@ import { PortfolioLanding } from './pages/PortfolioLanding';
 import { DesktopOS } from './pages/DesktopOS';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Toast } from './components/ui/Toast';
+import { ConnectionIndicator } from './components/ui/ConnectionIndicator';
 
 type AppMode = 'landing' | 'desktop';
 
@@ -73,6 +74,7 @@ export default function App() {
             )}
           </AnimatePresence>
         )}
+        <ConnectionIndicator />
         <Toast />
       </div>
     </ErrorBoundary>
