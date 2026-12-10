@@ -10,6 +10,9 @@ import { showToast } from '../ui/Toast';
 import { usePrefersReducedMotion } from '../../lib/accessibility';
 import { db } from '../../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { retryWithBackoff } from '../../lib/retry';
+import { useOnlineStatus } from '../../hooks/useOnlineStatus';
+import { withTimeout } from '../../lib/firebase-utils';
 import { 
   Mail, 
   Linkedin, 
@@ -17,12 +20,14 @@ import {
   MessageSquare,
   Phone,
   MapPin,
-  Send
+  Send,
+  WifiOff
 } from 'lucide-react';
 
 export function ContactSection() {
   const { contact, profile } = usePortfolioStore();
   const prefersReducedMotion = usePrefersReducedMotion();
+  const { isOnline } = useOnlineStatus();
   
   const [formData, setFormData] = useState({
     name: '',
@@ -32,25 +37,68 @@ export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  const getFirebaseErrorMessage = (error: any): string => {
+    const code = error?.code;
+
+    if (!isOnline) {
+      return 'You are currently offline. Please check your connection.';
+    }
+
+    switch (code) {
+      case 'permission-denied':
+        return 'You do not have permission to send messages.';
+      case 'unavailable':
+        return 'Service is currently unavailable. Please try again.';
+      case 'deadline-exceeded':
+        return 'Request timed out. Please try again.';
+      case 'resource-exhausted':
+      case 'quota-exceeded':
+        return 'Message quota exceeded. Please try again later.';
+      default:
+        return 'Failed to send message. Please try again or email directly.';
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!isOnline) {
+      showToast('You are currently offline. Please check your connection.', 'error');
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
-      await addDoc(collection(db, 'contact_messages'), {
-        name: formData.name.trim(),
-        email: formData.email.trim(),
-        subject: 'Portfolio Landing Inquiry',
-        message: formData.message.trim(),
-        createdAt: serverTimestamp(),
-      });
+      await retryWithBackoff(
+        async () => {
+          await withTimeout(
+            addDoc(collection(db, 'contact_messages'), {
+              name: formData.name.trim(),
+              email: formData.email.trim(),
+              subject: 'Portfolio Landing Inquiry',
+              message: formData.message.trim(),
+              createdAt: serverTimestamp(),
+            }),
+            10000
+          );
+        },
+        {
+          maxRetries: 3,
+          baseDelay: 1000,
+          onRetry: (attempt, error) => {
+            console.log(`Retry attempt ${attempt} for contact:`, error.message);
+          }
+        }
+      );
+      
       setSubmitted(true);
       setFormData({ name: '', email: '', message: '' });
       showToast('Message sent successfully!', 'success');
       setTimeout(() => setSubmitted(false), 5000);
     } catch (error) {
       console.error('Error saving contact message:', error);
-      showToast('Could not reach server. Please email directly.', 'error');
+      showToast(getFirebaseErrorMessage(error), 'error');
     } finally {
       setIsSubmitting(false);
     }
@@ -138,6 +186,17 @@ export function ContactSection() {
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Offline Warning */}
+                  {!isOnline && (
+                    <div className="bg-yellow-50 text-yellow-800 p-4 rounded-lg flex items-start gap-3 border border-yellow-200">
+                      <WifiOff className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                      <div>
+                        <p className="font-medium">You are currently offline</p>
+                        <p className="text-sm">Please check your connection to send messages.</p>
+                      </div>
+                    </div>
+                  )}
+
                   <CyberInput
                     label="Your Name"
                     placeholder="John Doe"
@@ -172,7 +231,7 @@ export function ContactSection() {
                     variant="primary"
                     glow
                     fullWidth
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || !isOnline}
                   >
                     {isSubmitting ? (
                       <>

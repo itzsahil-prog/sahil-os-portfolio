@@ -5,6 +5,7 @@ import { db } from '../../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { retryWithBackoff } from '../../lib/retry';
 import { useOnlineStatus } from '../../hooks/useOnlineStatus';
+import { withTimeout } from '../../lib/firebase-utils';
 
 export function ContactApp() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -64,13 +65,16 @@ export function ContactApp() {
     try {
       await retryWithBackoff(
         async () => {
-          await addDoc(collection(db, 'contact_messages'), {
-            name: formData.name.trim(),
-            email: formData.email.trim(),
-            subject: formData.subject.trim(),
-            message: formData.message.trim(),
-            createdAt: serverTimestamp()
-          });
+          await withTimeout(
+            addDoc(collection(db, 'contact_messages'), {
+              name: formData.name.trim(),
+              email: formData.email.trim(),
+              subject: formData.subject.trim(),
+              message: formData.message.trim(),
+              createdAt: serverTimestamp()
+            }),
+            10000
+          );
         },
         {
           maxRetries: 3,

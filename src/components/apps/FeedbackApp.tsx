@@ -5,6 +5,7 @@ import { db } from '../../firebase';
 import { collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, deleteDoc } from 'firebase/firestore';
 import { retryWithBackoff } from '../../lib/retry';
 import { useOnlineStatus } from '../../hooks/useOnlineStatus';
+import { withTimeout } from '../../lib/firebase-utils';
 
 interface Feedback {
   id: string;
@@ -26,9 +27,20 @@ export function FeedbackApp() {
 
   useEffect(() => {
     const q = query(collection(db, 'feedbacks'), orderBy('createdAt', 'desc'));
+    
+    // Set timeout for initial snapshot
+    const timeoutId = setTimeout(() => {
+      if (isLoading) {
+        setIsLoading(false);
+        setConnectionError(true);
+        setError('Connection timeout. Please check your network.');
+      }
+    }, 10000);
+    
     const unsubscribe = onSnapshot(
       q,
       (snapshot) => {
+        clearTimeout(timeoutId);
         const data = snapshot.docs.map(doc => ({
           id: doc.id,
           ...doc.data()
@@ -39,6 +51,7 @@ export function FeedbackApp() {
         setError('');
       },
       (error) => {
+        clearTimeout(timeoutId);
         console.error("Error fetching feedbacks:", error);
         setIsLoading(false);
         setConnectionError(true);
@@ -54,23 +67,38 @@ export function FeedbackApp() {
       }
     );
 
-    return () => unsubscribe();
+    return () => {
+      clearTimeout(timeoutId);
+      unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
     const statsRef = doc(db, 'stats', 'visitors');
+    
+    // Set timeout for initial stats snapshot
+    const timeoutId = setTimeout(() => {
+      console.warn('Stats snapshot timeout after 10s');
+    }, 10000);
+    
     const unsubscribeStats = onSnapshot(
       statsRef,
       (docSnap) => {
+        clearTimeout(timeoutId);
         if (docSnap.exists()) {
           setVisitorCount(docSnap.data().count);
         }
       },
       (error) => {
+        clearTimeout(timeoutId);
         console.error("Error fetching visitor count:", error);
       }
     );
-    return () => unsubscribeStats();
+    
+    return () => {
+      clearTimeout(timeoutId);
+      unsubscribeStats();
+    };
   }, []);
 
   const getFirebaseErrorMessage = (error: any): string => {
@@ -118,11 +146,14 @@ export function FeedbackApp() {
     try {
       await retryWithBackoff(
         async () => {
-          await addDoc(collection(db, 'feedbacks'), {
-            name: userName,
-            content: newFeedback.trim(),
-            createdAt: serverTimestamp()
-          });
+          await withTimeout(
+            addDoc(collection(db, 'feedbacks'), {
+              name: userName,
+              content: newFeedback.trim(),
+              createdAt: serverTimestamp()
+            }),
+            10000
+          );
         },
         {
           maxRetries: 3,
@@ -146,7 +177,10 @@ export function FeedbackApp() {
     try {
       await retryWithBackoff(
         async () => {
-          await deleteDoc(doc(db, 'feedbacks', id));
+          await withTimeout(
+            deleteDoc(doc(db, 'feedbacks', id)),
+            10000
+          );
         },
         {
           maxRetries: 2,
