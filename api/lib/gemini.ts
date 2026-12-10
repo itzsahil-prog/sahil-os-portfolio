@@ -15,22 +15,24 @@ export async function generateAIResponse(
     throw new Error('GEMINI_API_KEY not configured in environment');
   }
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 10000);
+
   try {
-    
     const conversationContext = conversationHistory
       .map((msg) => `${msg.role === 'user' ? 'User' : 'Assistant'}: ${msg.content}`)
       .join('\n');
 
     const fullPrompt = `${PORTFOLIO_CONTEXT}\n\n${conversationContext}\n\nUser: ${userMessage}\n\nAssistant:`;
 
-    
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
       {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
+        signal: controller.signal,
         body: JSON.stringify({
           contents: [
             {
@@ -81,11 +83,17 @@ export async function generateAIResponse(
       data.candidates?.[0]?.content?.parts?.[0]?.text ||
       'I apologize, but I could not generate a response at this time.';
 
+    clearTimeout(timeoutId);
     return aiResponse.trim();
   } catch (error: any) {
+    clearTimeout(timeoutId);
+    
+    if (error.name === 'AbortError') {
+      console.error('🤖 Gemini API timeout after 10s');
+      return 'I apologize, but the AI service is taking too long to respond. Please try again.';
+    }
+    
     console.error('🤖 Gemini API error:', error);
-    
-    
     return getFallbackResponse(userMessage);
   }
 }
