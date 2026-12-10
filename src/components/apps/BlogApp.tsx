@@ -112,7 +112,6 @@ export function BlogApp() {
 
   return (
     <div className="h-full flex flex-col bg-gradient-to-br from-gray-900 via-blue-900/10 to-gray-900">
-      {}
       <div className="flex items-center justify-between p-4 border-b border-gray-800 bg-gradient-to-r from-blue-900/20 to-cyan-900/20">
         <div className="flex items-center gap-3">
           {selectedPost && (
@@ -146,9 +145,7 @@ export function BlogApp() {
             className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent"
           >
             <div className="p-6 space-y-6">
-              {}
               <div className="space-y-4">
-                {}
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                   <input
@@ -159,8 +156,6 @@ export function BlogApp() {
                     className="w-full pl-10 pr-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm focus:outline-none focus:border-blue-500 transition-colors"
                   />
                 </div>
-
-                {}
                 <div className="flex flex-wrap gap-2">
                   <CyberButton
                     variant={!selectedCategory ? 'primary' : 'ghost'}
@@ -181,8 +176,6 @@ export function BlogApp() {
                     </CyberButton>
                   ))}
                 </div>
-
-                {}
                 {allTags.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {allTags.slice(0, 8).map((tag) => (
@@ -201,8 +194,6 @@ export function BlogApp() {
                   </div>
                 )}
               </div>
-
-              {}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {filteredPosts.map((post, index) => (
                   <motion.div
@@ -279,7 +270,6 @@ export function BlogApp() {
             className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent"
           >
             <div className="max-w-4xl mx-auto p-6 space-y-6">
-              {}
               {selectedPost.coverImage && (
                 <div className="relative h-96 overflow-hidden rounded-lg">
                   <img
@@ -290,8 +280,6 @@ export function BlogApp() {
                   <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent" />
                 </div>
               )}
-
-              {}
               <div className="space-y-4">
                 <div className="flex items-center gap-2 flex-wrap">
                   <CyberBadge variant="info">{selectedPost.category}</CyberBadge>
@@ -321,13 +309,9 @@ export function BlogApp() {
                   </span>
                 </div>
               </div>
-
-              {}
               <CyberCard className="p-8">
                 <MarkdownRenderer content={selectedPost.content} />
               </CyberCard>
-
-              {}
               <div className="flex items-center justify-between p-4 bg-gray-800/50 rounded-lg border border-gray-700">
                 <div className="flex items-center gap-4">
                   <CyberButton

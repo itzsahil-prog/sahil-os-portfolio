@@ -1,6 +1,5 @@
 import { useOSStore } from '../store/osStore';
 
-
 let audioCtx: AudioContext | null = null;
 
 function getAudioContext(): AudioContext | null {
@@ -24,10 +23,8 @@ function getAudioContext(): AudioContext | null {
   return audioCtx;
 }
 
-
 export const systemSounds = {
   
-
 
   playClick: () => {
     
@@ -61,7 +58,6 @@ export const systemSounds = {
   },
 
   
-
 
   playOpen: () => {
     const enabled = useOSStore.getState().soundEnabled;
@@ -99,7 +95,6 @@ export const systemSounds = {
 
   
 
-
   playClose: () => {
     const enabled = useOSStore.getState().soundEnabled;
     if (!enabled) return;
@@ -133,7 +128,6 @@ export const systemSounds = {
 
   
 
-
   playMinimize: () => {
     const enabled = useOSStore.getState().soundEnabled;
     if (!enabled) return;
@@ -165,7 +159,6 @@ export const systemSounds = {
   },
 
   
-
 
   playMaximize: () => {
     const enabled = useOSStore.getState().soundEnabled;

@@ -1,8 +1,3 @@
-
-
-
-
-
 import { motion, type HTMLMotionProps } from 'motion/react';
 import { type ReactNode } from 'react';
 import { cyberpunkSpring } from '../../lib/cyberpunk-animations';
@@ -85,9 +80,6 @@ export function CyberBadge({
   );
 }
 
-
-
-
 interface CyberDotBadgeProps extends Omit<HTMLMotionProps<'span'>, 'children'> {
   variant?: BadgeVariant;
   pulse?: boolean;
@@ -127,9 +119,6 @@ export function CyberDotBadge({
     />
   );
 }
-
-
-
 
 interface CyberCounterBadgeProps {
   count: number;

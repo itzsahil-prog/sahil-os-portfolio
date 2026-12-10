@@ -1,8 +1,3 @@
-
-
-
-
-
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { usePortfolioStore } from '../../store/portfolioStore';
@@ -36,7 +31,6 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="relative min-h-screen py-20 px-4">
       <div className="max-w-7xl mx-auto">
-        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -62,8 +56,6 @@ export function ProjectsSection() {
             </CyberBadge>
           </div>
         </motion.div>
-
-        {}
         <motion.div
           variants={prefersReducedMotion ? undefined : staggerContainer}
           initial="hidden"
@@ -86,7 +78,6 @@ export function ProjectsSection() {
                   onClick={() => setSelectedProject(project)}
                   hoverScale={1.03}
                 >
-                  {}
                   <div className="flex items-start justify-between mb-4">
                     <div className="p-3 bg-cyber-dark border border-cyber-lime/20 rounded-cyber-md">
                       <Icon className="text-cyber-lime" size={28} />
@@ -95,21 +86,15 @@ export function ProjectsSection() {
                       {index === 0 ? 'Latest' : 'Featured'}
                     </CyberBadge>
                   </div>
-
-                  {}
                   <h3 className="text-xl font-cyber-heading font-bold text-white mb-2">
                     {project.name}
                   </h3>
-
-                  {}
                   <CyberText 
                     variant="caption" 
                     className="text-gray-400 mb-4 flex-1 line-clamp-3"
                   >
                     {project.desc}
                   </CyberText>
-
-                  {}
                   <div className="mb-4">
                     <div className="flex flex-wrap gap-2">
                       {project.tech.split(',').slice(0, 3).map((tech, i) => (
@@ -127,8 +112,6 @@ export function ProjectsSection() {
                       )}
                     </div>
                   </div>
-
-                  {}
                   <div className="flex items-center gap-2 text-sm text-cyber-lime font-cyber-mono">
                     <span>View Details</span>
                     <ExternalLink size={14} />
@@ -138,8 +121,6 @@ export function ProjectsSection() {
             );
           })}
         </motion.div>
-
-        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -160,8 +141,6 @@ export function ProjectsSection() {
           </CyberButton>
         </motion.div>
       </div>
-
-      {}
       {selectedProject && (
         <CyberModal
           isOpen={!!selectedProject}
@@ -170,7 +149,6 @@ export function ProjectsSection() {
           size="lg"
         >
           <div className="space-y-6">
-            {}
             <div>
               <h4 className="text-lg font-cyber-heading font-bold text-cyber-lime mb-3">
                 About This Project
@@ -179,8 +157,6 @@ export function ProjectsSection() {
                 {selectedProject.desc}
               </CyberText>
             </div>
-
-            {}
             <div>
               <h4 className="text-lg font-cyber-heading font-bold text-cyber-blue mb-3">
                 Technologies Used
@@ -193,8 +169,6 @@ export function ProjectsSection() {
                 ))}
               </div>
             </div>
-
-            {}
             <div className="flex flex-wrap gap-4 pt-4 border-t border-cyber-lime/20">
               {selectedProject.link && selectedProject.link !== '#' && (
                 <CyberButton

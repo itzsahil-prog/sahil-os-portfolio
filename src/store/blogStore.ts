@@ -1,8 +1,3 @@
-
-
-
-
-
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
@@ -36,7 +31,6 @@ interface BlogState {
   getPostsByCategory: (category: string) => BlogPost[];
   getPostsByTag: (tag: string) => BlogPost[];
 }
-
 
 const DEFAULT_POSTS: BlogPost[] = [
   {

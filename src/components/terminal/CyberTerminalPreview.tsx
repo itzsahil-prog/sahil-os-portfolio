@@ -127,7 +127,6 @@ export function CyberTerminalPreview() {
       }}
       transition={{ duration: 0.3 }}
     >
-      {}
       <div className="bg-cyber-charcoal border-b border-cyber-lime/20 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <TerminalIcon className="w-4 h-4 text-cyber-lime" />
@@ -139,14 +138,11 @@ export function CyberTerminalPreview() {
           <div className="w-3 h-3 rounded-full bg-cyber-lime/50 hover:bg-cyber-lime transition-colors cursor-pointer" />
         </div>
       </div>
-      
-      {}
       <div 
         ref={terminalContainerRef}
         className="p-4 h-80 overflow-y-auto font-cyber-mono text-sm bg-black/50"
         onClick={() => inputRef.current?.focus()}
       >
-        {}
         <div className="space-y-1">
           {(isTyping ? output.slice(0, currentLine) : output).map((line, i) => (
             <motion.div
@@ -166,8 +162,6 @@ export function CyberTerminalPreview() {
             </motion.div>
           ))}
         </div>
-        
-        {}
         {!isTyping && (
           <form onSubmit={handleSubmit} className="flex items-center gap-2 mt-2">
             <span className="text-cyber-lime">$</span>

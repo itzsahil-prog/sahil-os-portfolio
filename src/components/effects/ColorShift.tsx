@@ -7,7 +7,6 @@ interface ColorShiftProps {
 export function ColorShift({ className = '' }: ColorShiftProps) {
   return (
     <div className={`absolute inset-0 overflow-hidden pointer-events-none ${className}`}>
-      {}
       <motion.div
         className="absolute inset-0"
         animate={{
@@ -28,8 +27,6 @@ export function ColorShift({ className = '' }: ColorShiftProps) {
           ease: "linear",
         }}
       />
-      
-      {}
       <motion.div
         className="absolute inset-0"
         animate={{

@@ -1,8 +1,3 @@
-
-
-
-
-
 import { motion, type HTMLMotionProps } from 'motion/react';
 import { type ReactNode } from 'react';
 import { fadeInUp } from '../../lib/cyberpunk-animations';
@@ -90,9 +85,6 @@ export function CyberText({
   );
 }
 
-
-
-
 export function CyberH1(props: Omit<CyberTextProps, 'variant'>) {
   return <CyberText variant="h1" {...props} />;
 }
@@ -108,9 +100,6 @@ export function CyberH3(props: Omit<CyberTextProps, 'variant'>) {
 export function CyberH4(props: Omit<CyberTextProps, 'variant'>) {
   return <CyberText variant="h4" {...props} />;
 }
-
-
-
 
 interface TypewriterTextProps {
   text: string;
@@ -158,9 +147,6 @@ export function TypewriterText({
     </motion.span>
   );
 }
-
-
-
 
 interface GlitchTextProps {
   text: string;

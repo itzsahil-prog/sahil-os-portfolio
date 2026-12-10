@@ -43,9 +43,7 @@ export function BrowserApp() {
 
   return (
     <div className="h-full w-full bg-white flex flex-col text-gray-800">
-      {}
       <div className="bg-[#f1f3f4] border-b border-gray-300 flex flex-col">
-        {}
         <div className="flex items-end px-2 pt-2 gap-1">
           <div className="bg-white rounded-t-lg px-4 py-1.5 text-xs flex items-center gap-2 max-w-[200px] border-t border-x border-gray-200 relative z-10">
             <div className="w-3 h-3 rounded-full bg-blue-500 flex-shrink-0" />
@@ -55,8 +53,6 @@ export function BrowserApp() {
             <span className="text-xl leading-none mb-1">+</span>
           </div>
         </div>
-        
-        {}
         <div className="flex items-center gap-2 px-2 py-1.5 bg-white border-b border-gray-200">
           <div className="flex items-center gap-1">
             <button className="p-1.5 rounded-full hover:bg-gray-100 text-gray-400 cursor-not-allowed"><ArrowLeft className="w-4 h-4" /></button>
@@ -82,8 +78,6 @@ export function BrowserApp() {
           </form>
         </div>
       </div>
-
-      {}
       <div className="flex-1 bg-white relative">
         <iframe 
           src={url} 

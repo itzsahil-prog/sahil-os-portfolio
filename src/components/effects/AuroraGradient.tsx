@@ -7,7 +7,6 @@ interface AuroraGradientProps {
 export function AuroraGradient({ className = '' }: AuroraGradientProps) {
   return (
     <div className={`absolute inset-0 overflow-hidden ${className}`}>
-      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -23,8 +22,6 @@ export function AuroraGradient({ className = '' }: AuroraGradientProps) {
           ease: "easeInOut",
         }}
       />
-      
-      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -40,8 +37,6 @@ export function AuroraGradient({ className = '' }: AuroraGradientProps) {
           ease: "easeInOut",
         }}
       />
-      
-      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -57,8 +52,6 @@ export function AuroraGradient({ className = '' }: AuroraGradientProps) {
           ease: "easeInOut",
         }}
       />
-      
-      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -75,8 +68,6 @@ export function AuroraGradient({ className = '' }: AuroraGradientProps) {
           ease: "easeInOut",
         }}
       />
-      
-      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -91,8 +82,6 @@ export function AuroraGradient({ className = '' }: AuroraGradientProps) {
           ease: "linear",
         }}
       />
-      
-      {}
       <div className="absolute inset-0">
         {[...Array(30)].map((_, i) => (
           <motion.div

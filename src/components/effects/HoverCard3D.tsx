@@ -86,8 +86,6 @@ export function HoverCard3D({
         className="relative w-full h-full"
       >
         {children}
-        
-        {}
         {shine && (
           <motion.div
             className="absolute inset-0 rounded-[inherit] pointer-events-none overflow-hidden"

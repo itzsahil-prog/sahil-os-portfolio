@@ -1,8 +1,3 @@
-
-
-
-
-
 import { motion, type HTMLMotionProps } from 'motion/react';
 import { type ReactNode } from 'react';
 import { cyberpunkSpring } from '../../lib/cyberpunk-animations';
@@ -98,9 +93,6 @@ export function CyberButton({
   );
 }
 
-
-
-
 interface CyberIconButtonProps extends Omit<CyberButtonProps, 'children'> {
   icon: ReactNode;
   'aria-label': string;
@@ -127,9 +119,6 @@ export function CyberIconButton({
     </CyberButton>
   );
 }
-
-
-
 
 interface CyberButtonLoadingProps extends CyberButtonProps {
   loading?: boolean;

@@ -18,7 +18,6 @@ import { DesignSystemDemo } from '../components/demos/DesignSystemDemo';
 import { ParticleField } from '../components/effects/ParticleField';
 import { useKeyboardShortcuts } from '../lib/keyboardShortcuts';
 
-
 const TerminalApp = lazy(() => import('../components/apps/TerminalApp').then(m => ({ default: m.TerminalApp })));
 const SearchApp = lazy(() => import('../components/apps/SearchApp').then(m => ({ default: m.SearchApp })));
 const StreamApp = lazy(() => import('../components/apps/StreamApp').then(m => ({ default: m.StreamApp })));
@@ -190,9 +189,6 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
   
   
 
-
-
-
   
   useEffect(() => {
     if (!autoChangeWallpaper || wallpapers.length <= 1 || !useDynamicBackground) return;
@@ -296,8 +292,6 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
       >
         <TopBar onBackToLanding={onBackToLanding} />
         <Desktop />
-        
-        {}
         {showDesktopIntro && (
           <DesktopIntro onMinimize={() => setShowDesktopIntro(false)} />
         )}

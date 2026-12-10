@@ -20,7 +20,7 @@ export function DesktopIntro({ onMinimize }: DesktopIntroProps) {
       className="fixed top-20 left-6 right-6 md:left-auto md:right-6 md:w-[420px] z-30 pointer-events-auto"
     >
       <div className="glass-morphism-strong backdrop-blur-2xl border border-white/20 rounded-2xl p-6 shadow-2xl">
-        {}
+
         <div className="flex items-start gap-4 mb-4">
           <motion.div
             initial={{ scale: 0 }}
@@ -66,12 +66,10 @@ export function DesktopIntro({ onMinimize }: DesktopIntroProps) {
           </div>
         </div>
 
-        {}
         <p className="text-sm text-gray-300 leading-relaxed mb-4 line-clamp-3">
           {portfolioData.profile.about.split('.')[0]}.
         </p>
 
-        {}
         <div className="grid grid-cols-3 gap-2 mb-4">
           <div className="bg-gradient-to-br from-purple-900/30 to-blue-900/30 rounded-lg p-2 border border-purple-500/20">
             <div className="text-xl font-bold text-purple-400">{portfolioData.stats.totalProjects}</div>
@@ -87,7 +85,6 @@ export function DesktopIntro({ onMinimize }: DesktopIntroProps) {
           </div>
         </div>
 
-        {}
         <div className="mb-4">
           <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-2">
             <Code className="w-3 h-3" />
@@ -119,7 +116,6 @@ export function DesktopIntro({ onMinimize }: DesktopIntroProps) {
           </div>
         </div>
 
-        {}
         <div className="flex gap-2">
           <CyberButton
             onClick={() => openWindow('about', 'About Me')}
@@ -139,7 +135,6 @@ export function DesktopIntro({ onMinimize }: DesktopIntroProps) {
           </CyberButton>
         </div>
 
-        {}
         <div className="flex items-center justify-center gap-3 mt-4 pt-4 border-t border-gray-700">
           <motion.a
             href={portfolioData.contact.github}
@@ -171,7 +166,6 @@ export function DesktopIntro({ onMinimize }: DesktopIntroProps) {
           </motion.a>
         </div>
 
-        {}
         {onMinimize && (
           <button
             onClick={onMinimize}

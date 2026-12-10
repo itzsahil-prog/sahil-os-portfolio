@@ -1,8 +1,3 @@
-
-
-
-
-
 import { type ReactNode } from 'react';
 
 interface CyberContainerProps {

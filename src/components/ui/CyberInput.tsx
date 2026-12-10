@@ -1,8 +1,3 @@
-
-
-
-
-
 import { motion } from 'motion/react';
 import { type InputHTMLAttributes, type TextareaHTMLAttributes, useState } from 'react';
 
@@ -101,9 +96,6 @@ export function CyberInput({
   );
 }
 
-
-
-
 interface CyberTextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
   error?: string;
@@ -200,9 +192,6 @@ export function CyberTextarea({
     </div>
   );
 }
-
-
-
 
 interface CyberSelectProps extends InputHTMLAttributes<HTMLSelectElement> {
   label?: string;

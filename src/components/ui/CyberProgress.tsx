@@ -1,8 +1,3 @@
-
-
-
-
-
 import { motion } from 'motion/react';
 import { usePrefersReducedMotion } from '../../lib/accessibility';
 
@@ -70,9 +65,6 @@ export function CyberProgress({
   );
 }
 
-
-
-
 interface CyberSpinnerProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
   variant?: 'default' | 'success' | 'warning' | 'error';
@@ -129,9 +121,6 @@ export function CyberSpinner({
   );
 }
 
-
-
-
 interface CyberSkeletonProps {
   width?: string;
   height?: string;
@@ -176,9 +165,6 @@ export function CyberSkeleton({
     />
   );
 }
-
-
-
 
 interface CyberLoadingBarProps {
   variant?: 'default' | 'success' | 'warning' | 'error';

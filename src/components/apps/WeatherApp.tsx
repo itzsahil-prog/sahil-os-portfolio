@@ -99,7 +99,6 @@ export function WeatherApp() {
   return (
     <div className="h-full overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent p-6 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800">
       <div className="max-w-4xl mx-auto space-y-6">
-        {}
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
@@ -120,10 +119,7 @@ export function WeatherApp() {
             Refresh
           </CyberButton>
         </div>
-
-        {}
         <CyberCard className="relative overflow-hidden">
-          {}
           <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-blue-500/5 to-purple-500/10" />
           <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl" />
           
@@ -167,8 +163,6 @@ export function WeatherApp() {
             </div>
           </div>
         </CyberCard>
-
-        {}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <CyberCard className="p-6">
             <div className="flex items-center justify-between mb-3">
@@ -204,8 +198,6 @@ export function WeatherApp() {
             <p className="text-2xl font-bold text-white">{weather.visibility} km</p>
           </CyberCard>
         </div>
-
-        {}
         <CyberCard className="p-6">
           <h2 className="text-xl font-bold text-white mb-6">5-Day Forecast</h2>
           <div className="grid grid-cols-5 gap-4">
@@ -232,8 +224,6 @@ export function WeatherApp() {
             ))}
           </div>
         </CyberCard>
-
-        {}
         <CyberCard className="p-6 bg-gradient-to-r from-cyan-900/20 to-blue-900/20">
           <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
             <Sun className="w-5 h-5 text-yellow-400" />

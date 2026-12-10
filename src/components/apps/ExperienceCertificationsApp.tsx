@@ -112,7 +112,6 @@ export function ExperienceCertificationsApp() {
 
   return (
     <div className="h-full w-full bg-[#f8fafc] flex flex-col text-gray-800">
-      {}
       <div className="bg-white border-b border-slate-200 px-6 py-2 flex flex-col sm:flex-row items-center justify-between gap-4 flex-shrink-0">
         <div className="flex gap-2">
           <button

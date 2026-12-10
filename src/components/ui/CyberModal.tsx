@@ -1,8 +1,3 @@
-
-
-
-
-
 import { motion, AnimatePresence } from 'motion/react';
 import { type ReactNode, useEffect } from 'react';
 import { X } from 'lucide-react';
@@ -71,7 +66,6 @@ export function CyberModal({
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
-          {}
           <motion.div
             initial={prefersReducedMotion ? { opacity: 0 } : (fadeIn.hidden as any)}
             animate={prefersReducedMotion ? { opacity: 1 } : (fadeIn.visible as any)}
@@ -79,8 +73,6 @@ export function CyberModal({
             className="absolute inset-0 bg-black/80 backdrop-blur-sm"
             onClick={closeOnBackdrop ? onClose : undefined}
           />
-
-          {}
           <motion.div
             initial={prefersReducedMotion ? { opacity: 0 } : (scaleIn.hidden as any)}
             animate={prefersReducedMotion ? { opacity: 1 } : (scaleIn.visible as any)}
@@ -95,7 +87,6 @@ export function CyberModal({
               overflow-hidden
             `}
           >
-            {}
             {(title || showCloseButton) && (
               <div className="flex items-center justify-between px-6 py-4 border-b border-cyber-lime/30">
                 {title && (
@@ -120,8 +111,6 @@ export function CyberModal({
                 )}
               </div>
             )}
-
-            {}
             <div className="px-6 py-4 max-h-[calc(100vh-200px)] overflow-y-auto scrollbar-hide">
               {children}
             </div>
@@ -131,9 +120,6 @@ export function CyberModal({
     </AnimatePresence>
   );
 }
-
-
-
 
 interface CyberConfirmDialogProps {
   isOpen: boolean;
@@ -182,9 +168,6 @@ export function CyberConfirmDialog({
     </CyberModal>
   );
 }
-
-
-
 
 interface CyberAlertDialogProps {
   isOpen: boolean;

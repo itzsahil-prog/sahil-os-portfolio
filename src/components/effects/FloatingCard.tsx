@@ -76,8 +76,6 @@ export function FloatingCard({
         transition={{ type: 'spring', stiffness: 300, damping: 20 }}
       >
         {children}
-        
-        {}
         <motion.div
           className="absolute inset-0 rounded-[inherit] pointer-events-none overflow-hidden"
           style={{

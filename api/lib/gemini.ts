@@ -1,11 +1,9 @@
 import { PORTFOLIO_CONTEXT } from './portfolioContext';
 
-
 interface Message {
   role: 'user' | 'assistant' | 'system';
   content: string;
 }
-
 
 export async function generateAIResponse(
   userMessage: string,
@@ -92,7 +90,6 @@ export async function generateAIResponse(
   }
 }
 
-
 function getFallbackResponse(userMessage: string): string {
   const lowerMessage = userMessage.toLowerCase();
 
@@ -122,7 +119,6 @@ function getFallbackResponse(userMessage: string): string {
 
   return "I'm Sahil's AI assistant! Ask me about his technical skills, work experience, projects, or education. I can also help you explore portfolio features.";
 }
-
 
 export function getSuggestedQuestions(): string[] {
   return [

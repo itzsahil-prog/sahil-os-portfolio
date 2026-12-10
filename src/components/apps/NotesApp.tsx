@@ -177,9 +177,7 @@ export function NotesApp() {
 
   return (
     <div className="h-full flex bg-gray-900">
-      {}
       <div className="w-80 border-r border-gray-800 flex flex-col bg-gray-900/95">
-        {}
         <div className="p-4 border-b border-gray-800">
           <div className="relative mb-3">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
@@ -196,8 +194,6 @@ export function NotesApp() {
             New Note
           </CyberButton>
         </div>
-
-        {}
         <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent">
           <AnimatePresence mode="popLayout">
             {filteredNotes.map((note) => (
@@ -232,11 +228,8 @@ export function NotesApp() {
           </AnimatePresence>
         </div>
       </div>
-
-      {}
       {selectedNote ? (
         <div className="flex-1 flex flex-col">
-          {}
           <div className="flex items-center justify-between p-4 border-b border-gray-800 bg-gray-900/95">
             <input
               type="text"
@@ -280,8 +273,6 @@ export function NotesApp() {
               </CyberButton>
             </div>
           </div>
-
-          {}
           <div className="flex-1 overflow-hidden">
             <AnimatePresence mode="wait">
               {editMode ? (
@@ -308,8 +299,6 @@ export function NotesApp() {
               )}
             </AnimatePresence>
           </div>
-
-          {}
           <div className="flex items-center justify-between px-6 py-3 border-t border-gray-800 bg-gray-900/95 text-xs text-gray-500">
             <span>
               Created: {selectedNote.createdAt.toLocaleDateString()} •

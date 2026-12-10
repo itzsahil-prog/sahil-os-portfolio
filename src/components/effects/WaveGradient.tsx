@@ -11,7 +11,6 @@ export function WaveGradient({
 }: WaveGradientProps) {
   return (
     <div className={`absolute inset-0 overflow-hidden ${className}`}>
-      {}
       <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="wave-gradient-1" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -27,8 +26,6 @@ export function WaveGradient({
             <stop offset="100%" stopColor={colors[0]} stopOpacity="0.15" />
           </linearGradient>
         </defs>
-        
-        {}
         <motion.path
           d="M0,160 Q400,100 800,160 T1600,160 L1600,800 L0,800 Z"
           fill="url(#wave-gradient-1)"
@@ -45,8 +42,6 @@ export function WaveGradient({
             ease: "easeInOut",
           }}
         />
-        
-        {}
         <motion.path
           d="M0,240 Q400,200 800,240 T1600,240 L1600,800 L0,800 Z"
           fill="url(#wave-gradient-2)"
@@ -64,8 +59,6 @@ export function WaveGradient({
             delay: 1,
           }}
         />
-        
-        {}
         <motion.path
           d="M0,320 Q400,280 800,320 T1600,320 L1600,800 L0,800 Z"
           fill="url(#wave-gradient-3)"

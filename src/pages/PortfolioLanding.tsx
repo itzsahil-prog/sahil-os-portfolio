@@ -1,8 +1,3 @@
-
-
-
-
-
 import { motion } from 'motion/react';
 import { 
   HeroSection,
@@ -44,7 +39,6 @@ export function PortfolioLanding({ onLaunchDesktop }: PortfolioLandingProps) {
 
   return (
     <div className="relative bg-cyber-black min-h-screen">
-      {}
       <motion.div
         initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.8 }}
         animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
@@ -61,8 +55,6 @@ export function PortfolioLanding({ onLaunchDesktop }: PortfolioLandingProps) {
           Launch Desktop OS
         </CyberButton>
       </motion.div>
-
-      {}
       <div className="fixed top-6 left-6 z-50 lg:hidden">
         <button
           onClick={() => setMobileNavOpen((prev) => !prev)}
@@ -85,8 +77,6 @@ export function PortfolioLanding({ onLaunchDesktop }: PortfolioLandingProps) {
           </div>
         )}
       </div>
-
-      {}
       <motion.nav
         initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -20 }}
         animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -105,8 +95,6 @@ export function PortfolioLanding({ onLaunchDesktop }: PortfolioLandingProps) {
           ))}
         </div>
       </motion.nav>
-
-      {}
       <main className="relative">
         <div id="hero">
           <HeroSection />
@@ -136,8 +124,6 @@ export function PortfolioLanding({ onLaunchDesktop }: PortfolioLandingProps) {
           <ContactSection />
         </div>
       </main>
-
-      {}
       <footer className="relative bg-cyber-dark border-t border-cyber-lime/20 py-12">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <motion.div

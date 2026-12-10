@@ -52,7 +52,6 @@ export function StreamApp() {
 
   return (
     <div className="h-full w-full bg-[#141414] text-white overflow-y-auto relative">
-      {}
       <div className="sticky top-0 z-50 bg-gradient-to-b from-black/80 to-transparent px-8 py-4 flex items-center gap-8">
         <h1 className="text-red-600 text-2xl font-bold tracking-tighter">SAHILFLIX</h1>
         <div className="flex gap-4 text-sm font-medium text-gray-300">
@@ -70,7 +69,6 @@ export function StreamApp() {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
       >
-        {}
         <div className="relative h-[60vh] w-full mb-12">
           <div className="absolute inset-0">
             <img src={config.heroBackgroundUrl} alt="Hero" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
@@ -99,8 +97,6 @@ export function StreamApp() {
             </div>
           </div>
         </div>
-
-        {}
         <div className="px-4 md:px-8 pb-8">
           <h3 className="text-xl font-medium mb-4">My Projects</h3>
           <div className="flex gap-4 overflow-x-auto pb-8 scrollbar-hide snap-x">
@@ -169,8 +165,6 @@ export function StreamApp() {
           </div>
         </div>
       </motion.div>
-
-      {}
       <AnimatePresence>
         {selectedProject && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">

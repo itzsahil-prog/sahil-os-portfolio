@@ -73,8 +73,6 @@ export function PerformanceMonitor({ show = false, onClose }: PerformanceMonitor
               </span>
             </div>
           )}
-
-          {}
           <div className="h-8 bg-black/30 rounded flex items-end gap-0.5 px-1">
             {Array.from({ length: 20 }).map((_, i) => {
               const height = Math.min((fps / 60) * 100, 100);

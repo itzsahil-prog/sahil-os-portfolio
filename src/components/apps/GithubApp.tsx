@@ -69,7 +69,6 @@ export function GithubApp() {
   return (
     <div className="h-full w-full bg-[#0d1117] text-[#c9d1d9] overflow-y-auto p-4 md:p-8 font-sans">
       <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row gap-8">
-        {}
         <div className="w-full md:w-[296px] flex-shrink-0 flex flex-col items-center md:items-start">
           <div className="relative mb-4 w-full max-w-[296px]">
             <img
@@ -151,8 +150,6 @@ export function GithubApp() {
             <div className="text-xs text-[#8b949e] mt-1 hover:text-[#58a6ff] cursor-pointer">Block or Report</div>
           </div>
         </div>
-
-        {}
         <div className="w-full md:flex-1 flex flex-col gap-6">
           {readme && (
             <div className="border border-[#30363d] rounded-md bg-[#0d1117] overflow-hidden">

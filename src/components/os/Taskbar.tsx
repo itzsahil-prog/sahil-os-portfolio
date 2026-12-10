@@ -118,7 +118,6 @@ export function Taskbar() {
 
         return (
           <div key={appId} className="relative group flex flex-col items-center flex-shrink-0">
-            {}
             <div className="absolute -top-14 px-3 py-2 glass-morphism-strong backdrop-blur-2xl text-white text-xs font-medium rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none whitespace-nowrap border border-white/20 shadow-2xl z-50 scale-95 group-hover:scale-100">
               {title}
               <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white/10 backdrop-blur-2xl border-r border-b border-white/20 rotate-45" />
@@ -147,8 +146,6 @@ export function Taskbar() {
                 <Icon className={cn("w-6 h-6", appId === 'calendar' ? 'text-red-500' : 'text-white', "transform group-hover:scale-110 transition-transform duration-200")} />
               )}
             </motion.button>
-            
-            {}
             {isOpen && (
               <motion.div 
                 initial={{ scale: 0 }}
@@ -162,4 +159,3 @@ export function Taskbar() {
     </motion.div>
   );
 }
-

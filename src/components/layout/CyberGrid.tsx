@@ -1,8 +1,3 @@
-
-
-
-
-
 import { type ReactNode } from 'react';
 
 interface CyberGridLayoutProps {
@@ -54,9 +49,6 @@ export function CyberGridLayout({
     </div>
   );
 }
-
-
-
 
 export function CyberGrid2Col({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (

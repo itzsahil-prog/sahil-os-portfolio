@@ -1,10 +1,4 @@
-
-
-
-
-
 import type { Transition, Variants } from 'motion/react';
-
 
 export const cyberpunkSpring: Transition = {
   type: "spring",
@@ -26,14 +20,12 @@ export const cyberpunkSpringGentle: Transition = {
   mass: 1,
 };
 
-
 export const cyberpunkTransitions = {
   fast: { duration: 0.2, ease: [0.4, 0, 0.2, 1] as [number, number, number, number] },
   normal: { duration: 0.3, ease: [0.4, 0, 0.2, 1] as [number, number, number, number] },
   slow: { duration: 0.5, ease: [0.4, 0, 0.2, 1] as [number, number, number, number] },
   bounce: { duration: 0.6, ease: [0.68, -0.55, 0.265, 1.55] as [number, number, number, number] },
 };
-
 
 export const fadeIn: Variants = {
   hidden: { opacity: 0 },
@@ -79,7 +71,6 @@ export const fadeInRight: Variants = {
   },
 };
 
-
 export const scaleIn: Variants = {
   hidden: { opacity: 0, scale: 0.8 },
   visible: {
@@ -97,7 +88,6 @@ export const scaleInBounce: Variants = {
     transition: cyberpunkSpringBouncy,
   },
 };
-
 
 export const glitchAnimation: Variants = {
   hidden: { opacity: 0, x: -20, skewX: -5 },
@@ -123,7 +113,6 @@ export const glitchHover: Variants = {
     },
   },
 };
-
 
 export const neonPulse: Variants = {
   initial: { 
@@ -158,7 +147,6 @@ export const neonGlow: Variants = {
     },
   },
 };
-
 
 export const slideInFromLeft: Variants = {
   hidden: { x: "-100%", opacity: 0 },
@@ -202,7 +190,6 @@ export const slideInFromBottom: Variants = {
   },
 };
 
-
 export const staggerContainer: Variants = {
   hidden: { opacity: 0 },
   visible: {
@@ -223,7 +210,6 @@ export const staggerItem: Variants = {
   },
 };
 
-
 export const tilt3D: Variants = {
   initial: { 
     rotateX: 0, 
@@ -237,7 +223,6 @@ export const tilt3D: Variants = {
   }),
 };
 
-
 export const floatAnimation: Variants = {
   initial: { y: 0 },
   animate: {
@@ -249,7 +234,6 @@ export const floatAnimation: Variants = {
     },
   },
 };
-
 
 export const rotateAnimation: Variants = {
   initial: { rotate: 0 },
@@ -263,7 +247,6 @@ export const rotateAnimation: Variants = {
   },
 };
 
-
 export function getAnimation(
   animation: Variants,
   prefersReducedMotion: boolean
@@ -276,7 +259,6 @@ export function getAnimation(
   }
   return animation;
 }
-
 
 export function getSpring(
   prefersReducedMotion: boolean

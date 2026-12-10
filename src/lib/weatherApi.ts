@@ -1,8 +1,3 @@
-
-
-
-
-
 export interface WeatherData {
   location: string;
   temperature: number;
@@ -26,7 +21,6 @@ export interface ForecastDay {
   icon: string;
 }
 
-
 const MOCK_WEATHER: WeatherData = {
   location: 'Ambala, Haryana',
   temperature: 28,
@@ -49,9 +43,6 @@ const MOCK_FORECAST: ForecastDay[] = [
   { day: 'Thu', high: 29, low: 21, condition: 'Partly Cloudy', icon: 'partly-cloudy' },
   { day: 'Fri', high: 31, low: 23, condition: 'Sunny', icon: 'sunny' },
 ];
-
-
-
 
 const mapWeatherIcon = (iconCode: string): string => {
   const iconMap: Record<string, string> = {
@@ -77,9 +68,6 @@ const mapWeatherIcon = (iconCode: string): string => {
   
   return iconMap[iconCode] || 'partly-cloudy';
 };
-
-
-
 
 export async function fetchCurrentWeather(): Promise<WeatherData> {
   const apiKey = import.meta.env.VITE_OPENWEATHER_API_KEY;
@@ -124,9 +112,6 @@ export async function fetchCurrentWeather(): Promise<WeatherData> {
     return MOCK_WEATHER;
   }
 }
-
-
-
 
 export async function fetchForecast(): Promise<ForecastDay[]> {
   const apiKey = import.meta.env.VITE_OPENWEATHER_API_KEY;
@@ -183,9 +168,6 @@ export async function fetchForecast(): Promise<ForecastDay[]> {
   }
 }
 
-
-
-
 export async function fetchWeatherData(): Promise<{
   current: WeatherData;
   forecast: ForecastDay[];
@@ -197,9 +179,6 @@ export async function fetchWeatherData(): Promise<{
 
   return { current, forecast };
 }
-
-
-
 
 export function isWeatherApiConfigured(): boolean {
   const apiKey = import.meta.env.VITE_OPENWEATHER_API_KEY;

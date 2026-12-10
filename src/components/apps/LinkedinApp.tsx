@@ -41,4 +41,3 @@ export function LinkedinApp() {
     </div>
   );
 }
-

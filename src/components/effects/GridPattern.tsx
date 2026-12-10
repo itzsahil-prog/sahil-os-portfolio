@@ -15,7 +15,6 @@ export function GridPattern({
 }: GridPatternProps) {
   return (
     <div className={`absolute inset-0 overflow-hidden pointer-events-none ${className}`}>
-      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -37,8 +36,6 @@ export function GridPattern({
           ease: "linear",
         }}
       />
-      
-      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -57,8 +54,6 @@ export function GridPattern({
           ease: "easeInOut",
         }}
       />
-      
-      {}
       <div 
         className="absolute inset-0"
         style={{

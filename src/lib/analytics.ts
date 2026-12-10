@@ -1,18 +1,9 @@
-
-
-
-
-
-
 declare global {
   interface Window {
     dataLayer: any[];
     gtag: (...args: any[]) => void;
   }
 }
-
-
-
 
 export const initAnalytics = () => {
   
@@ -51,9 +42,6 @@ export const initAnalytics = () => {
   }
 };
 
-
-
-
 export const trackPageView = (page: string) => {
   if (typeof window === 'undefined' || !window.gtag) return;
 
@@ -68,9 +56,6 @@ export const trackPageView = (page: string) => {
     console.error('📊 Page view tracking failed:', error);
   }
 };
-
-
-
 
 export const trackEvent = (
   action: string,
@@ -92,22 +77,13 @@ export const trackEvent = (
   }
 };
 
-
-
-
 export const trackAppLaunch = (appName: string) => {
   trackEvent('app_launch', 'engagement', appName);
 };
 
-
-
-
 export const trackModeSwitch = (mode: 'landing' | 'desktop') => {
   trackEvent('mode_switch', 'engagement', mode);
 };
-
-
-
 
 export const trackContactSubmit = (success: boolean) => {
   trackEvent(
@@ -118,51 +94,30 @@ export const trackContactSubmit = (success: boolean) => {
   );
 };
 
-
-
-
 export const trackResumeDownload = () => {
   trackEvent('download', 'conversion', 'resume', 1);
 };
-
-
-
 
 export const trackProjectView = (projectName: string) => {
   trackEvent('view_project', 'engagement', projectName);
 };
 
-
-
-
 export const trackSocialClick = (platform: string) => {
   trackEvent('social_click', 'engagement', platform);
 };
-
-
-
 
 export const trackOSLogin = () => {
   trackEvent('os_login', 'engagement', 'desktop_mode');
 };
 
-
-
-
 export const trackTimeSpent = (seconds: number) => {
   trackEvent('time_on_site', 'engagement', 'duration', seconds);
 };
-
-
-
 
 export const trackError = (error: Error | string, location: string) => {
   const errorMessage = error instanceof Error ? error.message : error;
   trackEvent('error', 'technical', `${location}: ${errorMessage}`);
 };
-
-
-
 
 export const trackPerformance = (metric: string, value: number) => {
   if (typeof window === 'undefined' || !window.gtag) return;
@@ -177,9 +132,6 @@ export const trackPerformance = (metric: string, value: number) => {
     console.error('📊 Performance tracking failed:', error);
   }
 };
-
-
-
 
 export const trackWebVitals = () => {
   if (typeof window === 'undefined') return;
@@ -202,9 +154,6 @@ export const trackWebVitals = () => {
   }
 };
 
-
-
-
 export const setUserProperties = (properties: Record<string, any>) => {
   if (typeof window === 'undefined' || !window.gtag) return;
 
@@ -214,7 +163,6 @@ export const setUserProperties = (properties: Record<string, any>) => {
     console.error('📊 User properties failed:', error);
   }
 };
-
 
 export const analytics = {
   init: initAnalytics,

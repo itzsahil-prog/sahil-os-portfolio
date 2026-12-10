@@ -1,8 +1,3 @@
-
-
-
-
-
 import { CyberCard, CyberCardHover, CyberCard3D } from '../components/ui/CyberCard';
 import { CyberH1, CyberH2, CyberH3, CyberH4, CyberText, TypewriterText, GlitchText } from '../components/ui/CyberText';
 import { CyberButton, CyberIconButton, CyberButtonLoading } from '../components/ui/CyberButton';
@@ -18,12 +13,10 @@ export function Phase1ComponentTest() {
 
   return (
     <div className="min-h-screen bg-cyber-black text-white relative">
-      {}
       <CyberGrid />
       
       <div className="relative z-10 py-20">
         <CyberContainer>
-          {}
           <section className="mb-20">
             <CyberH1 glow="lime" glowStrong className="mb-8">
               SAHIL OS Design System

@@ -105,7 +105,6 @@ export function CyberNavPill() {
 
   return (
     <>
-      {}
       <motion.button
         className="fixed bottom-6 right-6 z-50 cyber-glass rounded-full p-4 md:hidden border border-cyber-lime/30"
         onClick={() => setShowAll(!showAll)}
@@ -118,8 +117,6 @@ export function CyberNavPill() {
           <Terminal className="w-6 h-6 text-cyber-lime" />
         </motion.div>
       </motion.button>
-
-      {}
       <motion.div
         className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 cyber-glass rounded-full px-3 py-2 md:px-4 md:py-3 border border-cyber-lime/20 shadow-[0_0_20px_rgba(57,255,20,0.1)]"
         initial={{ y: 100, opacity: 0 }}
@@ -166,8 +163,6 @@ export function CyberNavPill() {
                     `}
                   />
                 </div>
-
-                {}
                 {isOpen && (
                   <motion.div
                     className={`absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${
@@ -178,8 +173,6 @@ export function CyberNavPill() {
                     transition={{ type: "spring", stiffness: 500, damping: 25 }}
                   />
                 )}
-
-                {}
                 {hoveredApp === app.id && (
                   <motion.div
                     className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1.5 cyber-glass rounded-lg border border-cyber-lime/30"
@@ -196,8 +189,6 @@ export function CyberNavPill() {
               </motion.button>
             );
           })}
-
-          {}
           {allApps.length > 8 && (
             <motion.button
               className="hidden md:block p-2 md:p-3 rounded-full bg-cyber-lime/10 hover:bg-cyber-lime/20 transition-colors ml-1"

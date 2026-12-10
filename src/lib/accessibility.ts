@@ -1,12 +1,4 @@
-
-
-
-
-
 import { useState, useEffect } from 'react';
-
-
-
 
 export function usePrefersReducedMotion(): boolean {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -33,9 +25,6 @@ export function usePrefersReducedMotion(): boolean {
 
   return prefersReducedMotion;
 }
-
-
-
 
 export function usePrefersColorScheme(): 'dark' | 'light' | 'no-preference' {
   const [colorScheme, setColorScheme] = useState<'dark' | 'light' | 'no-preference'>('dark');
@@ -69,9 +58,6 @@ export function usePrefersColorScheme(): 'dark' | 'light' | 'no-preference' {
   return colorScheme;
 }
 
-
-
-
 export function usePrefersHighContrast(): boolean {
   const [prefersHighContrast, setPrefersHighContrast] = useState(false);
 
@@ -92,9 +78,6 @@ export function usePrefersHighContrast(): boolean {
   return prefersHighContrast;
 }
 
-
-
-
 export function getKeyboardShortcutLabel(key: string, modifiers?: string[]): string {
   const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPod|iPad/.test(navigator.platform);
   const mod = isMac ? '⌘' : 'Ctrl';
@@ -112,9 +95,6 @@ export function getKeyboardShortcutLabel(key: string, modifiers?: string[]): str
   return key.toUpperCase();
 }
 
-
-
-
 export function announceToScreenReader(message: string, priority: 'polite' | 'assertive' = 'polite') {
   const announcement = document.createElement('div');
   announcement.setAttribute('role', 'status');
@@ -129,9 +109,6 @@ export function announceToScreenReader(message: string, priority: 'polite' | 'as
     document.body.removeChild(announcement);
   }, 1000);
 }
-
-
-
 
 export function checkColorContrast(foreground: string, background: string): boolean {
   const getLuminance = (color: string): number => {
@@ -158,9 +135,6 @@ export function checkColorContrast(foreground: string, background: string): bool
   
   return contrast >= 4.5; 
 }
-
-
-
 
 export function createFocusTrap(element: HTMLElement) {
   const focusableElements = element.querySelectorAll<HTMLElement>(
@@ -193,9 +167,6 @@ export function createFocusTrap(element: HTMLElement) {
     element.removeEventListener('keydown', handleKeyDown);
   };
 }
-
-
-
 
 export const srOnlyStyles = {
   position: 'absolute' as const,

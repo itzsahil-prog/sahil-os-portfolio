@@ -90,7 +90,6 @@ export function CommandPalette({ isOpen, onClose, commands }: CommandPaletteProp
           onClick={(e) => e.stopPropagation()}
           className="w-full max-w-2xl glass-morphism-strong rounded-2xl border border-white/20 shadow-2xl overflow-hidden"
         >
-          {}
           <div className="flex items-center gap-3 p-4 border-b border-white/10">
             <Search className="w-5 h-5 text-white/40" />
             <input
@@ -109,8 +108,6 @@ export function CommandPalette({ isOpen, onClose, commands }: CommandPaletteProp
               <span>K</span>
             </div>
           </div>
-
-          {}
           <div className="max-h-96 overflow-y-auto">
             {filteredCommands.length === 0 ? (
               <div className="p-8 text-center text-white/40">
@@ -156,8 +153,6 @@ export function CommandPalette({ isOpen, onClose, commands }: CommandPaletteProp
               })
             )}
           </div>
-
-          {}
           <div className="p-3 border-t border-white/10 flex items-center justify-between text-white/40 text-xs">
             <div className="flex gap-4">
               <span>↑↓ Navigate</span>

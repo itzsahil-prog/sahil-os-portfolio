@@ -1,8 +1,3 @@
-
-
-
-
-
 import { motion, type HTMLMotionProps } from 'motion/react';
 import { type ReactNode } from 'react';
 import { cyberpunkSpring } from '../../lib/cyberpunk-animations';
@@ -60,9 +55,6 @@ export function CyberCard({
   );
 }
 
-
-
-
 interface CyberCardHoverProps extends CyberCardProps {
   hoverScale?: number;
   hoverGlow?: boolean;
@@ -91,9 +83,6 @@ export function CyberCardHover({
     </CyberCard>
   );
 }
-
-
-
 
 interface CyberCard3DProps extends CyberCardProps {
   tiltIntensity?: number;

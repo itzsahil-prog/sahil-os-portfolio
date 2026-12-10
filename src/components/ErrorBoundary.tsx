@@ -1,8 +1,3 @@
-
-
-
-
-
 import { Component, ReactNode } from 'react';
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
 import { CyberButton } from './ui/CyberButton';
@@ -88,14 +83,11 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-gray-900 via-red-900/20 to-gray-900">
           <CyberCard className="max-w-2xl w-full p-8">
             <div className="text-center space-y-6">
-              {}
               <div className="flex justify-center">
                 <div className="w-20 h-20 rounded-full bg-red-500/20 flex items-center justify-center">
                   <AlertTriangle className="w-10 h-10 text-red-400" />
                 </div>
               </div>
-
-              {}
               <div>
                 <h1 className="text-3xl font-bold text-white mb-2">
                   Oops! Something went wrong

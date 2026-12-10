@@ -21,15 +21,12 @@ export function CursorGlow() {
 
   return (
     <>
-      {}
       <motion.div
         className="pointer-events-none fixed inset-0 z-[10000]"
         style={{
           background: `radial-gradient(600px at ${cursorXSpring}px ${cursorYSpring}px, rgba(255,255,255,0.03), transparent 40%)`,
         }}
       />
-      
-      {}
       <motion.div
         className="pointer-events-none fixed w-96 h-96 rounded-full blur-3xl opacity-20 z-[10000]"
         style={{

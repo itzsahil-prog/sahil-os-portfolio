@@ -1,8 +1,3 @@
-
-
-
-
-
 import { motion, AnimatePresence } from 'motion/react';
 import { X, CheckCircle, AlertCircle, Info, AlertTriangle } from 'lucide-react';
 import { create } from 'zustand';
@@ -47,7 +42,6 @@ export const useToastStore = create<ToastState>((set) => ({
   },
 }));
 
-
 export const toast = {
   success: (message: string, duration?: number) => {
     useToastStore.getState().addToast({ type: 'success', message, duration });
@@ -62,7 +56,6 @@ export const toast = {
     useToastStore.getState().addToast({ type: 'warning', message, duration });
   },
 };
-
 
 export const showToast = (message: string, type: ToastType = 'info', duration?: number) => {
   useToastStore.getState().addToast({ type, message, duration });
@@ -127,7 +120,6 @@ export function ToastContainer() {
     </div>
   );
 }
-
 
 export const Toast = ToastContainer;
 export default ToastContainer;

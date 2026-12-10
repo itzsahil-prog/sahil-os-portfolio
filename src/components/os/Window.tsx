@@ -112,7 +112,6 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
           : "cyber-glass border-cyber-lime/10 shadow-[0_0_20px_rgba(0,0,0,0.5)] opacity-95"
       )}
     >
-      {}
       <div 
         className={cn(
           "window-header h-12 flex items-center px-4 select-none relative border-b transition-smooth bg-cyber-charcoal",
@@ -123,7 +122,6 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
         onPointerDown={(e) => dragControls.start(e)}
         onDoubleClick={() => maximizeWindow(window.id)}
       >
-        {}
         <div className="flex items-center gap-2 absolute left-4">
           <button 
             onClick={(e) => { e.stopPropagation(); closeWindow(window.id); }}
@@ -144,13 +142,9 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
             <Square className="w-2 h-2 text-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
           </button>
         </div>
-
-        {}
         <div className="flex-1 flex justify-center pointer-events-none">
           <span className="text-cyber-lime text-sm font-cyber-heading font-semibold tracking-tight">{window.title}</span>
         </div>
-
-        {}
         <div className="absolute right-4 flex items-center">
           <button
             onClick={(e) => { e.stopPropagation(); minimizeWindow(window.id); }}
@@ -162,10 +156,7 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
           </button>
         </div>
       </div>
-
-      {}
       <div className="flex-1 overflow-hidden relative bg-black/50">
-        {}
         <div className="absolute inset-0 opacity-5 pointer-events-none" style={{
           background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(57,255,20,0.03) 2px, rgba(57,255,20,0.03) 4px)'
         }} />
@@ -176,5 +167,3 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
     </motion.div>
   );
 }
-
-

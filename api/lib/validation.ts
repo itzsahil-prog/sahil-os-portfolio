@@ -1,6 +1,3 @@
-
-
-
 interface Message {
   role: 'user' | 'assistant' | 'system';
   content: string;
@@ -16,7 +13,6 @@ interface ValidationResult {
   error?: string;
   data?: ChatRequest;
 }
-
 
 export function validateChatRequest(body: any): ValidationResult {
   
@@ -119,7 +115,6 @@ export function validateChatRequest(body: any): ValidationResult {
   };
 }
 
-
 export function sanitizeInput(input: string): string {
   return input
     .trim()
@@ -129,12 +124,10 @@ export function sanitizeInput(input: string): string {
     .slice(0, 2000); 
 }
 
-
 export function isValidEmail(email: string): boolean {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email) && email.length <= 100;
 }
-
 
 export function isValidPhone(phone: string): boolean {
   const phoneRegex = /^\+?[1-9]\d{1,14}$/; 

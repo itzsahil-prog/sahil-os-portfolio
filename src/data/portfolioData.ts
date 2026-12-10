@@ -1,6 +1,3 @@
-
-
-
 export const portfolioData = {
   profile: {
     name: "Sahil Goyal",
@@ -161,7 +158,6 @@ export const portfolioData = {
     "Live Coding Instructor",
   ],
 };
-
 
 export const getFeaturedProjects = () => 
   portfolioData.projects.filter(p => p.featured);

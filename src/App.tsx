@@ -16,7 +16,6 @@ export default function App() {
   
   const [mode, setMode] = useState<AppMode>('landing');
 
-
   useEffect(() => {
     
     document.body.className = theme;
@@ -79,6 +78,3 @@ export default function App() {
     </ErrorBoundary>
   );
 }
-
-
-

@@ -1,6 +1,3 @@
-
-
-
 export const PORTFOLIO_CONTEXT = `
 You are an AI assistant for Sahil Goyal's portfolio. Answer questions about Sahil professionally and helpfully.
 
@@ -134,7 +131,6 @@ RESPONSE GUIDELINES:
 - Never claim expertise Sahil doesn't have
 - Redirect to appropriate apps: "Check the About Me app for details!"
 `;
-
 
 export const PORTFOLIO_DATA = {
   profile: {

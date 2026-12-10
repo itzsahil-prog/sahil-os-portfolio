@@ -1,8 +1,3 @@
-
-
-
-
-
 export function debounce<T extends (...args: any[]) => any>(
   func: T,
   wait: number
@@ -20,7 +15,6 @@ export function debounce<T extends (...args: any[]) => any>(
   };
 }
 
-
 export function throttle<T extends (...args: any[]) => any>(
   func: T,
   limit: number
@@ -36,7 +30,6 @@ export function throttle<T extends (...args: any[]) => any>(
   };
 }
 
-
 export function rafThrottle<T extends (...args: any[]) => any>(
   func: T
 ): (...args: Parameters<T>) => void {
@@ -51,7 +44,6 @@ export function rafThrottle<T extends (...args: any[]) => any>(
     });
   };
 }
-
 
 export function lazyLoadImage(
   img: HTMLImageElement,
@@ -76,7 +68,6 @@ export function lazyLoadImage(
   }
 }
 
-
 export function preloadAssets(urls: string[]): Promise<void[]> {
   return Promise.all(
     urls.map((url) => {
@@ -96,7 +87,6 @@ export function preloadAssets(urls: string[]): Promise<void[]> {
   );
 }
 
-
 export function measurePerformance(name: string, fn: () => void): number {
   const start = performance.now();
   fn();
@@ -107,12 +97,10 @@ export function measurePerformance(name: string, fn: () => void): number {
   return duration;
 }
 
-
 export function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined') return false;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
-
 
 export function getDeviceCapabilities() {
   if (typeof window === 'undefined') {
@@ -145,7 +133,6 @@ export function getDeviceCapabilities() {
   };
 }
 
-
 export function chunkArray<T>(array: T[], size: number): T[][] {
   const chunks: T[][] = [];
   for (let i = 0; i < array.length; i += size) {
@@ -153,7 +140,6 @@ export function chunkArray<T>(array: T[], size: number): T[][] {
   }
   return chunks;
 }
-
 
 export function getVisibleItems<T>(
   items: T[],
@@ -174,7 +160,6 @@ export function getVisibleItems<T>(
     visibleItems: items.slice(startIndex, endIndex + 1),
   };
 }
-
 
 class CacheManager<T> {
   private cache = new Map<string, { value: T; timestamp: number }>();
@@ -213,7 +198,6 @@ class CacheManager<T> {
 }
 
 export const cache = new CacheManager();
-
 
 export class FPSMonitor {
   private frames: number[] = [];

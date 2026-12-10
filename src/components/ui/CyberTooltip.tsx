@@ -1,8 +1,3 @@
-
-
-
-
-
 import { motion, AnimatePresence } from 'motion/react';
 import { type ReactNode, useState, useRef, useEffect } from 'react';
 import { fadeInUp } from '../../lib/cyberpunk-animations';
@@ -115,8 +110,6 @@ export function CyberTooltip({
               >
                 {content}
               </div>
-              
-              {}
               <div
                 className={`
                   absolute
@@ -132,9 +125,6 @@ export function CyberTooltip({
     </div>
   );
 }
-
-
-
 
 interface CyberInlineTooltipProps {
   content: string | ReactNode;

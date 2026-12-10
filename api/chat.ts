@@ -3,7 +3,6 @@ import { generateAIResponse } from './lib/gemini';
 import { validateChatRequest } from './lib/validation';
 import { checkRateLimit } from './lib/rateLimit';
 
-
 export default async function handler(
   req: VercelRequest,
   res: VercelResponse

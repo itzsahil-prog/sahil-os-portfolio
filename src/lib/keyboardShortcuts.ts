@@ -1,8 +1,3 @@
-
-
-
-
-
 import { useEffect } from 'react';
 
 export interface KeyboardShortcut {
@@ -98,11 +93,7 @@ class KeyboardShortcutManager {
   }
 }
 
-
 export const keyboardManager = new KeyboardShortcutManager();
-
-
-
 
 export function useKeyboardShortcut(
   key: string,
@@ -138,9 +129,6 @@ export function useKeyboardShortcut(
     };
   }, [key, action, options.ctrl, options.shift, options.alt, options.meta, options.enabled]);
 }
-
-
-
 
 export function useKeyboardShortcuts(
   shortcuts: Array<{
@@ -180,9 +168,6 @@ export function useKeyboardShortcuts(
     };
   }, [shortcuts]);
 }
-
-
-
 
 export const SHORTCUTS = {
   
@@ -271,9 +256,6 @@ export const SHORTCUTS = {
   },
 };
 
-
-
-
 export function formatShortcut(shortcut: {
   key: string;
   ctrl?: boolean;
@@ -299,9 +281,6 @@ export function formatShortcut(shortcut: {
   
   return parts.join(isMac ? '' : '+');
 }
-
-
-
 
 export function isMac(): boolean {
   return typeof navigator !== 'undefined' && /Mac/.test(navigator.platform);

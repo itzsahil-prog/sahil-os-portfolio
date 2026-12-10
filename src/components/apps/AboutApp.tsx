@@ -13,7 +13,6 @@ export function AboutApp() {
 
   return (
     <div className="h-full w-full overflow-y-auto relative text-white">
-      {}
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url('${bgImg}')` }}
@@ -22,8 +21,6 @@ export function AboutApp() {
       </div>
 
       <div className="max-w-5xl mx-auto p-4 md:p-8 relative z-10">
-        
-        {}
         <div className="flex items-center justify-between mb-8 md:mb-12">
           <motion.button
             initial={{ opacity: 0, x: -20 }}
@@ -45,7 +42,6 @@ export function AboutApp() {
         </div>
 
         <div className="space-y-8">
-          {}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -97,7 +93,6 @@ export function AboutApp() {
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-            {}
             <motion.div 
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -122,8 +117,6 @@ export function AboutApp() {
                 ))}
               </div>
             </motion.div>
-
-            {}
             <motion.div 
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -157,8 +150,6 @@ export function AboutApp() {
               </div>
             </motion.div>
           </div>
-
-          {}
           {certifications && certifications.length > 0 && (
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
@@ -195,4 +186,3 @@ export function AboutApp() {
     </div>
   );
 }
-

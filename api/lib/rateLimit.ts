@@ -1,6 +1,3 @@
-
-
-
 interface RateLimitEntry {
   count: number;
   resetTime: number;
@@ -11,12 +8,10 @@ interface RateLimitResult {
   retryAfter?: number;
 }
 
-
 const rateLimitStore = new Map<string, RateLimitEntry>();
 
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; 
 const RATE_LIMIT_MAX_REQUESTS = 10; 
-
 
 export function checkRateLimit(clientId: string): RateLimitResult {
   const now = Date.now();
@@ -59,7 +54,6 @@ export function checkRateLimit(clientId: string): RateLimitResult {
   return { allowed: true };
 }
 
-
 function cleanupExpiredEntries(now: number) {
   const expiredKeys: string[] = [];
 
@@ -72,11 +66,9 @@ function cleanupExpiredEntries(now: number) {
   expiredKeys.forEach((key) => rateLimitStore.delete(key));
 }
 
-
 export function resetRateLimit(clientId: string) {
   rateLimitStore.delete(clientId);
 }
-
 
 export function getRateLimitStatus(clientId: string): {
   requests: number;

@@ -1,8 +1,3 @@
-
-
-
-
-
 import { motion } from 'motion/react';
 import { usePortfolioStore } from '../../store/portfolioStore';
 import { CyberCard } from '../ui/CyberCard';
@@ -48,7 +43,6 @@ export function SkillsSection() {
   return (
     <section id="skills" className="relative min-h-screen py-20 px-4">
       <div className="max-w-7xl mx-auto">
-        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -63,8 +57,6 @@ export function SkillsSection() {
             Comprehensive skill set across full-stack development, cloud technologies, and data analytics
           </CyberText>
         </motion.div>
-
-        {}
         <motion.div
           variants={prefersReducedMotion ? undefined : staggerContainer}
           initial="hidden"
@@ -87,7 +79,6 @@ export function SkillsSection() {
                   className="p-6 h-full border-t-4"
                   style={{ borderTopColor: `var(--cyber-${color})` }}
                 >
-                  {}
                   <div className="flex items-center gap-3 mb-4">
                     <Icon 
                       className={`text-cyber-${color}`}
@@ -98,8 +89,6 @@ export function SkillsSection() {
                       {category.title}
                     </h3>
                   </div>
-
-                  {}
                   <div className="space-y-2">
                     {skillsList.map((skill, skillIndex) => (
                       <CyberTooltip
@@ -130,8 +119,6 @@ export function SkillsSection() {
                       </CyberTooltip>
                     ))}
                   </div>
-
-                  {}
                   <div className="mt-4 pt-4 border-t border-cyber-gray">
                     <span className="font-cyber-mono text-xs text-gray-500">
                       {skillsList.length} skills in this category
@@ -142,8 +129,6 @@ export function SkillsSection() {
             );
           })}
         </motion.div>
-
-        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}

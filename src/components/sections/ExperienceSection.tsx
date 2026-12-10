@@ -1,8 +1,3 @@
-
-
-
-
-
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { usePortfolioStore } from '../../store/portfolioStore';
@@ -21,7 +16,6 @@ export function ExperienceSection() {
   return (
     <section id="experience" className="relative min-h-screen py-20 px-4">
       <div className="max-w-6xl mx-auto">
-        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
@@ -41,8 +35,6 @@ export function ExperienceSection() {
             </CyberBadge>
           </div>
         </motion.div>
-
-        {}
         <motion.div
           variants={prefersReducedMotion ? undefined : staggerContainer}
           initial="hidden"
@@ -50,7 +42,6 @@ export function ExperienceSection() {
           viewport={{ once: true }}
           className="relative space-y-6"
         >
-          {}
           <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyber-lime via-cyber-blue to-cyber-magenta" />
 
           {experience.map((exp, index) => {
@@ -63,13 +54,8 @@ export function ExperienceSection() {
                 variants={prefersReducedMotion ? undefined : staggerItem}
                 className={`relative flex ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'} items-start gap-8`}
               >
-                {}
                 <div className="absolute left-8 md:left-1/2 w-4 h-4 -ml-2 rounded-full bg-cyber-lime border-4 border-cyber-dark shadow-[var(--glow-lime)] z-10" />
-
-                {}
                 <div className="hidden md:block w-1/2" />
-
-                {}
                 <CyberCard
                   variant={isExpanded ? "neon" : "default"}
                   glow={isExpanded}
@@ -78,7 +64,6 @@ export function ExperienceSection() {
                   }`}
                   onClick={() => setExpandedIndex(isExpanded ? null : index)}
                 >
-                  {}
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-start gap-3 flex-1">
                       <Briefcase 
@@ -101,8 +86,6 @@ export function ExperienceSection() {
                       size={20}
                     />
                   </div>
-
-                  {}
                   <div className="flex flex-wrap gap-4 mb-4">
                     <div className="flex items-center gap-2 text-sm text-gray-400">
                       <Calendar size={14} />
@@ -113,8 +96,6 @@ export function ExperienceSection() {
                       <span className="font-cyber-mono">Remote</span>
                     </div>
                   </div>
-
-                  {}
                   <motion.div
                     initial={false}
                     animate={{
@@ -133,8 +114,6 @@ export function ExperienceSection() {
                       </CyberText>
                     </div>
                   </motion.div>
-
-                  {}
                   {!isExpanded && (
                     <div className="mt-3 text-xs text-cyber-lime font-cyber-mono">
                       Click to expand ↓
@@ -145,8 +124,6 @@ export function ExperienceSection() {
             );
           })}
         </motion.div>
-
-        {}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}

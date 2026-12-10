@@ -1,8 +1,3 @@
-
-
-
-
-
 import { motion } from 'motion/react';
 
 interface LoadingSkeletonProps {
@@ -54,7 +49,6 @@ export function LoadingSkeleton({
             height: height,
           }}
         >
-          {}
           <motion.div
             className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-700/50 to-transparent"
             animate={{
@@ -71,10 +65,6 @@ export function LoadingSkeleton({
     </>
   );
 }
-
-
-
-
 
 export function CardSkeleton() {
   return (
@@ -121,13 +111,11 @@ export function ListSkeleton({ count = 5 }: { count?: number }) {
 export function TableSkeleton({ rows = 5, cols = 4 }: { rows?: number; cols?: number }) {
   return (
     <div className="space-y-2">
-      {}
       <div className="grid gap-4 p-4 bg-gray-900 rounded-lg border border-gray-800" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
         {Array.from({ length: cols }).map((_, i) => (
           <LoadingSkeleton key={i} variant="text" width="80%" />
         ))}
       </div>
-      {}
       {Array.from({ length: rows }).map((_, rowIndex) => (
         <div key={rowIndex} className="grid gap-4 p-4 bg-gray-900 rounded-lg border border-gray-800" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
           {Array.from({ length: cols }).map((_, colIndex) => (

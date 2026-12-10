@@ -15,7 +15,6 @@ export function IsometricGrid({
 }: IsometricGridProps) {
   return (
     <div className={`absolute inset-0 overflow-hidden pointer-events-none ${className}`}>
-      {}
       <motion.div
         className="absolute inset-0"
         style={{
@@ -24,7 +23,6 @@ export function IsometricGrid({
           opacity,
         }}
       >
-        {}
         <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <pattern
@@ -48,8 +46,6 @@ export function IsometricGrid({
           </defs>
           <rect width="100%" height="100%" fill="url(#isometric-grid-h)" />
         </svg>
-
-        {}
         <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <pattern
@@ -73,8 +69,6 @@ export function IsometricGrid({
           </defs>
           <rect width="100%" height="100%" fill="url(#isometric-grid-v)" />
         </svg>
-
-        {}
         <motion.div
           className="absolute inset-0"
           style={{
@@ -91,8 +85,6 @@ export function IsometricGrid({
           }}
         />
       </motion.div>
-
-      {}
       <div
         className="absolute inset-0"
         style={{

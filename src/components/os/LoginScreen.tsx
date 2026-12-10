@@ -83,7 +83,6 @@ export function LoginScreen() {
 
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-center z-[9998] text-white backdrop-blur-md bg-black/35 overflow-hidden">
-      {}
       <motion.div
         className="absolute w-[500px] h-[500px] rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 blur-3xl"
         animate={{
@@ -131,21 +130,17 @@ export function LoginScreen() {
         }}
         className="flex flex-col items-center relative z-10"
       >
-        {}
         <motion.div
           className="w-28 h-28 mb-6 rounded-full glass-morphism-strong backdrop-blur-2xl border-2 border-white/30 flex items-center justify-center shadow-2xl relative overflow-hidden"
           whileHover={{ scale: 1.1, rotate: 5 }}
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
           style={{ transformStyle: "preserve-3d" }}
         >
-          {}
           <motion.div
             className="absolute inset-0 bg-gradient-to-tr from-blue-500/20 via-purple-500/20 to-pink-500/20"
             animate={{ rotate: 360 }}
             transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
           />
-          
-          {}
           <motion.div
             className="absolute inset-0"
             initial={{ opacity: 0 }}
@@ -158,8 +153,6 @@ export function LoginScreen() {
           
           <User className="w-14 h-14 text-white/90 relative z-10" style={{ transform: "translateZ(20px)" }} />
         </motion.div>
-
-        {}
         <motion.h2 
           className="text-2xl font-semibold mb-8 drop-shadow-lg tracking-wide"
           style={{ transform: "translateZ(30px)" }}
@@ -209,8 +202,6 @@ export function LoginScreen() {
               whileFocus={{ scale: 1.02 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             />
-            
-            {}
             {isFocused && (
               <motion.div
                 className="absolute inset-0 rounded-full border-2 border-blue-400/50"

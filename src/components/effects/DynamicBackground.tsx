@@ -85,7 +85,6 @@ export function DynamicBackground({
 
   return (
     <div className={`absolute inset-0 overflow-hidden bg-gradient-to-br from-gray-900 via-black to-gray-900 ${className}`}>
-      {}
       <motion.div
         className="absolute inset-0 bg-gradient-to-br from-indigo-950/50 via-purple-950/30 to-pink-950/50"
         animate={{
@@ -97,8 +96,6 @@ export function DynamicBackground({
           ease: "easeInOut",
         }}
       />
-
-      {}
       <AnimatePresence mode="wait">
         <motion.div
           key={type === 'hybrid' ? `${currentType}-${currentScheme}` : type}
@@ -111,20 +108,10 @@ export function DynamicBackground({
           {renderBackground()}
         </motion.div>
       </AnimatePresence>
-
-      {}
       {enableGrid && <GridPattern size={60} opacity={0.15} />}
-
-      {}
       {enableNoise && <NoiseGradient opacity={0.04} />}
-
-      {}
       <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/0 to-black/30 pointer-events-none" />
-      
-      {}
       <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/40 via-black/10 to-transparent pointer-events-none" />
-      
-      {}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/40 via-black/10 to-transparent pointer-events-none" />
     </div>
   );

@@ -1,15 +1,7 @@
-
-
-
-
-
 export interface Message {
   role: 'user' | 'assistant' | 'system';
   content: string;
 }
-
-
-
 
 export async function getAIResponse(
   userMessage: string,
@@ -48,9 +40,6 @@ export async function getAIResponse(
     return getFallbackResponse(userMessage);
   }
 }
-
-
-
 
 function getFallbackResponse(userMessage: string): string {
   const lowerMessage = userMessage.toLowerCase();
@@ -99,9 +88,6 @@ function getFallbackResponse(userMessage: string): string {
   return "I'm Sahil's AI assistant! Ask me about his technical skills, work experience, projects, or education. I can also help you explore the portfolio features. What interests you?";
 }
 
-
-
-
 export function getSuggestedQuestions(): string[] {
   return [
     "What are Sahil's main technical skills?",
@@ -114,9 +100,6 @@ export function getSuggestedQuestions(): string[] {
     "Does Sahil have AI/ML experience?",
   ];
 }
-
-
-
 
 export function isAIConfigured(): boolean {
   return true; 
