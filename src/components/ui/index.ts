@@ -1,4 +1,5 @@
 export { CyberButton, CyberIconButton, CyberButtonLoading } from './CyberButton';
+export { GlitchButton, GlitchIconButton, GlitchButtonLoading } from './GlitchButton';
 export { CyberCard, CyberCardHover, CyberCard3D } from './CyberCard';
 export { CyberInput, CyberTextarea, CyberSelect } from './CyberInput';
 export {
