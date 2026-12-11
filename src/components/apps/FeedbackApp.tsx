@@ -6,6 +6,7 @@ import { collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, d
 import { retryWithBackoff } from '../../lib/retry';
 import { useOnlineStatus } from '../../hooks/useOnlineStatus';
 import { withTimeout } from '../../lib/firebase-utils';
+import { sanitizeText } from '../../lib/sanitize';
 
 interface Feedback {
   id: string;
@@ -148,8 +149,8 @@ export function FeedbackApp() {
         async () => {
           await withTimeout(
             addDoc(collection(db, 'feedbacks'), {
-              name: userName,
-              content: newFeedback.trim(),
+              name: sanitizeText(userName),
+              content: sanitizeText(newFeedback.trim()),
               createdAt: serverTimestamp()
             }),
             10000
@@ -275,7 +276,7 @@ export function FeedbackApp() {
                   </button>
                 </div>
               </div>
-              <p className="text-gray-600 text-sm whitespace-pre-wrap">{fb.content}</p>
+              <p className="text-gray-600 text-sm whitespace-pre-wrap">{sanitizeText(fb.content)}</p>
             </div>
           ))
         )}

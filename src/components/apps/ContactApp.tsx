@@ -6,6 +6,7 @@ import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { retryWithBackoff } from '../../lib/retry';
 import { useOnlineStatus } from '../../hooks/useOnlineStatus';
 import { withTimeout } from '../../lib/firebase-utils';
+import { sanitizeText } from '../../lib/sanitize';
 
 export function ContactApp() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -67,10 +68,10 @@ export function ContactApp() {
         async () => {
           await withTimeout(
             addDoc(collection(db, 'contact_messages'), {
-              name: formData.name.trim(),
-              email: formData.email.trim(),
-              subject: formData.subject.trim(),
-              message: formData.message.trim(),
+              name: sanitizeText(formData.name.trim()),
+              email: sanitizeText(formData.email.trim()),
+              subject: sanitizeText(formData.subject.trim()),
+              message: sanitizeText(formData.message.trim()),
               createdAt: serverTimestamp()
             }),
             10000

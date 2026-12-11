@@ -13,6 +13,7 @@ import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { retryWithBackoff } from '../../lib/retry';
 import { useOnlineStatus } from '../../hooks/useOnlineStatus';
 import { withTimeout } from '../../lib/firebase-utils';
+import { sanitizeText } from '../../lib/sanitize';
 import { 
   Mail, 
   Linkedin, 
@@ -74,10 +75,10 @@ export function ContactSection() {
         async () => {
           await withTimeout(
             addDoc(collection(db, 'contact_messages'), {
-              name: formData.name.trim(),
-              email: formData.email.trim(),
+              name: sanitizeText(formData.name.trim()),
+              email: sanitizeText(formData.email.trim()),
               subject: 'Portfolio Landing Inquiry',
-              message: formData.message.trim(),
+              message: sanitizeText(formData.message.trim()),
               createdAt: serverTimestamp(),
             }),
             10000

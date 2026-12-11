@@ -8,6 +8,7 @@ import { showToast } from '../ui/Toast';
 import { getAIResponse, getSuggestedQuestions, isAIConfigured, type Message } from '../../lib/aiChatbot';
 import { db } from '../../firebase';
 import { collection, addDoc, query, orderBy, limit, onSnapshot, Timestamp } from 'firebase/firestore';
+import { sanitizeText } from '../../lib/sanitize';
 
 interface ChatMessage {
   id: string;
@@ -187,7 +188,7 @@ export function AIChatbotApp() {
                       : 'bg-gray-800 text-gray-100'
                   }`}>
                     <p className="text-sm leading-relaxed whitespace-pre-wrap">
-                      {message.content}
+                      {sanitizeText(message.content)}
                     </p>
                   </div>
                   <p className={`text-[10px] text-gray-500 mt-1 ${message.role === 'user' ? 'text-right' : 'text-left'}`}>
