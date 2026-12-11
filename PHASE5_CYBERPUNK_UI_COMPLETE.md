@@ -101,6 +101,8 @@ Phase 5 successfully transformed SAHIL OS Portfolio into a stunning cyberpunk ex
 
 **Components:**
 - ✅ `<GlitchText>` component (src/components/ui/CyberText.tsx)
+- ✅ `<GlitchScreen>` component (src/components/effects/GlitchScreen.tsx) ✨ NEW
+- ✅ `<GlitchButton>` component (src/components/ui/GlitchButton.tsx) ✨ NEW
 - ✅ `.glitch-hover` utility class for hover effects
 - ✅ `.animate-glitch` for constant glitch
 - ✅ `.animate-glitch-skew` for skew animations
@@ -109,6 +111,30 @@ Phase 5 successfully transformed SAHIL OS Portfolio into a stunning cyberpunk ex
 - ✅ TopBar logo (glitch on hover)
 - ✅ Available in all text components via GlitchText
 - ✅ Used in Phase1ComponentTest for demos
+- ✅ GlitchScreen for full-screen overlays and transitions
+- ✅ GlitchButton for interactive elements with glitch effects
+
+**Component Details:**
+
+**GlitchText:** Animated text with glitch effect on hover
+- Props: `text`, `glow`, `className`
+- Respects prefers-reduced-motion
+- Smooth hover animations with motion.div
+
+**GlitchScreen:** Full-screen glitch overlay for transitions/effects
+- Props: `active`, `intensity` (0-1), `frequency` (ms), `duration` (ms), `onComplete`
+- RGB channel separation with configurable intensity
+- Scanline glitch bars for authentic CRT effect
+- Respects prefers-reduced-motion
+- Helper: `<GlitchScreenTransition>` for page transitions
+
+**GlitchButton:** Button with integrated glitch animations
+- Props: extends CyberButton props + `glitchMode` ('hover'|'click'|'always'), `glitchIntensity` (0-1)
+- Three glitch modes: hover, click, or continuous
+- RGB split ghost layers for channel separation
+- Scanline overlay during glitch state
+- Respects prefers-reduced-motion
+- Helpers: `<GlitchIconButton>`, `<GlitchButtonLoading>`
 
 **Accessibility:**
 - ✅ Respects `prefers-reduced-motion`
@@ -338,6 +364,12 @@ fontFamily: {
 - ✅ `src/components/effects/CyberGrid.tsx` - Dynamic background
 - ✅ `src/components/effects/CursorGlow.tsx` - Cursor trail
 
+### New Phase 5 Components Added
+- ✅ `src/components/effects/GlitchScreen.tsx` - Full-screen glitch overlay
+- ✅ `src/components/ui/GlitchButton.tsx` - Button with glitch animations
+- ✅ `src/components/effects/MatrixRain.tsx` - Matrix-style falling characters
+- ✅ `src/components/ui/Scanlines.tsx` - CRT scanline overlay
+
 ---
 
 ## 🎮 User Controls
@@ -368,11 +400,15 @@ All effects can be toggled via Command Palette (`Ctrl+K`):
 ## ♿ Accessibility Compliance
 
 ### WCAG AA Standards
-- ✅ All text meets contrast ratio requirements
+- ✅ Primary colors meet WCAG AAA on pure black backgrounds:
+  - Neon lime (#39FF14) on black: 15.1:1 ratio
+  - Cyber blue (#00d4ff) on black: 10.8:1 ratio
+- ⚠️ Glassmorphism backgrounds (rgba with blur) should be tested in context
 - ✅ Keyboard navigation fully functional
 - ✅ Focus indicators visible with neon glow
 - ✅ Screen reader compatible
 - ✅ Touch targets minimum 44x44px
+- 📝 Note: Manual testing with contrast checker tools recommended for semi-transparent backgrounds
 
 ### Reduced Motion Support
 - ✅ `prefers-reduced-motion` media query respected
