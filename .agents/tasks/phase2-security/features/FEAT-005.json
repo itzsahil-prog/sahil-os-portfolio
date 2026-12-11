@@ -1,0 +1,34 @@
+{
+  "id": "FEAT-005",
+  "type": "feat",
+  "description": "Content Security Policy headers in vercel.json. Add comprehensive CSP header to prevent XSS attacks while allowing necessary third-party services (Google Analytics, Maps, Firebase, Upstash). Test for CSP violations in browser console across all apps.",
+  "status": "pending",
+  "steps": [
+    "Update vercel.json headers array (after line 32) to add Content-Security-Policy header. CSP directives: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://generativelanguage.googleapis.com https://*.firebaseio.com https://*.googleapis.com https://*.upstash.io wss://*.firebaseio.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+    "Verify existing security headers remain: X-Content-Type-Options, X-Frame-Options, X-XSS-Protection, Referrer-Policy, Permissions-Policy. CSP header should be added, not replace existing headers.",
+    "Test CSP locally by running npm run build && npm run preview, then opening browser DevTools console. Check for CSP violation errors.",
+    "Test all apps that load external resources: AI Chat (Gemini API), Maps (Google Maps API), Feedback (Firebase), Browser app. Verify no CSP violations in console.",
+    "If CSP violations found, update CSP directives to allow necessary origins. Document any 'unsafe-inline' or 'unsafe-eval' usage with justification (React requires unsafe-eval for dev mode, Tailwind uses unsafe-inline for styles).",
+    "Deploy to Vercel and verify CSP header in production with curl -I https://sahil-os-portfolio.vercel.app | grep -i content-security-policy"
+  ],
+  "acceptance_criteria": [
+    "vercel.json includes Content-Security-Policy header with comprehensive directives",
+    "All existing security headers remain unchanged (X-Frame-Options, X-Content-Type-Options, etc.)",
+    "CSP allows necessary third-party services: Google Analytics, Google Maps, Firebase, Gemini AI, Upstash Redis",
+    "CSP blocks inline scripts (except necessary unsafe-inline for React)",
+    "CSP blocks all iframes (frame-src 'none')",
+    "CSP blocks object/embed tags (object-src 'none')",
+    "No CSP violations in browser console when using all apps (AI Chat, Feedback, Contact, Maps, Browser)",
+    "CSP header visible in production deployment response headers"
+  ],
+  "verification": [
+    "npm run build && npm run preview - check for CSP violations in console",
+    "Open each app: AI Chat, Feedback, Contact, Maps, Weather, Browser - no violations",
+    "Check browser DevTools Network tab for CSP header in response",
+    "curl -I http://localhost:4173 | grep -i content-security - verify header present",
+    "After Vercel deployment: curl -I https://sahil-os-portfolio.vercel.app | grep -i content-security",
+    "Test inline script injection in browser console - should be blocked by CSP"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

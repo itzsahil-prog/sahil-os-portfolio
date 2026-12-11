@@ -1,0 +1,36 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "CSRF protection for state-changing operations. Create api/lib/csrf.ts with HMAC-based token generation and validation. Create api/csrf-token.ts endpoint. Add CSRF validation to api/chat.ts. Update frontend src/lib/aiChatbot.ts to fetch and send CSRF tokens. Requires CSRF_SECRET environment variable.",
+  "status": "pending",
+  "steps": [
+    "Create api/lib/csrf.ts with generateCsrfToken(sessionId), validateCsrfToken(token, sessionId), and generateSessionId(ip, userAgent) functions. Use crypto.createHmac('sha256', CSRF_SECRET) for token signatures. Token format: timestamp.signature. Tokens expire after 1 hour. Use crypto.timingSafeEqual() for constant-time comparison.",
+    "Create api/csrf-token.ts serverless function (GET endpoint) that returns {csrfToken, expiresIn: 3600}. Includes CORS headers matching api/chat.ts pattern (allow localhost:5173, localhost:3000, production domains).",
+    "Update api/chat.ts to validate CSRF tokens. After CORS checks (after line 29), extract X-CSRF-Token header, generate sessionId from IP and user-agent, call validateCsrfToken(). Return 403 'Invalid CSRF token' if validation fails. Import from ./lib/csrf.",
+    "Update src/lib/aiChatbot.ts to fetch CSRF token before API calls. Create getCsrfToken() async function that caches token for 55 minutes (5 min buffer before expiry). Update getAIResponse() to call getCsrfToken() and include X-CSRF-Token header in fetch(). Set credentials: 'include' on all requests.",
+    "Add CSRF_SECRET to .env.local for local development (use 'dev_secret_change_in_production'). Document in .env.example. Add note in PLAN.md about generating production secret with openssl rand -base64 32.",
+    "Test CSRF protection: request without token returns 403, request with expired token returns 403, request with valid token returns 200"
+  ],
+  "acceptance_criteria": [
+    "npm run build completes with 0 TypeScript errors",
+    "npm run type-check passes",
+    "GET /api/csrf-token returns {csrfToken: string, expiresIn: 3600}",
+    "POST /api/chat without X-CSRF-Token header returns 403",
+    "POST /api/chat with invalid token returns 403",
+    "POST /api/chat with valid token from /api/csrf-token returns 200",
+    "CSRF tokens expire after 1 hour (3600 seconds)",
+    "Frontend caches CSRF token and reuses it for 55 minutes",
+    "Token validation uses constant-time comparison to prevent timing attacks",
+    "Session ID is derived from IP + user-agent (consistent per client)"
+  ],
+  "verification": [
+    "npm run build - must succeed",
+    "curl http://localhost:3000/api/csrf-token - returns token",
+    "curl -X POST http://localhost:3000/api/chat without X-CSRF-Token header - returns 403",
+    "Get token from /api/csrf-token, then POST with X-CSRF-Token: <token> header - returns 200",
+    "Open AI Chat app in browser, send message, check Network tab for X-CSRF-Token header",
+    "Wait 1 hour, try to use old token - should return 403"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

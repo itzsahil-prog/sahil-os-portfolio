@@ -1,0 +1,34 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Enhanced Firebase security rules with timestamp validation and email regex. Update firestore.rules to add timestamp bounds checking (within 5 minutes of server time), email format validation for contact_messages, and visitor counter rate limiting (max 1 increment per 10 seconds). Deploy updated rules.",
+  "status": "pending",
+  "steps": [
+    "Update isValidFeedback() function in firestore.rules (lines 51-58) to add timestamp validation: data.createdAt >= request.time - duration.minutes(5) && data.createdAt <= request.time + duration.minutes(1). Prevents backdating or future-dating feedback submissions.",
+    "Update isValidContactMessage() function (lines 60-69) to add email regex validation: data.email.matches('^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$'). Also add same timestamp bounds as feedback (within 5 minutes).",
+    "Update stats/{statId} rules (lines 90-104) to add lastUpdated timestamp field and rate limiting. On create: require lastUpdated timestamp. On update: enforce request.resource.data.lastUpdated > resource.data.lastUpdated + duration.seconds(10) to prevent rapid increments (max 1 per 10 seconds).",
+    "Test updated rules in Firebase console simulator before deployment. Test cases: feedback with old timestamp (should fail), contact with invalid email (should fail), rapid visitor counter increments (should fail on second within 10s).",
+    "Deploy rules with: firebase deploy --only firestore:rules",
+    "Verify deployed rules in Firebase console under Firestore > Rules tab"
+  ],
+  "acceptance_criteria": [
+    "Firebase rules deploy successfully without errors",
+    "isValidFeedback() validates timestamp is within 5 minutes of server time",
+    "isValidContactMessage() validates email format with regex and timestamp bounds",
+    "stats/visitors rate limited to 1 increment per 10 seconds",
+    "Rules test in Firebase console: old timestamp rejected, invalid email rejected, rapid increments rejected",
+    "Existing functionality still works: can create valid feedback, contact messages, and increment visitor counter",
+    "All existing rules remain intact (chat_history, admin access, etc.)"
+  ],
+  "verification": [
+    "firebase deploy --only firestore:rules - must succeed",
+    "Firebase console > Firestore > Rules - verify updated rules visible",
+    "Test in Rules simulator: create feedback with createdAt 10 minutes ago - should deny",
+    "Test in Rules simulator: create contact with email 'invalid' - should deny",
+    "Test in Rules simulator: increment visitors twice within 5 seconds - second should deny",
+    "Open FeedbackApp in browser, submit feedback - should work (valid timestamp)",
+    "Check Firebase console for rule violations in monitoring"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

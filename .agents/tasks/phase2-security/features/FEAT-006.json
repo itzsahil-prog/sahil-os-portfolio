@@ -1,0 +1,41 @@
+{
+  "id": "FEAT-006",
+  "type": "feat",
+  "description": "HTML/XSS sanitization with DOMPurify across all user-generated content. Install dompurify and types. Create src/lib/sanitize.ts with three sanitization levels. Apply sanitization to FeedbackApp display, ContactApp inputs, and markdown rendering. Test with XSS payloads.",
+  "status": "pending",
+  "steps": [
+    "Install dompurify, @types/dompurify, and rehype-sanitize via npm install dompurify @types/dompurify rehype-sanitize",
+    "Create src/lib/sanitize.ts with three functions: sanitizeText() (strips all HTML, for form inputs), sanitizeHtml() (allows safe HTML tags for markdown, blocks scripts/iframes/event handlers), sanitizeUrl() (validates URLs, only allows http/https/mailto/tel protocols). Use DOMPurify.sanitize() with different configs for each.",
+    "Update src/components/apps/FeedbackApp.tsx line 263 to sanitize feedback content before display. Import sanitizeHtml() and wrap fb.content: <p>{sanitizeHtml(fb.content)}</p>. This prevents stored XSS from malicious feedback.",
+    "Update src/components/apps/ContactApp.tsx handleSubmit() (around line 70) to sanitize all form inputs before Firebase submission. Import sanitizeText() and wrap: name: sanitizeText(formData.name.trim()), email: sanitizeText(formData.email.trim()), subject: sanitizeText(formData.subject.trim()), message: sanitizeText(formData.message.trim()). Defense in depth with Zod validation.",
+    "Find all ReactMarkdown components (BlogApp.tsx, any other markdown renderers). Add rehypeSanitize to rehypePlugins array: rehypePlugins={[rehypeRaw, rehypeSanitize]}. This prevents XSS in markdown content with raw HTML enabled.",
+    "Test XSS prevention with payloads: <script>alert('xss')</script>, <img src=x onerror=alert(1)>, <iframe src=https://evil.com>, <svg onload=alert(1)>, javascript:alert(1). Submit in feedback, contact forms, and any markdown fields. Verify all are stripped or blocked.",
+    "Create manual test checklist in .agents/tasks/phase2-security/XSS_TESTS.md documenting all test cases and results"
+  ],
+  "acceptance_criteria": [
+    "npm run build completes with 0 TypeScript errors",
+    "npm run type-check passes",
+    "dompurify, @types/dompurify, and rehype-sanitize installed successfully",
+    "src/lib/sanitize.ts exports sanitizeText(), sanitizeHtml(), sanitizeUrl() functions",
+    "FeedbackApp displays sanitized content (script tags stripped)",
+    "ContactApp sanitizes all inputs before Firebase submission",
+    "All markdown renderers use rehype-sanitize plugin",
+    "Manual test: Submit <script>alert('xss')</script> in feedback - script tag stripped, no alert",
+    "Manual test: Submit <img src=x onerror=alert(1)> - img tag removed or onerror stripped",
+    "Manual test: Submit markdown with <iframe> - iframe tag removed",
+    "Manual test: Submit javascript:alert(1) URL - rejected or sanitized",
+    "No XSS vulnerabilities in any user input fields"
+  ],
+  "verification": [
+    "npm run build - must succeed",
+    "npm run type-check - must pass",
+    "npm list dompurify rehype-sanitize - verify installed",
+    "Open FeedbackApp, submit feedback with <script>alert('xss')</script>, refresh page - no alert fires",
+    "Check Firestore console - feedback stored without script tags",
+    "Submit contact form with HTML - verify sanitized in Firebase",
+    "Test all XSS payloads from OWASP XSS cheat sheet in feedback and contact forms",
+    "Verify markdown content renders safely without executing embedded scripts"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

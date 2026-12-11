@@ -1,0 +1,29 @@
+{
+  "project_type": "Vite + React 19 + TypeScript portfolio with Vercel serverless API routes and Firebase Firestore",
+  "language": "TypeScript",
+  "build_system": "Vite 6.2.0 with npm workspaces. Uses @vitejs/plugin-react for JSX transform. Tailwind CSS 4.1.14 for styling. Motion (Framer Motion) 12.23.24 for animations.",
+  "test_framework": "No automated tests currently. Manual testing with npm run dev (local server on port 3000) and browser DevTools. Firebase rules tested via Firebase console.",
+  "build_command": "npm run build (runs tsc && vite build)",
+  "test_command": "npm run type-check (tsc --noEmit) for type safety. Manual testing required for security features (rate limiting, CSRF, XSS prevention).",
+  "verification_instructions": "1. Run npm run build (must succeed with 0 errors). 2. Run npm run type-check (must pass). 3. Run npm run lint (0 errors acceptable, warnings OK for console.log). 4. Test locally with npm run dev on http://localhost:3000. 5. Manual security testing: test rate limits (11+ requests), try XSS payloads in forms, verify CSRF protection, check CSP headers in browser DevTools Network tab.",
+  "snapshot_or_generated_files": "dist/ directory contains production build artifacts (not checked in). firestore.rules deployed separately via firebase deploy --only firestore:rules. No snapshot files to regenerate.",
+  "environment_constraints": "Vercel serverless functions timeout after 10s (Hobby plan). Redis operations must complete quickly. CSRF tokens must work across serverless instances (stateless). Environment variables must be set in Vercel dashboard for production: UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN, CSRF_SECRET. Local .env.local already has GEMINI_API_KEY (backend only).",
+  "contribution_requirements": "Phase 1 Network Resilience is complete (timeout protection, retry logic, offline detection all working). Do not break existing Phase 1 features: retryWithBackoff(), withTimeout(), useOnlineStatus() must continue working. All network utilities in src/lib/ (request.ts, retry.ts, firebase-utils.ts) must remain functional. Error boundaries in src/components/ErrorBoundary.tsx and src/components/AppErrorBoundary.tsx must not be modified. Build must pass with 0 TypeScript errors. No breaking changes to existing apps.",
+  "key_patterns": "API routes in api/ directory use Vercel serverless function pattern (export default async function handler(req: VercelRequest, res: VercelResponse)). CORS headers allow specific origins (localhost:5173, localhost:3000, production domains). Rate limiting currently uses in-memory Map in api/lib/rateLimit.ts (checkRateLimit returns {allowed, retryAfter}). Validation is manual in api/lib/validation.ts (validateChatRequest checks types and lengths). Forms use Firebase Firestore with serverTimestamp(). All Firebase operations wrapped with withTimeout(operation, 10000) and retryWithBackoff() from Phase 1. Apps in src/components/apps/ follow pattern: useState for form data, useOnlineStatus for connection checks, error/success states. Security headers defined in vercel.json under headers array.",
+  "relevant_files": [
+    "api/chat.ts",
+    "api/lib/rateLimit.ts",
+    "api/lib/validation.ts",
+    "api/lib/gemini.ts",
+    "api/lib/portfolioContext.ts",
+    "firestore.rules",
+    "vercel.json",
+    "src/components/apps/FeedbackApp.tsx",
+    "src/components/apps/ContactApp.tsx",
+    "src/components/apps/AIChatbotApp.tsx",
+    "src/lib/aiChatbot.ts",
+    "package.json",
+    ".env.local"
+  ],
+  "directory_structure": "api/ contains Vercel serverless functions (chat.ts is main AI endpoint). api/lib/ has utilities (gemini.ts for AI, rateLimit.ts, validation.ts, portfolioContext.ts). src/components/apps/ contains 24+ desktop apps (FeedbackApp, ContactApp, AIChatbotApp are forms needing validation). src/lib/ has Phase 1 network utilities (retry.ts, firebase-utils.ts, request.ts). src/hooks/ has useOnlineStatus.ts. src/components/ui/ has reusable UI components. firestore.rules at root defines Firebase security rules. vercel.json configures deployment and headers. .env.local stores backend secrets (GEMINI_API_KEY already secure)."
+}
