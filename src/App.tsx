@@ -1,5 +1,6 @@
 import { useEffect, useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Analytics } from '@vercel/analytics/react';
 import { useOSStore } from './store/osStore';
 import { BootScreen } from './components/os/BootScreen';
 import { LoginScreen } from './components/os/LoginScreen';
@@ -90,6 +91,7 @@ export default function App() {
         )}
         <ConnectionIndicator />
         <Toast />
+        <Analytics />
       </div>
     </ErrorBoundary>
   );

@@ -72,7 +72,10 @@
     <!-- Preload critical font for FCP -->
     <link rel="preload" href="https://fonts.gstatic.com/s/orbitron/v31/yMJMMIlzdpvBhQQL_SC3X9yhF25-T1nyGy6xpmIyXjU1pg.woff2" as="font" type="font/woff2" crossorigin />
     
-    <!-- Structured Data (JSON-LD) -->
+    <!-- Sitemap reference -->
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    
+    <!-- Structured Data (JSON-LD) - Person Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -116,6 +119,28 @@
         "addressLocality": "Ambala",
         "addressRegion": "Haryana",
         "addressCountry": "IN"
+      }
+    }
+    </script>
+    
+    <!-- Structured Data (JSON-LD) - WebSite Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "SAHIL OS Portfolio",
+      "alternateName": "Sahil Goyal Portfolio",
+      "url": "https://sahil-goyal.runs-on.dev/",
+      "description": "Interactive cyberpunk-themed portfolio showcasing full-stack development skills with 24 functional desktop applications",
+      "author": {
+        "@type": "Person",
+        "name": "Sahil Goyal"
+      },
+      "inLanguage": "en-US",
+      "copyrightYear": 2025,
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Sahil Goyal"
       }
     }
     </script>
