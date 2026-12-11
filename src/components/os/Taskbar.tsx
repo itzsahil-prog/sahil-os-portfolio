@@ -139,7 +139,7 @@ export function Taskbar() {
               }}
             >
               {iconUrl ? (
-                <img src={iconUrl} alt={title} className="w-full h-full object-cover" />
+                <img loading="lazy" src={iconUrl} alt={title} className="w-full h-full object-cover" />
               ) : iconEmoji ? (
                 <span className="transform group-hover:scale-110 transition-transform duration-200">{iconEmoji}</span>
               ) : (

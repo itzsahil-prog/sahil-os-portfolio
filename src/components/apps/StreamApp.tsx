@@ -71,7 +71,7 @@ export function StreamApp() {
       >
         <div className="relative h-[60vh] w-full mb-12">
           <div className="absolute inset-0">
-            <img src={config.heroBackgroundUrl} alt="Hero" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+            <img loading="lazy" src={config.heroBackgroundUrl} alt="Hero" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/60 to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent" />
           </div>
@@ -108,7 +108,7 @@ export function StreamApp() {
                 className="relative min-w-[300px] h-[170px] rounded-md overflow-hidden cursor-pointer snap-center group shadow-lg hover:shadow-[0_10px_40px_rgba(229,9,20,0.3)] ring-1 ring-white/5 hover:ring-white/20"
                 onClick={() => setSelectedProject(project)}
               >
-                <img src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerPolicy="no-referrer" />
+                <img loading="lazy" src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerPolicy="no-referrer" />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                   <Play className="w-12 h-12 text-white/80 transform scale-75 group-hover:scale-100 transition-transform duration-300" />
                 </div>
@@ -148,7 +148,7 @@ export function StreamApp() {
                 className="relative min-w-[300px] h-[170px] rounded-md overflow-hidden cursor-pointer snap-center group shadow-lg hover:shadow-[0_10px_40px_rgba(229,9,20,0.3)] ring-1 ring-white/5 hover:ring-white/20"
                 onClick={() => setSelectedProject(skill)}
               >
-                <img src={skill.image} alt={skill.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerPolicy="no-referrer" />
+                <img loading="lazy" src={skill.image} alt={skill.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerPolicy="no-referrer" />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                   <Play className="w-12 h-12 text-white/80 transform scale-75 group-hover:scale-100 transition-transform duration-300" />
                 </div>
@@ -189,7 +189,7 @@ export function StreamApp() {
               </button>
 
               <div className="relative h-[250px] md:h-[450px] w-full">
-                <img src={selectedProject.image} alt={selectedProject.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                <img loading="lazy" src={selectedProject.image} alt={selectedProject.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-[#181818]/40 to-transparent" />
                 
                 <div className="absolute bottom-6 md:bottom-10 left-6 md:left-10 right-6">

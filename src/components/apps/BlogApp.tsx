@@ -209,6 +209,7 @@ export function BlogApp() {
                       {post.coverImage && (
                         <div className="relative h-48 overflow-hidden rounded-t-lg">
                           <img
+                            loading="lazy"
                             src={post.coverImage}
                             alt={post.title}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -273,6 +274,7 @@ export function BlogApp() {
               {selectedPost.coverImage && (
                 <div className="relative h-96 overflow-hidden rounded-lg">
                   <img
+                    loading="lazy"
                     src={selectedPost.coverImage}
                     alt={selectedPost.title}
                     className="w-full h-full object-cover"

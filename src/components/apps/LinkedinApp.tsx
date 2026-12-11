@@ -13,6 +13,7 @@ export function LinkedinApp() {
         <div className="px-6 pb-6 relative">
           <div className="w-20 h-20 bg-white rounded-full p-1 absolute -top-10 border-2 border-white shadow-sm flex items-center justify-center overflow-hidden">
             <img 
+              loading="lazy"
               src={profile.profileImageUrl || "https://github.com/itzsahil-prog.png"} 
               alt={profile.name} 
               className="w-full h-full bg-blue-50 object-cover"

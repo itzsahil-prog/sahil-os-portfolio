@@ -186,6 +186,7 @@ export function MarkdownRenderer({ content, className = '' }: MarkdownRendererPr
     
     img: ({ src, alt }) => (
       <img
+        loading="lazy"
         src={src}
         alt={alt}
         className="max-w-full h-auto rounded-lg my-4 border border-gray-700"

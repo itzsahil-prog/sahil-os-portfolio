@@ -72,6 +72,7 @@ export function GithubApp() {
         <div className="w-full md:w-[296px] flex-shrink-0 flex flex-col items-center md:items-start">
           <div className="relative mb-4 w-full max-w-[296px]">
             <img
+              loading="lazy"
               src={profile?.avatar_url || "https://github.com/itzsahil-prog.png"}
               alt={profile?.name || "Sahil Goyal"}
               className="w-full aspect-square rounded-full border border-[#30363d] object-cover"
@@ -138,7 +139,7 @@ export function GithubApp() {
           <div className="w-full border-t border-[#21262d] pt-4 mb-4">
             <h3 className="text-sm font-semibold text-[#c9d1d9] mb-2">Achievements</h3>
             <div className="flex gap-2">
-              <img src="https://github.githubassets.com/assets/pull-shark-default-498c279a747d.png" alt="Pull Shark" className="w-16 h-16" />
+              <img loading="lazy" src="https://github.githubassets.com/assets/pull-shark-default-498c279a747d.png" alt="Pull Shark" className="w-16 h-16" />
             </div>
           </div>
 

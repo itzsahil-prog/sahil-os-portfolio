@@ -286,7 +286,7 @@ export function SettingsApp() {
                     <div className="col-span-3 flex items-center gap-3">
                       <div className="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-lg overflow-hidden select-none">
                         {app.iconUrl ? (
-                          <img src={app.iconUrl} alt={app.title} className="w-full h-full object-cover" />
+                          <img loading="lazy" src={app.iconUrl} alt={app.title} className="w-full h-full object-cover" />
                         ) : app.iconEmoji ? (
                           <span>{app.iconEmoji}</span>
                         ) : (
