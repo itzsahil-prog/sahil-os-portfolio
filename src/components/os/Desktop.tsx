@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, memo } from 'react';
+import { useState, useEffect, useCallback, memo, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useOSStore } from '../../store/osStore';
 import { usePortfolioStore } from '../../store/portfolioStore';
@@ -63,37 +63,46 @@ export const Desktop = memo(function Desktop() {
   }, [isAppDrawerOpen, contact.linkedin, contact.github, contact.whatsapp, openWindow]);
 
   
-  const visibleSystemApps = DESKTOP_ICONS.map(app => {
-    const config = systemAppsConfig?.[app.id];
-    return {
+  // Memoize computed arrays to avoid recalculation on every render
+  const visibleSystemApps = useMemo(() => {
+    return DESKTOP_ICONS.map(app => {
+      const config = systemAppsConfig?.[app.id];
+      return {
+        ...app,
+        title: config?.title || app.title,
+        enabled: config ? config.enabled : true,
+        iconEmoji: config?.iconEmoji,
+        iconUrl: config?.iconUrl,
+        order: config?.order ?? 999,
+        isCustom: false
+      };
+    }).filter(app => app.enabled);
+  }, [systemAppsConfig]);
+
+  const allCustomApps = useMemo(() => {
+    return customApps.map(app => ({
       ...app,
-      title: config?.title || app.title,
-      enabled: config ? config.enabled : true,
-      iconEmoji: config?.iconEmoji,
-      iconUrl: config?.iconUrl,
-      order: config?.order ?? 999,
-      isCustom: false
-    };
-  }).filter(app => app.enabled);
+      isCustom: true,
+      icon: Globe,
+      color: 'text-white',
+      iconEmoji: undefined,
+      iconUrl: app.iconUrl,
+      order: 999
+    }));
+  }, [customApps]);
 
-  const allCustomApps = customApps.map(app => ({
-    ...app,
-    isCustom: true,
-    icon: Globe,
-    color: 'text-white',
-    iconEmoji: undefined,
-    iconUrl: app.iconUrl,
-    order: 999
-  }));
-
-  const allApps = [...visibleSystemApps, ...allCustomApps].sort((a, b) => {
-    const orderA = a.order ?? 999;
-    const orderB = b.order ?? 999;
-    if (orderA !== orderB) return orderA - orderB;
-    return a.title.localeCompare(b.title);
-  });
+  const allApps = useMemo(() => {
+    return [...visibleSystemApps, ...allCustomApps].sort((a, b) => {
+      const orderA = a.order ?? 999;
+      const orderB = b.order ?? 999;
+      if (orderA !== orderB) return orderA - orderB;
+      return a.title.localeCompare(b.title);
+    });
+  }, [visibleSystemApps, allCustomApps]);
   
-  const desktopApps = isMobile ? allApps.slice(0, 3) : allApps;
+  const desktopApps = useMemo(() => {
+    return isMobile ? allApps.slice(0, 3) : allApps;
+  }, [isMobile, allApps]);
 
   const renderAppIcon = (app: any, index: number = 0) => {
     
