@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { generateAIResponse } from './lib/gemini';
 import { validateChatRequest } from './lib/validation';
 import { checkRateLimit } from './lib/rateLimit';
+import { validateCsrfToken, generateSessionId } from './lib/csrf';
 
 export default async function handler(
   req: VercelRequest,
@@ -20,7 +21,8 @@ export default async function handler(
   }
 
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-CSRF-Token');
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
 
   
   if (req.method === 'OPTIONS') {
@@ -32,6 +34,19 @@ export default async function handler(
     return res.status(405).json({ 
       error: 'Method not allowed',
       message: 'Only POST requests are accepted'
+    });
+  }
+
+  // Extract and validate CSRF token
+  const csrfToken = req.headers['x-csrf-token'] as string;
+  const clientIp = (req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || 'unknown') as string;
+  const userAgent = req.headers['user-agent'] || 'unknown';
+  const sessionId = generateSessionId(clientIp, userAgent);
+
+  if (!validateCsrfToken(csrfToken, sessionId)) {
+    return res.status(403).json({
+      error: 'Invalid CSRF token',
+      message: 'CSRF token is missing or invalid'
     });
   }
 

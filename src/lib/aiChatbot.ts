@@ -3,17 +3,51 @@ export interface Message {
   content: string;
 }
 
+let cachedCsrfToken: string | null = null;
+let csrfTokenExpiry: number = 0;
+
+async function getCsrfToken(): Promise<string> {
+  // Return cached token if still valid (with 5min buffer)
+  if (cachedCsrfToken && Date.now() < csrfTokenExpiry - 300000) {
+    return cachedCsrfToken;
+  }
+
+  // Fetch new token
+  try {
+    const response = await fetch('/api/csrf-token', {
+      credentials: 'include'
+    });
+    
+    if (!response.ok) {
+      throw new Error('Failed to fetch CSRF token');
+    }
+
+    const data = await response.json();
+    cachedCsrfToken = data.csrfToken;
+    csrfTokenExpiry = Date.now() + (data.expiresIn * 1000);
+    
+    return cachedCsrfToken;
+  } catch (error) {
+    console.error('CSRF token fetch error:', error);
+    throw error;
+  }
+}
+
 export async function getAIResponse(
   userMessage: string,
   conversationHistory: Message[] = []
 ): Promise<string> {
   try {
+    // Get CSRF token
+    const csrfToken = await getCsrfToken();
     
     const response = await fetch('/api/chat', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'X-CSRF-Token': csrfToken,
       },
+      credentials: 'include',
       body: JSON.stringify({
         message: userMessage,
         conversationHistory,
