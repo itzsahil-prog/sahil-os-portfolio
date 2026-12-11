@@ -48,6 +48,15 @@ export default defineConfig(({mode}) => {
             'zustand-vendor': ['zustand'],
             
             'icons-vendor': ['lucide-react'],
+            
+            'markdown-vendor': [
+              'react-markdown',
+              'rehype-raw',
+              'rehype-sanitize',
+              'remark-gfm'
+            ],
+            
+            'charts-vendor': ['recharts'],
           },
         },
       },
