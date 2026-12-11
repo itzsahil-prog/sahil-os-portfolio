@@ -1,94 +1,134 @@
-interface RateLimitEntry {
-  count: number;
-  resetTime: number;
-}
+import { getRedisClient } from './redis';
 
-interface RateLimitResult {
+export interface RateLimitResult {
   allowed: boolean;
   retryAfter?: number;
+  remaining?: number;
 }
 
-const rateLimitStore = new Map<string, RateLimitEntry>();
+const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 60 seconds
+const RATE_LIMIT_MAX_REQUESTS = 10;
 
-const RATE_LIMIT_WINDOW_MS = 60 * 1000; 
-const RATE_LIMIT_MAX_REQUESTS = 10; 
+/**
+ * Check rate limit using Redis-backed sliding window algorithm.
+ * Falls back to allowing requests if Redis is unavailable (fail open).
+ */
+export async function checkRateLimit(clientId: string): Promise<RateLimitResult> {
+  const redis = getRedisClient();
+  
+  // Fail open if Redis is not available
+  if (!redis) {
+    console.warn('⚠️ Redis unavailable, allowing request (fail open)');
+    return { allowed: true };
+  }
 
-export function checkRateLimit(clientId: string): RateLimitResult {
+  const key = `ratelimit:${clientId}`;
   const now = Date.now();
-  const entry = rateLimitStore.get(clientId);
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
 
-  
-  if (Math.random() < 0.01) { 
-    cleanupExpiredEntries(now);
-  }
+  try {
+    // Remove expired entries (older than the sliding window)
+    await redis.zremrangebyscore(key, 0, windowStart);
 
-  
-  if (!entry) {
-    rateLimitStore.set(clientId, {
-      count: 1,
-      resetTime: now + RATE_LIMIT_WINDOW_MS,
-    });
-    return { allowed: true };
-  }
+    // Count current requests in the window
+    const requestCount = await redis.zcard(key);
 
-  
-  if (now > entry.resetTime) {
-    rateLimitStore.set(clientId, {
-      count: 1,
-      resetTime: now + RATE_LIMIT_WINDOW_MS,
-    });
-    return { allowed: true };
-  }
+    if (requestCount >= RATE_LIMIT_MAX_REQUESTS) {
+      // Get the oldest request timestamp to calculate retry time
+      const oldestRequests = await redis.zrange(key, 0, 0, { withScores: true });
+      const oldestTimestamp = oldestRequests.length > 0 ? Number(oldestRequests[1]) : now;
+      const retryAfter = Math.ceil((oldestTimestamp + RATE_LIMIT_WINDOW_MS - now) / 1000);
 
-  
-  if (entry.count >= RATE_LIMIT_MAX_REQUESTS) {
-    const retryAfter = Math.ceil((entry.resetTime - now) / 1000);
-    return {
-      allowed: false,
-      retryAfter,
-    };
-  }
-
-  
-  entry.count++;
-  return { allowed: true };
-}
-
-function cleanupExpiredEntries(now: number) {
-  const expiredKeys: string[] = [];
-
-  rateLimitStore.forEach((entry, key) => {
-    if (now > entry.resetTime) {
-      expiredKeys.push(key);
+      return {
+        allowed: false,
+        retryAfter: Math.max(retryAfter, 1),
+        remaining: 0,
+      };
     }
-  });
 
-  expiredKeys.forEach((key) => rateLimitStore.delete(key));
+    // Add current request timestamp
+    await redis.zadd(key, { score: now, member: `${now}-${Math.random()}` });
+
+    // Set expiration on the key to auto-cleanup (window + buffer)
+    await redis.expire(key, Math.ceil(RATE_LIMIT_WINDOW_MS / 1000) + 10);
+
+    const remaining = RATE_LIMIT_MAX_REQUESTS - (requestCount + 1);
+
+    return {
+      allowed: true,
+      remaining: Math.max(remaining, 0),
+    };
+  } catch (error) {
+    console.error('❌ Redis rate limit check failed, allowing request (fail open):', error);
+    // Fail open: allow the request if Redis operation fails
+    return { allowed: true };
+  }
 }
 
-export function resetRateLimit(clientId: string) {
-  rateLimitStore.delete(clientId);
+/**
+ * Reset rate limit for a client (useful for testing)
+ */
+export async function resetRateLimit(clientId: string): Promise<void> {
+  const redis = getRedisClient();
+  if (!redis) return;
+
+  const key = `ratelimit:${clientId}`;
+  try {
+    await redis.del(key);
+  } catch (error) {
+    console.error('❌ Failed to reset rate limit:', error);
+  }
 }
 
-export function getRateLimitStatus(clientId: string): {
+/**
+ * Get current rate limit status for a client
+ */
+export async function getRateLimitStatus(clientId: string): Promise<{
   requests: number;
   limit: number;
+  remaining: number;
   resetTime: number;
-} {
-  const entry = rateLimitStore.get(clientId);
+}> {
+  const redis = getRedisClient();
   const now = Date.now();
 
-  if (!entry || now > entry.resetTime) {
+  if (!redis) {
     return {
       requests: 0,
       limit: RATE_LIMIT_MAX_REQUESTS,
+      remaining: RATE_LIMIT_MAX_REQUESTS,
       resetTime: now + RATE_LIMIT_WINDOW_MS,
     };
   }
 
-  return {
-    requests: entry.count,
-    limit: RATE_LIMIT_MAX_REQUESTS,
-    resetTime: entry.resetTime,
-  };
+  const key = `ratelimit:${clientId}`;
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
+
+  try {
+    // Clean up expired entries
+    await redis.zremrangebyscore(key, 0, windowStart);
+
+    // Get current count
+    const requestCount = await redis.zcard(key);
+
+    // Get oldest request for reset time calculation
+    const oldestRequests = await redis.zrange(key, 0, 0, { withScores: true });
+    const oldestTimestamp = oldestRequests.length > 0 ? Number(oldestRequests[1]) : now;
+    const resetTime = oldestTimestamp + RATE_LIMIT_WINDOW_MS;
+
+    return {
+      requests: requestCount,
+      limit: RATE_LIMIT_MAX_REQUESTS,
+      remaining: Math.max(RATE_LIMIT_MAX_REQUESTS - requestCount, 0),
+      resetTime,
+    };
+  } catch (error) {
+    console.error('❌ Failed to get rate limit status:', error);
+    return {
+      requests: 0,
+      limit: RATE_LIMIT_MAX_REQUESTS,
+      remaining: RATE_LIMIT_MAX_REQUESTS,
+      resetTime: now + RATE_LIMIT_WINDOW_MS,
+    };
+  }
 }

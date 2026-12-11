@@ -38,7 +38,7 @@ export default async function handler(
   try {
     
     const clientIp = req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || 'unknown';
-    const rateLimitResult = checkRateLimit(clientIp as string);
+    const rateLimitResult = await checkRateLimit(clientIp as string);
     
     if (!rateLimitResult.allowed) {
       return res.status(429).json({
