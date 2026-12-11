@@ -1,5 +1,6 @@
 import { useRef, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Helmet } from 'react-helmet-async';
 import { useOSStore } from '../store/osStore';
 import { usePortfolioStore } from '../store/portfolioStore';
 import { TopBar } from '../components/os/TopBar';
@@ -247,10 +248,15 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
   ];
 
   return (
-    <div 
-      ref={constraintsRef}
-      className="relative w-screen h-screen overflow-hidden bg-black select-none"
-    >
+    <>
+      <Helmet>
+        <title>SAHIL OS Desktop - Interactive Portfolio Experience | Sahil Goyal</title>
+        <meta name="description" content="Experience the full SAHIL OS desktop with 24+ interactive applications including terminal, AI chatbot, music player, and more. Drag windows, use voice commands, and explore a unique cyberpunk development portfolio." />
+      </Helmet>
+      <div 
+        ref={constraintsRef}
+        className="relative w-screen h-screen overflow-hidden bg-black select-none"
+      >
       <CursorGlow />
       
       {enableParticles && (
@@ -357,5 +363,6 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
         <DesignSystemDemo onClose={() => setShowDesignSystem(false)} />
       )}
     </div>
+    </>
   );
 }

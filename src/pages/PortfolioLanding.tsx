@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Helmet } from 'react-helmet-async';
 import { 
   HeroSection,
   AboutSection,
@@ -38,7 +39,13 @@ export function PortfolioLanding({ onLaunchDesktop }: PortfolioLandingProps) {
   };
 
   return (
-    <div className="relative bg-cyber-black min-h-screen">
+    <>
+      <Helmet>
+        <title>Sahil Goyal - Full Stack Developer | React, TypeScript, Python Portfolio</title>
+        <meta name="description" content="Innovative full-stack developer specializing in React, TypeScript, Node.js, and Python. Explore SAHIL OS - an interactive cyberpunk portfolio with 24 functional apps showcasing real-world projects, 6 internships, and 44+ technical skills." />
+        <link rel="canonical" href="https://sahil-goyal.runs-on.dev/" />
+      </Helmet>
+      <div className="relative bg-cyber-black min-h-screen">
       <motion.div
         initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.8 }}
         animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
@@ -161,5 +168,6 @@ export function PortfolioLanding({ onLaunchDesktop }: PortfolioLandingProps) {
         </div>
       </footer>
     </div>
+    </>
   );
 }

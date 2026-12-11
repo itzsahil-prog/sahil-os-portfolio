@@ -1,4 +1,5 @@
 import { User, Briefcase, Code, ExternalLink, Globe, MapPin, Users, Home, LogOut, Award } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 import type { Certification, Experience, Project } from '../../store/portfolioStore';
 import { usePortfolioStore } from '../../store/portfolioStore';
 import { useOSStore } from '../../store/osStore';
@@ -12,7 +13,12 @@ export function AboutApp() {
   const bgImg = aboutMeBackgroundImage || 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop';
 
   return (
-    <div className="h-full w-full overflow-y-auto relative text-white">
+    <>
+      <Helmet>
+        <title>About Sahil Goyal - Developer Profile | SAHIL OS</title>
+        <meta name="description" content="Learn about Sahil Goyal - a full-stack developer with 6 internships, multiple certifications, and expertise in React, TypeScript, Python, and modern web technologies." />
+      </Helmet>
+      <div className="h-full w-full overflow-y-auto relative text-white">
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url('${bgImg}')` }}
@@ -184,5 +190,6 @@ export function AboutApp() {
         </div>
       </div>
     </div>
+    </>
   );
 }
