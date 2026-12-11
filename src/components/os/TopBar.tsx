@@ -55,9 +55,9 @@ export function TopBar({ onBackToLanding }: TopBarProps) {
   return (
     <div className="absolute top-0 left-0 right-0 h-7 cyber-glass backdrop-blur-3xl border-b border-cyber-lime/20 flex items-center justify-between px-4 text-[13px] font-medium z-[9999] select-none transition-smooth shadow-[0_0_20px_rgba(57,255,20,0.1)]">
       <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2">
-          <div className="w-3.5 h-3.5 rounded-sm border-2 border-cyber-lime" style={{ boxShadow: '0 0 8px rgba(57,255,20,0.6)' }} />
-          <span className="font-cyber-mono text-cyber-lime text-xs font-bold tracking-wider">SAHIL OS</span>
+        <div className="flex items-center gap-2 group">
+          <div className="w-3.5 h-3.5 rounded-sm border-2 border-cyber-lime glitch-hover" style={{ boxShadow: '0 0 8px rgba(57,255,20,0.6)' }} />
+          <span className="font-cyber-mono text-cyber-lime text-xs font-bold tracking-wider glitch-hover">SAHIL OS</span>
         </div>
         <span className="font-cyber-body text-gray-300">{activeAppName}</span>
         <span className="hidden sm:inline hover:bg-cyber-lime/10 px-2.5 py-1 rounded-md cursor-default transition-smooth hover:scale-105 active:scale-95 text-gray-400 hover:text-cyber-lime">File</span>

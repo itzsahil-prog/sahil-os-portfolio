@@ -356,6 +356,65 @@
     }
   }
   
+  /* ===== GLITCH ANIMATIONS ===== */
+  @keyframes glitch {
+    0% {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+      transform: translate(0);
+    }
+    20% {
+      clip-path: polygon(0 15%, 100% 15%, 100% 15%, 0% 15%);
+      transform: translate(-2px, 2px);
+    }
+    40% {
+      clip-path: polygon(0 60%, 100% 60%, 100% 70%, 0% 70%);
+      transform: translate(2px, -2px);
+    }
+    60% {
+      clip-path: polygon(0 85%, 100% 85%, 100% 95%, 0% 95%);
+      transform: translate(-2px, -2px);
+    }
+    80% {
+      clip-path: polygon(0 40%, 100% 40%, 100% 50%, 0% 50%);
+      transform: translate(2px, 2px);
+    }
+    100% {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+      transform: translate(0);
+    }
+  }
+  
+  @keyframes glitch-skew {
+    0%, 100% {
+      transform: skew(0deg);
+    }
+    20% {
+      transform: skew(-2deg);
+    }
+    40% {
+      transform: skew(2deg);
+    }
+    60% {
+      transform: skew(-1deg);
+    }
+    80% {
+      transform: skew(1deg);
+    }
+  }
+  
+  .animate-glitch {
+    animation: glitch 0.5s infinite;
+  }
+  
+  .animate-glitch-skew {
+    animation: glitch-skew 1s infinite;
+  }
+  
+  /* Glitch effect on hover */
+  .glitch-hover:hover {
+    animation: glitch 0.3s;
+  }
+  
   /* ===== SLIDE TRANSITIONS ===== */
   .cyber-slide-in-left {
     animation: cyberSlideInLeft var(--transition-normal) ease-out;

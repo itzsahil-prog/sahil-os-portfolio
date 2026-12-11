@@ -17,6 +17,8 @@ import { CommandPalette } from '../components/ui/CommandPalette';
 import { ShowcaseDemo } from '../components/demos/ShowcaseDemo';
 import { DesignSystemDemo } from '../components/demos/DesignSystemDemo';
 import { ParticleField } from '../components/effects/ParticleField';
+import { MatrixRain } from '../components/effects/MatrixRain';
+import { Scanlines } from '../components/ui/Scanlines';
 import { useKeyboardShortcuts } from '../lib/keyboardShortcuts';
 
 const TerminalApp = lazy(() => import('../components/apps/TerminalApp').then(m => ({ default: m.TerminalApp })));
@@ -92,6 +94,8 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
   const [showDesignSystem, setShowDesignSystem] = useState(false);
   const [enableParticles, setEnableParticles] = useState(false);
   const [showDesktopIntro, setShowDesktopIntro] = useState(true);
+  const [enableScanlines, setEnableScanlines] = useState(true);
+  const [enableMatrixRain, setEnableMatrixRain] = useState(false);
 
   
   useKeyboardShortcuts([
@@ -129,6 +133,16 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
       key: 't',
       description: 'Toggle particles',
       callback: () => setEnableParticles(prev => !prev),
+    },
+    {
+      key: 'm',
+      description: 'Toggle matrix rain',
+      callback: () => setEnableMatrixRain(prev => !prev),
+    },
+    {
+      key: 'l',
+      description: 'Toggle scanlines',
+      callback: () => setEnableScanlines(prev => !prev),
     },
     {
       key: '1',
@@ -238,6 +252,22 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
       keywords: ['particles', 'effect'],
     },
     {
+      id: 'toggle-matrix',
+      title: 'Toggle Matrix Rain',
+      description: 'Enable/disable Matrix-style falling characters',
+      icon: Activity,
+      action: () => setEnableMatrixRain(prev => !prev),
+      keywords: ['matrix', 'rain', 'effect', 'cyberpunk'],
+    },
+    {
+      id: 'toggle-scanlines',
+      title: 'Toggle Scanlines',
+      description: 'Enable/disable CRT scanline effect',
+      icon: Zap,
+      action: () => setEnableScanlines(prev => !prev),
+      keywords: ['scanlines', 'crt', 'effect'],
+    },
+    {
       id: 'toggle-design-system',
       title: 'Toggle Design System Demo',
       description: 'View SAHIL OS cyberpunk design system components',
@@ -257,6 +287,20 @@ export function DesktopOS({ onBackToLanding }: DesktopOSProps) {
         ref={constraintsRef}
         className="relative w-screen h-screen overflow-hidden bg-black select-none"
       >
+      {/* Scanlines overlay - CRT effect */}
+      {enableScanlines && <Scanlines opacity={0.03} speed={8} />}
+      
+      {/* Matrix rain background effect */}
+      {enableMatrixRain && (
+        <MatrixRain 
+          opacity={0.12}
+          color="#39FF14"
+          fontSize={16}
+          speed={1}
+          density={0.95}
+        />
+      )}
+      
       <CursorGlow />
       
       {enableParticles && (
