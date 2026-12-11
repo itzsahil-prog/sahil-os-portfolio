@@ -38,16 +38,23 @@ service cloud.firestore {
       return hasOnlyAllowedFields(['name', 'content', 'createdAt']) &&
              data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
              data.content is string && data.content.size() > 0 && data.content.size() <= 2000 &&
-             data.createdAt is timestamp;
+             data.createdAt is timestamp &&
+             // Ensure timestamp is recent (within 5 minutes)
+             data.createdAt >= request.time - duration.minutes(5) &&
+             data.createdAt <= request.time + duration.minutes(1);
     }
 
     function isValidContactMessage(data) {
       return hasOnlyAllowedFields(['name', 'email', 'subject', 'message', 'createdAt']) &&
              data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
              data.email is string && data.email.size() > 0 && data.email.size() <= 100 &&
+             data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&  // Email regex validation
              data.subject is string && data.subject.size() > 0 && data.subject.size() <= 200 &&
              data.message is string && data.message.size() > 0 && data.message.size() <= 5000 &&
-             data.createdAt is timestamp;
+             data.createdAt is timestamp &&
+             // Ensure timestamp is recent (within 5 minutes)
+             data.createdAt >= request.time - duration.minutes(5) &&
+             data.createdAt <= request.time + duration.minutes(1);
     }
 
     // =============== Feedbacks Collection ===============
@@ -70,16 +77,19 @@ service cloud.firestore {
     match /stats/{statId} {
       // ✅ Anyone can read stats (visitor counter display)
       allow read: if true;
-      // ✅ Create visitors doc with count=1
+      // ✅ Create visitors doc with count=1 and lastUpdated timestamp
       allow create: if statId == 'visitors' && 
-                    hasOnlyAllowedFields(['count']) && 
+                    hasOnlyAllowedFields(['count', 'lastUpdated']) && 
                     request.resource.data.count is number && 
-                    request.resource.data.count == 1;
-      // ✅ Increment by exactly 1 only
+                    request.resource.data.count == 1 &&
+                    request.resource.data.lastUpdated is timestamp;
+      // ✅ Increment by exactly 1 only, with rate limiting (max 1 per 10 seconds)
       allow update: if statId == 'visitors' && 
-                    hasOnlyAllowedFields(['count']) && 
+                    hasOnlyAllowedFields(['count', 'lastUpdated']) && 
                     request.resource.data.count is number && 
-                    request.resource.data.count == resource.data.count + 1;
+                    request.resource.data.count == resource.data.count + 1 &&
+                    request.resource.data.lastUpdated is timestamp &&
+                    request.resource.data.lastUpdated > resource.data.lastUpdated + duration.seconds(10);
       // ❌ No deletion
       allow delete: if false;
     }
