@@ -4,9 +4,19 @@
   "description": "Cyberpunk-themed interactive portfolio showcasing full-stack development skills with 24 functional apps",
   "icons": [
     {
+      "src": "/android-chrome-192x192.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    },
+    {
       "src": "/android-chrome-192x192.png",
       "sizes": "192x192",
       "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
     },
     {
       "src": "/android-chrome-512x512.png",
@@ -22,6 +32,12 @@
   "orientation": "any",
   "categories": ["portfolio", "developer", "technology"],
   "screenshots": [
+    {
+      "src": "/og-image.webp",
+      "sizes": "1200x630",
+      "type": "image/webp",
+      "form_factor": "wide"
+    },
     {
       "src": "/og-image.png",
       "sizes": "1200x630",
