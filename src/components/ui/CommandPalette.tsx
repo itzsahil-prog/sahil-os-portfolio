@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Search, Command, ArrowRight } from 'lucide-react';
+import { debounce } from '../../utils/performance';
 
 interface CommandItem {
   id: string;
@@ -19,10 +20,17 @@ interface CommandPaletteProps {
 
 export function CommandPalette({ isOpen, onClose, commands }: CommandPaletteProps) {
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
 
+  // Debounce search to avoid filtering on every keystroke
+  const debouncedSetSearch = useMemo(
+    () => debounce((value: string) => setDebouncedSearch(value), 300),
+    []
+  );
+
   const filteredCommands = commands.filter((cmd) => {
-    const searchLower = search.toLowerCase();
+    const searchLower = debouncedSearch.toLowerCase();
     return (
       cmd.title.toLowerCase().includes(searchLower) ||
       cmd.description?.toLowerCase().includes(searchLower) ||
@@ -33,6 +41,7 @@ export function CommandPalette({ isOpen, onClose, commands }: CommandPaletteProp
   useEffect(() => {
     if (!isOpen) {
       setSearch('');
+      setDebouncedSearch('');
       setSelectedIndex(0);
     }
   }, [isOpen]);
@@ -96,7 +105,9 @@ export function CommandPalette({ isOpen, onClose, commands }: CommandPaletteProp
               type="text"
               value={search}
               onChange={(e) => {
-                setSearch(e.target.value);
+                const value = e.target.value;
+                setSearch(value);
+                debouncedSetSearch(value);
                 setSelectedIndex(0);
               }}
               placeholder="Search commands..."

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Search, Send, Paperclip, Smile, MoreVertical, 
@@ -8,6 +8,7 @@ import {
 import { CyberButton } from '../ui/CyberButton';
 import { CyberInput } from '../ui/CyberInput';
 import { CyberBadge } from '../ui/CyberBadge';
+import { debounce } from '../../utils/performance';
 
 interface Message {
   id: string;
@@ -92,8 +93,15 @@ export function WhatsAppApp() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputMessage, setInputMessage] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Debounce search to avoid filtering on every keystroke
+  const debouncedSetSearchQuery = useMemo(
+    () => debounce((value: string) => setDebouncedSearchQuery(value), 300),
+    []
+  );
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -188,7 +196,7 @@ export function WhatsAppApp() {
   };
 
   const filteredContacts = CONTACTS.filter((contact) =>
-    contact.name.toLowerCase().includes(searchQuery.toLowerCase())
+    contact.name.toLowerCase().includes(debouncedSearchQuery.toLowerCase())
   );
 
   const formatTime = (date: Date) => {
@@ -224,7 +232,11 @@ export function WhatsAppApp() {
               type="text"
               placeholder="Search chats..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                setSearchQuery(value);
+                debouncedSetSearchQuery(value);
+              }}
               className="w-full pl-10 pr-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm focus:outline-none focus:border-green-500 transition-colors"
             />
           </div>

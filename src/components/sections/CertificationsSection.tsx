@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { usePortfolioStore } from '../../store/portfolioStore';
 import { CyberCard, CyberCardHover } from '../ui/CyberCard';
 import { CyberH2, CyberText } from '../ui/CyberText';
@@ -8,15 +8,23 @@ import { CyberInput } from '../ui/CyberInput';
 import { staggerContainer, staggerItem } from '../../lib/cyberpunk-animations';
 import { usePrefersReducedMotion } from '../../lib/accessibility';
 import { Award, Calendar, Building2, Search } from 'lucide-react';
+import { debounce } from '../../utils/performance';
 
 export function CertificationsSection() {
   const { certifications } = usePortfolioStore();
   const prefersReducedMotion = usePrefersReducedMotion();
   const [searchTerm, setSearchTerm] = useState('');
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('');
+
+  // Debounce search to avoid filtering on every keystroke
+  const debouncedSetSearchTerm = useMemo(
+    () => debounce((value: string) => setDebouncedSearchTerm(value), 300),
+    []
+  );
 
   const filteredCertifications = certifications.filter(cert =>
-    cert.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    cert.issuer.toLowerCase().includes(searchTerm.toLowerCase())
+    cert.name.toLowerCase().includes(debouncedSearchTerm.toLowerCase()) ||
+    cert.issuer.toLowerCase().includes(debouncedSearchTerm.toLowerCase())
   );
 
   const getCertBadgeVariant = (issuer: string) => {
@@ -60,7 +68,11 @@ export function CertificationsSection() {
               variant="neon"
               placeholder="Search certifications..."
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                setSearchTerm(value);
+                debouncedSetSearchTerm(value);
+              }}
               className="pl-12"
             />
           </div>

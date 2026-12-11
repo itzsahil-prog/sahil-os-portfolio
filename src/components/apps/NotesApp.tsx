@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Plus,
@@ -16,6 +16,7 @@ import { CyberCard } from '../ui/CyberCard';
 import { CyberButton } from '../ui/CyberButton';
 import { CyberBadge } from '../ui/CyberBadge';
 import { MarkdownRenderer } from '../ui/MarkdownRenderer';
+import { debounce } from '../../utils/performance';
 
 interface Note {
   id: string;
@@ -81,8 +82,15 @@ export function NotesApp() {
   const [selectedNote, setSelectedNote] = useState<Note | null>(null);
   const [editMode, setEditMode] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState('');
   const [isSaved, setIsSaved] = useState(true);
   const [copied, setCopied] = useState(false);
+
+  // Debounce search to avoid filtering on every keystroke
+  const debouncedSetSearchQuery = useMemo(
+    () => debounce((value: string) => setDebouncedSearchQuery(value), 300),
+    []
+  );
 
   
   useEffect(() => {
@@ -170,9 +178,9 @@ export function NotesApp() {
 
   const filteredNotes = notes.filter(
     (note) =>
-      note.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      note.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      note.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()))
+      note.title.toLowerCase().includes(debouncedSearchQuery.toLowerCase()) ||
+      note.content.toLowerCase().includes(debouncedSearchQuery.toLowerCase()) ||
+      note.tags.some((tag) => tag.toLowerCase().includes(debouncedSearchQuery.toLowerCase()))
   );
 
   return (
@@ -185,7 +193,11 @@ export function NotesApp() {
               type="text"
               placeholder="Search notes..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                setSearchQuery(value);
+                debouncedSetSearchQuery(value);
+              }}
               className="w-full pl-10 pr-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm focus:outline-none focus:border-cyan-500 transition-colors"
             />
           </div>

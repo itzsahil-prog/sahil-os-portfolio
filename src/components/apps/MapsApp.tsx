@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 import {
   MapPin,
@@ -17,6 +17,7 @@ import {
 import { CyberCard } from '../ui/CyberCard';
 import { CyberButton } from '../ui/CyberButton';
 import { CyberBadge } from '../ui/CyberBadge';
+import { debounce } from '../../utils/performance';
 
 interface Location {
   id: string;
@@ -65,12 +66,19 @@ const LOCATIONS: Location[] = [
 export function MapsApp() {
   const [selectedLocation, setSelectedLocation] = useState<Location>(LOCATIONS[0]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState('');
   const [mapStyle, setMapStyle] = useState<'default' | 'satellite' | 'dark'>('dark');
   const [zoom, setZoom] = useState(13);
 
+  // Debounce search to avoid filtering on every keystroke
+  const debouncedSetSearchQuery = useMemo(
+    () => debounce((value: string) => setDebouncedSearchQuery(value), 300),
+    []
+  );
+
   const filteredLocations = LOCATIONS.filter((loc) =>
-    loc.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    loc.address.toLowerCase().includes(searchQuery.toLowerCase())
+    loc.name.toLowerCase().includes(debouncedSearchQuery.toLowerCase()) ||
+    loc.address.toLowerCase().includes(debouncedSearchQuery.toLowerCase())
   );
 
   const handleZoomIn = () => setZoom((prev) => Math.min(prev + 1, 18));
@@ -86,7 +94,11 @@ export function MapsApp() {
               type="text"
               placeholder="Search locations..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                setSearchQuery(value);
+                debouncedSetSearchQuery(value);
+              }}
               className="w-full pl-10 pr-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm focus:outline-none focus:border-cyan-500 transition-colors"
             />
           </div>

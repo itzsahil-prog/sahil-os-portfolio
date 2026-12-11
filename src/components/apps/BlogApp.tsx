@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   BookOpen,
@@ -21,11 +21,13 @@ import { MarkdownRenderer } from '../ui/MarkdownRenderer';
 import { LoadingSkeleton } from '../ui/LoadingSkeleton';
 import { showToast } from '../ui/Toast';
 import { useBlogStore, type BlogPost } from '../../store/blogStore';
+import { debounce } from '../../utils/performance';
 
 export function BlogApp() {
   const { posts, likePost, incrementViews } = useBlogStore();
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [savedPostIds, setSavedPostIds] = useState<string[]>(() => {
@@ -37,14 +39,20 @@ export function BlogApp() {
     }
   });
 
+  // Debounce search to avoid filtering on every keystroke
+  const debouncedSetSearchQuery = useMemo(
+    () => debounce((value: string) => setDebouncedSearchQuery(value), 300),
+    []
+  );
+
   const publishedPosts = posts.filter((post) => post.published);
 
   
   const filteredPosts = publishedPosts.filter((post) => {
     const matchesSearch =
-      post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+      post.title.toLowerCase().includes(debouncedSearchQuery.toLowerCase()) ||
+      post.excerpt.toLowerCase().includes(debouncedSearchQuery.toLowerCase()) ||
+      post.tags.some((tag) => tag.toLowerCase().includes(debouncedSearchQuery.toLowerCase()));
 
     const matchesCategory = !selectedCategory || post.category === selectedCategory;
     const matchesTag = !selectedTag || post.tags.includes(selectedTag);
@@ -152,7 +160,11 @@ export function BlogApp() {
                     type="text"
                     placeholder="Search posts..."
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setSearchQuery(value);
+                      debouncedSetSearchQuery(value);
+                    }}
                     className="w-full pl-10 pr-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm focus:outline-none focus:border-blue-500 transition-colors"
                   />
                 </div>
