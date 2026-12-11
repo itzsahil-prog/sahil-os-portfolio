@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, memo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useOSStore } from '../../store/osStore';
 import { usePortfolioStore } from '../../store/portfolioStore';
@@ -33,7 +33,7 @@ const DESKTOP_ICONS = [
   { id: 'aitaskmanager', title: 'Task Manager', icon: Activity, color: 'text-teal-400' },
 ];
 
-export function Desktop() {
+export const Desktop = memo(function Desktop() {
   const { openWindow } = useOSStore();
   const { customApps, contact, systemAppsConfig } = usePortfolioStore();
   const [isMobile, setIsMobile] = useState(false);
@@ -46,7 +46,7 @@ export function Desktop() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  const handleOpen = (appId: string, title: string, url?: string) => {
+  const handleOpen = useCallback((appId: string, title: string, url?: string) => {
     if (isAppDrawerOpen) setIsAppDrawerOpen(false);
     
     if (url) {
@@ -60,7 +60,7 @@ export function Desktop() {
     } else {
       openWindow(appId as any, title);
     }
-  };
+  }, [isAppDrawerOpen, contact.linkedin, contact.github, contact.whatsapp, openWindow]);
 
   
   const visibleSystemApps = DESKTOP_ICONS.map(app => {
@@ -298,4 +298,4 @@ export function Desktop() {
       </AnimatePresence>
     </>
   );
-}
+});

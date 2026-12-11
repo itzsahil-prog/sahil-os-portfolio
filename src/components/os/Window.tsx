@@ -3,7 +3,7 @@ import { Minus, Square, X, Home } from 'lucide-react';
 import { useOSStore, WindowState } from '../../store/osStore';
 import { ErrorBoundary } from '../ErrorBoundary';
 import { cn } from '../../lib/utils';
-import { RefObject, useEffect, useRef } from 'react';
+import { RefObject, useEffect, useRef, memo, useCallback } from 'react';
 
 interface WindowProps {
   window: WindowState;
@@ -11,7 +11,7 @@ interface WindowProps {
   constraintsRef: RefObject<HTMLDivElement | null>;
 }
 
-export function Window({ window, children, constraintsRef }: WindowProps) {
+export const Window = memo(function Window({ window, children, constraintsRef }: WindowProps) {
   const { closeWindow, minimizeWindow, maximizeWindow, focusWindow, activeWindowId } = useOSStore();
   const isActive = activeWindowId === window.id;
   const dragControls = useDragControls();
@@ -24,6 +24,25 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
   const springConfig = { damping: 25, stiffness: 150 };
   const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [2, -2]), springConfig);
   const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-2, 2]), springConfig);
+  
+  const handleClose = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    closeWindow(window.id);
+  }, [window.id, closeWindow]);
+
+  const handleMinimize = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    minimizeWindow(window.id);
+  }, [window.id, minimizeWindow]);
+
+  const handleMaximize = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    maximizeWindow(window.id);
+  }, [window.id, maximizeWindow]);
+
+  const handleFocus = useCallback(() => {
+    focusWindow(window.id);
+  }, [window.id, focusWindow]);
   
   useEffect(() => {
     if (window.isMaximized) return; 
@@ -92,7 +111,7 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
       }}
       exit={{ opacity: 0, scale: 0.9, y: 30 }}
       transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
-      onMouseDown={() => focusWindow(window.id)}
+      onMouseDown={handleFocus}
       style={{ 
         zIndex: window.zIndex,
         maxWidth: window.isMaximized ? '100%' : 'calc(100vw - 32px)',
@@ -120,23 +139,23 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
             : "border-cyber-lime/10"
         )}
         onPointerDown={(e) => dragControls.start(e)}
-        onDoubleClick={() => maximizeWindow(window.id)}
+        onDoubleClick={handleMaximize}
       >
         <div className="flex items-center gap-2 absolute left-4">
           <button 
-            onClick={(e) => { e.stopPropagation(); closeWindow(window.id); }}
+            onClick={handleClose}
             className="w-3.5 h-3.5 rounded-full bg-cyber-magenta/50 hover:bg-cyber-magenta flex items-center justify-center group border border-cyber-magenta/50 transition-all duration-200 hover:scale-110 hover:shadow-[0_0_10px_rgba(255,0,255,0.5)]"
           >
             <X className="w-2.5 h-2.5 text-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
           </button>
           <button 
-            onClick={(e) => { e.stopPropagation(); minimizeWindow(window.id); }}
+            onClick={handleMinimize}
             className="w-3.5 h-3.5 rounded-full bg-cyber-blue/50 hover:bg-cyber-blue flex items-center justify-center group border border-cyber-blue/50 transition-all duration-200 hover:scale-110 hover:shadow-[0_0_10px_rgba(0,217,255,0.5)]"
           >
             <Minus className="w-2.5 h-2.5 text-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
           </button>
           <button 
-            onClick={(e) => { e.stopPropagation(); maximizeWindow(window.id); }}
+            onClick={handleMaximize}
             className="w-3.5 h-3.5 rounded-full bg-cyber-lime/50 hover:bg-cyber-lime flex items-center justify-center group border border-cyber-lime/50 transition-all duration-200 hover:scale-110 hover:shadow-[0_0_10px_rgba(57,255,20,0.5)]"
           >
             <Square className="w-2 h-2 text-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
@@ -147,7 +166,7 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
         </div>
         <div className="absolute right-4 flex items-center">
           <button
-            onClick={(e) => { e.stopPropagation(); minimizeWindow(window.id); }}
+            onClick={handleMinimize}
             className="flex items-center gap-1.5 text-xs font-medium text-gray-400 hover:text-cyber-lime cyber-glass hover:bg-cyber-lime/10 px-3 py-1.5 rounded-lg transition-smooth hover:scale-105 active:scale-95 border border-cyber-lime/20 hover:border-cyber-lime/40"
             title="Back to Home"
           >
@@ -166,4 +185,4 @@ export function Window({ window, children, constraintsRef }: WindowProps) {
       </div>
     </motion.div>
   );
-}
+});
