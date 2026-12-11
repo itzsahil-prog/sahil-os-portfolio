@@ -50,14 +50,14 @@ export default async function handler(
 
     
     const validation = validateChatRequest(req.body);
-    if (!validation.valid) {
+    if (!validation.success) {
       return res.status(400).json({
         error: 'Invalid request',
         message: validation.error
       });
     }
 
-    const { message, conversationHistory } = validation.data;
+    const { message, conversationHistory } = validation.data!;
 
     
     const aiResponse = await generateAIResponse(message, conversationHistory || []);
